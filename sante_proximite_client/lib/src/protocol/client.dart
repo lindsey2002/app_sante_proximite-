@@ -17,13 +17,10 @@ import 'package:serverpod_client/serverpod_client.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _i4;
-import 'package:sante_proximite_client/src/protocol/greetings/point_de_service_avec_distance.dart'
-    as _i5;
-import 'package:sante_proximite_client/src/protocol/greetings/point_de_service.dart'
-    as _i6;
+import 'package:sante_proximite_client/src/protocol/greetings/user.dart' as _i5;
 import 'package:sante_proximite_client/src/protocol/greetings/greeting.dart'
-    as _i7;
-import 'protocol.dart' as _i8;
+    as _i6;
+import 'protocol.dart' as _i7;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -247,62 +244,45 @@ class EndpointJwtRefresh extends _i4.EndpointRefreshJwtTokens {
 }
 
 /// {@category Endpoint}
-class EndpointPlageHoraire extends _i2.EndpointRef {
-  EndpointPlageHoraire(_i2.EndpointCaller caller) : super(caller);
+class EndpointUser extends _i2.EndpointRef {
+  EndpointUser(_i2.EndpointCaller caller) : super(caller);
 
   @override
-  String get name => 'plageHoraire';
+  String get name => 'user';
 
-  /// Supprime une plage horaire à condition qu'elle ne soit pas déjà réservée
-  _i3.Future<bool> supprimerPlageHoraire({required int plageId}) =>
-      caller.callServerEndpoint<bool>(
-        'plageHoraire',
-        'supprimerPlageHoraire',
-        {'plageId': plageId},
-      );
-}
-
-/// {@category Endpoint}
-class EndpointPointDeService extends _i2.EndpointRef {
-  EndpointPointDeService(_i2.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'pointDeService';
-
-  _i3.Future<List<_i5.PointDeServiceAvecDistance>> recherchePointDeService({
-    String? typeStructure,
-    String? query,
-    double? latitudeUsager,
-    double? longitudeUsager,
-    required int limit,
-    required int offset,
-  }) => caller.callServerEndpoint<List<_i5.PointDeServiceAvecDistance>>(
-    'pointDeService',
-    'recherchePointDeService',
+  _i3.Future<int> createProfil({
+    required String nomUtilisateur,
+    required String prenomUtilisateur,
+    String? telephone,
+  }) => caller.callServerEndpoint<int>(
+    'user',
+    'createProfil',
     {
-      'typeStructure': typeStructure,
-      'query': query,
-      'latitudeUsager': latitudeUsager,
-      'longitudeUsager': longitudeUsager,
-      'limit': limit,
-      'offset': offset,
+      'nomUtilisateur': nomUtilisateur,
+      'prenomUtilisateur': prenomUtilisateur,
+      'telephone': telephone,
     },
   );
 
-  _i3.Future<_i6.PointDeService?> recupererPointDeService(int id) =>
-      caller.callServerEndpoint<_i6.PointDeService?>(
-        'pointDeService',
-        'recupererPointDeService',
-        {'id': id},
-      );
-}
+  _i3.Future<_i5.User?> getMyProfile() => caller.callServerEndpoint<_i5.User?>(
+    'user',
+    'getMyProfile',
+    {},
+  );
 
-/// {@category Endpoint}
-class EndpointRendezVous extends _i2.EndpointRef {
-  EndpointRendezVous(_i2.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'rendezVous';
+  _i3.Future<_i5.User> updateMyProfile({
+    required String nomUtilisateur,
+    required String prenomUtilisateur,
+    String? telephone,
+  }) => caller.callServerEndpoint<_i5.User>(
+    'user',
+    'updateMyProfile',
+    {
+      'nomUtilisateur': nomUtilisateur,
+      'prenomUtilisateur': prenomUtilisateur,
+      'telephone': telephone,
+    },
+  );
 }
 
 /// This is an example endpoint that returns a greeting message through
@@ -315,8 +295,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i7.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i7.Greeting>(
+  _i3.Future<_i6.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i6.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -354,7 +334,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i8.Protocol(),
+         _i7.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -365,9 +345,7 @@ class Client extends _i2.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
-    plageHoraire = EndpointPlageHoraire(this);
-    pointDeService = EndpointPointDeService(this);
-    rendezVous = EndpointRendezVous(this);
+    user = EndpointUser(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
   }
@@ -376,11 +354,7 @@ class Client extends _i2.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh;
 
-  late final EndpointPlageHoraire plageHoraire;
-
-  late final EndpointPointDeService pointDeService;
-
-  late final EndpointRendezVous rendezVous;
+  late final EndpointUser user;
 
   late final EndpointGreeting greeting;
 
@@ -390,9 +364,7 @@ class Client extends _i2.ServerpodClientShared {
   Map<String, _i2.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
-    'plageHoraire': plageHoraire,
-    'pointDeService': pointDeService,
-    'rendezVous': rendezVous,
+    'user': user,
     'greeting': greeting,
   };
 

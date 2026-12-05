@@ -1,0 +1,7 @@
+class: RechercherProduit
+table: recherche_de_produit
+fields:
+  termeRecherche: String
+  dateHeure: DateTime
+  rayonKm: double
+  profilPatient: ProfilPatient?, relation

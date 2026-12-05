@@ -9,11 +9,9 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
-plageHoraire:
-  - supprimerPlageHoraire:
-pointDeService:
-  - recherchePointDeService:
-  - recupererPointDeService:
-rendezVous:
+user:
+  - createProfil:
+  - getMyProfile:
+  - updateMyProfile:
 greeting:
   - hello:

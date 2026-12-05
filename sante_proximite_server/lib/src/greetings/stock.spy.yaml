@@ -1,0 +1,9 @@
+class: Stock
+table: stock
+fields:
+  nomProduit: String
+  quantite: int
+  prix: double
+  disponibilite: bool
+  rechercheProduit: RechercherProduit?, relation
+  pharmacie: Pharmacie?, relation(optional)

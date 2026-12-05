@@ -12,48 +12,48 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:serverpod/serverpod.dart' as _i1;
-import '../greetings/point_de_service.dart' as _i2;
+import '../greetings/structure_de_sante.dart' as _i2;
 import 'package:sante_proximite_server/src/generated/protocol.dart' as _i3;
 
-abstract class PointDeServiceAvecDistance
+abstract class StructureDeSanteAvecDistance
     implements _i1.SerializableModel, _i1.ProtocolSerialization {
-  PointDeServiceAvecDistance._({
-    required this.pointDeService,
+  StructureDeSanteAvecDistance._({
+    required this.structureDeSante,
     this.distanceKm,
   });
 
-  factory PointDeServiceAvecDistance({
-    required _i2.PointDeService pointDeService,
+  factory StructureDeSanteAvecDistance({
+    required _i2.StructureDeSante structureDeSante,
     double? distanceKm,
-  }) = _PointDeServiceAvecDistanceImpl;
+  }) = _StructureDeSanteAvecDistanceImpl;
 
-  factory PointDeServiceAvecDistance.fromJson(
+  factory StructureDeSanteAvecDistance.fromJson(
     Map<String, dynamic> jsonSerialization,
   ) {
-    return PointDeServiceAvecDistance(
-      pointDeService: _i3.Protocol().deserialize<_i2.PointDeService>(
-        jsonSerialization['pointDeService'],
+    return StructureDeSanteAvecDistance(
+      structureDeSante: _i3.Protocol().deserialize<_i2.StructureDeSante>(
+        jsonSerialization['structureDeSante'],
       ),
       distanceKm: (jsonSerialization['distanceKm'] as num?)?.toDouble(),
     );
   }
 
-  _i2.PointDeService pointDeService;
+  _i2.StructureDeSante structureDeSante;
 
   double? distanceKm;
 
-  /// Returns a shallow copy of this [PointDeServiceAvecDistance]
+  /// Returns a shallow copy of this [StructureDeSanteAvecDistance]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
-  PointDeServiceAvecDistance copyWith({
-    _i2.PointDeService? pointDeService,
+  StructureDeSanteAvecDistance copyWith({
+    _i2.StructureDeSante? structureDeSante,
     double? distanceKm,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
-      '__className__': 'PointDeServiceAvecDistance',
-      'pointDeService': pointDeService.toJson(),
+      '__className__': 'StructureDeSanteAvecDistance',
+      'structureDeSante': structureDeSante.toJson(),
       if (distanceKm != null) 'distanceKm': distanceKm,
     };
   }
@@ -61,8 +61,8 @@ abstract class PointDeServiceAvecDistance
   @override
   Map<String, dynamic> toJsonForProtocol() {
     return {
-      '__className__': 'PointDeServiceAvecDistance',
-      'pointDeService': pointDeService.toJsonForProtocol(),
+      '__className__': 'StructureDeSanteAvecDistance',
+      'structureDeSante': structureDeSante.toJsonForProtocol(),
       if (distanceKm != null) 'distanceKm': distanceKm,
     };
   }
@@ -75,25 +75,25 @@ abstract class PointDeServiceAvecDistance
 
 class _Undefined {}
 
-class _PointDeServiceAvecDistanceImpl extends PointDeServiceAvecDistance {
-  _PointDeServiceAvecDistanceImpl({
-    required _i2.PointDeService pointDeService,
+class _StructureDeSanteAvecDistanceImpl extends StructureDeSanteAvecDistance {
+  _StructureDeSanteAvecDistanceImpl({
+    required _i2.StructureDeSante structureDeSante,
     double? distanceKm,
   }) : super._(
-         pointDeService: pointDeService,
+         structureDeSante: structureDeSante,
          distanceKm: distanceKm,
        );
 
-  /// Returns a shallow copy of this [PointDeServiceAvecDistance]
+  /// Returns a shallow copy of this [StructureDeSanteAvecDistance]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
   @override
-  PointDeServiceAvecDistance copyWith({
-    _i2.PointDeService? pointDeService,
+  StructureDeSanteAvecDistance copyWith({
+    _i2.StructureDeSante? structureDeSante,
     Object? distanceKm = _Undefined,
   }) {
-    return PointDeServiceAvecDistance(
-      pointDeService: pointDeService ?? this.pointDeService.copyWith(),
+    return StructureDeSanteAvecDistance(
+      structureDeSante: structureDeSante ?? this.structureDeSante.copyWith(),
       distanceKm: distanceKm is double? ? distanceKm : this.distanceKm,
     );
   }

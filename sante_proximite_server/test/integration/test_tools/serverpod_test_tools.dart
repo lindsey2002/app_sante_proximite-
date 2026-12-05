@@ -16,12 +16,10 @@ import 'package:serverpod/serverpod.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
-import 'package:sante_proximite_server/src/generated/greetings/point_de_service_avec_distance.dart'
+import 'package:sante_proximite_server/src/generated/greetings/user.dart'
     as _i5;
-import 'package:sante_proximite_server/src/generated/greetings/point_de_service.dart'
-    as _i6;
 import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
-    as _i7;
+    as _i6;
 import 'package:sante_proximite_server/src/generated/protocol.dart';
 import 'package:sante_proximite_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -140,11 +138,7 @@ class TestEndpoints {
 
   late final _JwtRefreshEndpoint jwtRefresh;
 
-  late final _PlageHoraireEndpoint plageHoraire;
-
-  late final _PointDeServiceEndpoint pointDeService;
-
-  late final _RendezVousEndpoint rendezVous;
+  late final _UserEndpoint user;
 
   late final _GreetingEndpoint greeting;
 }
@@ -164,15 +158,7 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
-    plageHoraire = _PlageHoraireEndpoint(
-      endpoints,
-      serializationManager,
-    );
-    pointDeService = _PointDeServiceEndpoint(
-      endpoints,
-      serializationManager,
-    );
-    rendezVous = _RendezVousEndpoint(
+    user = _UserEndpoint(
       endpoints,
       serializationManager,
     );
@@ -501,8 +487,8 @@ class _JwtRefreshEndpoint {
   }
 }
 
-class _PlageHoraireEndpoint {
-  _PlageHoraireEndpoint(
+class _UserEndpoint {
+  _UserEndpoint(
     this._endpointDispatch,
     this._serializationManager,
   );
@@ -511,75 +497,27 @@ class _PlageHoraireEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<bool> supprimerPlageHoraire(
+  _i3.Future<int> createProfil(
     _i1.TestSessionBuilder sessionBuilder, {
-    required int plageId,
+    required String nomUtilisateur,
+    required String prenomUtilisateur,
+    String? telephone,
   }) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'plageHoraire',
-            method: 'supprimerPlageHoraire',
+            endpoint: 'user',
+            method: 'createProfil',
           );
       try {
         var _localCallContext = await _endpointDispatch.getMethodCallContext(
           createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'plageHoraire',
-          methodName: 'supprimerPlageHoraire',
-          parameters: _i1.testObjectToJson({'plageId': plageId}),
-          serializationManager: _serializationManager,
-        );
-        var _localReturnValue =
-            await (_localCallContext.method.call(
-                  _localUniqueSession,
-                  _localCallContext.arguments,
-                )
-                as _i3.Future<bool>);
-        return _localReturnValue;
-      } finally {
-        await _localUniqueSession.close();
-      }
-    });
-  }
-}
-
-class _PointDeServiceEndpoint {
-  _PointDeServiceEndpoint(
-    this._endpointDispatch,
-    this._serializationManager,
-  );
-
-  final _i2.EndpointDispatch _endpointDispatch;
-
-  final _i2.SerializationManager _serializationManager;
-
-  _i3.Future<List<_i5.PointDeServiceAvecDistance>> recherchePointDeService(
-    _i1.TestSessionBuilder sessionBuilder, {
-    String? typeStructure,
-    String? query,
-    double? latitudeUsager,
-    double? longitudeUsager,
-    required int limit,
-    required int offset,
-  }) async {
-    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
-      var _localUniqueSession =
-          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'pointDeService',
-            method: 'recherchePointDeService',
-          );
-      try {
-        var _localCallContext = await _endpointDispatch.getMethodCallContext(
-          createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'pointDeService',
-          methodName: 'recherchePointDeService',
+          endpointPath: 'user',
+          methodName: 'createProfil',
           parameters: _i1.testObjectToJson({
-            'typeStructure': typeStructure,
-            'query': query,
-            'latitudeUsager': latitudeUsager,
-            'longitudeUsager': longitudeUsager,
-            'limit': limit,
-            'offset': offset,
+            'nomUtilisateur': nomUtilisateur,
+            'prenomUtilisateur': prenomUtilisateur,
+            'telephone': telephone,
           }),
           serializationManager: _serializationManager,
         );
@@ -588,7 +526,7 @@ class _PointDeServiceEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i5.PointDeServiceAvecDistance>>);
+                as _i3.Future<int>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -596,22 +534,21 @@ class _PointDeServiceEndpoint {
     });
   }
 
-  _i3.Future<_i6.PointDeService?> recupererPointDeService(
+  _i3.Future<_i5.User?> getMyProfile(
     _i1.TestSessionBuilder sessionBuilder,
-    int id,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
           (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'pointDeService',
-            method: 'recupererPointDeService',
+            endpoint: 'user',
+            method: 'getMyProfile',
           );
       try {
         var _localCallContext = await _endpointDispatch.getMethodCallContext(
           createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'pointDeService',
-          methodName: 'recupererPointDeService',
-          parameters: _i1.testObjectToJson({'id': id}),
+          endpointPath: 'user',
+          methodName: 'getMyProfile',
+          parameters: _i1.testObjectToJson({}),
           serializationManager: _serializationManager,
         );
         var _localReturnValue =
@@ -619,20 +556,50 @@ class _PointDeServiceEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.PointDeService?>);
+                as _i3.Future<_i5.User?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
       }
     });
   }
-}
 
-class _RendezVousEndpoint {
-  _RendezVousEndpoint(
-    _endpointDispatch,
-    _serializationManager,
-  );
+  _i3.Future<_i5.User> updateMyProfile(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required String nomUtilisateur,
+    required String prenomUtilisateur,
+    String? telephone,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'user',
+            method: 'updateMyProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'user',
+          methodName: 'updateMyProfile',
+          parameters: _i1.testObjectToJson({
+            'nomUtilisateur': nomUtilisateur,
+            'prenomUtilisateur': prenomUtilisateur,
+            'telephone': telephone,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i5.User>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 }
 
 class _GreetingEndpoint {
@@ -645,7 +612,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i7.Greeting> hello(
+  _i3.Future<_i6.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -668,7 +635,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i7.Greeting>);
+                as _i3.Future<_i6.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

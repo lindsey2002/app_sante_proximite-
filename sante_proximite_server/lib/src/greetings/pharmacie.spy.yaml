@@ -1,0 +1,7 @@
+class: Pharmacie
+extends: StructureDeSante
+table: pharmacie
+fields:
+  pharmacieDeGarde: bool, column=pharmacie_de_garde
+  statutOuverture: bool, column=statut_ouverture
+  numeroLicence: String, column=numero_licence

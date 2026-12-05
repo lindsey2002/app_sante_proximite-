@@ -1,12 +1,13 @@
 class: RendezVous
+extends: Evenement
 table: rendez_vous
 fields:
-  dateRdv: DateTime
-  heure: DateTime
+  dateHeure: DateTime
   status: String
-  recapitulatifDescription: String?
-  codeRdv: String
-  pieceJointeUrl: String?
-  plageHoraire: PlageHoraire?, relation
-  profilBeneficiaire: ProfilBeneficiaire?, relation
-  pointDeService: PointDeService?, relation
+  motif: String?
+  commentaire: String?
+  profilPatient: ProfilPatient?, relation
+  hopital: Hopital?, relation(optional)
+  
+  ## un rendez_vous rserve mais pas encore attribue doit exister
+  personnelSoignant: PersonnelSoignant?, relation(optional) 

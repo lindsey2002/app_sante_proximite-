@@ -12,59 +12,57 @@
 // ignore_for_file: unnecessary_null_comparison
 
 import 'package:serverpod/serverpod.dart' as _i1;
-import '../greetings/point_de_service.dart' as _i2;
-import 'package:sante_proximite_server/src/generated/protocol.dart' as _i3;
+import '../greetings/user.dart' as _i2;
+import '../greetings/hopital.dart' as _i3;
+import '../greetings/pharmacie.dart' as _i4;
+import 'package:sante_proximite_server/src/generated/protocol.dart' as _i5;
 
 abstract class PersonnelSoignant
     implements _i1.TableRow<int?>, _i1.ProtocolSerialization {
   PersonnelSoignant._({
     this.id,
-    required this.nomPersonnel,
-    required this.prenomPersonnel,
-    required this.email,
-    required this.roleAcces,
-    required this.motDePasseHash,
-    this.tokenSession,
-    this.dateDerniereConnexion,
-    required this.qualification,
-    required this.pointDeServiceId,
-    this.pointDeService,
+    required this.matricule,
+    required this.specialite,
+    required this.userId,
+    this.user,
+    this.hopitalId,
+    this.hopital,
+    this.pharmacieId,
+    this.pharmacie,
   });
 
   factory PersonnelSoignant({
     int? id,
-    required String nomPersonnel,
-    required String prenomPersonnel,
-    required String email,
-    required String roleAcces,
-    required String motDePasseHash,
-    String? tokenSession,
-    DateTime? dateDerniereConnexion,
-    required String qualification,
-    required int pointDeServiceId,
-    _i2.PointDeService? pointDeService,
+    required String matricule,
+    required String specialite,
+    required int userId,
+    _i2.User? user,
+    int? hopitalId,
+    _i3.Hopital? hopital,
+    int? pharmacieId,
+    _i4.Pharmacie? pharmacie,
   }) = _PersonnelSoignantImpl;
 
   factory PersonnelSoignant.fromJson(Map<String, dynamic> jsonSerialization) {
     return PersonnelSoignant(
       id: jsonSerialization['id'] as int?,
-      nomPersonnel: jsonSerialization['nomPersonnel'] as String,
-      prenomPersonnel: jsonSerialization['prenomPersonnel'] as String,
-      email: jsonSerialization['email'] as String,
-      roleAcces: jsonSerialization['roleAcces'] as String,
-      motDePasseHash: jsonSerialization['motDePasseHash'] as String,
-      tokenSession: jsonSerialization['tokenSession'] as String?,
-      dateDerniereConnexion: jsonSerialization['dateDerniereConnexion'] == null
+      matricule: jsonSerialization['matricule'] as String,
+      specialite: jsonSerialization['specialite'] as String,
+      userId: jsonSerialization['userId'] as int,
+      user: jsonSerialization['user'] == null
           ? null
-          : _i1.DateTimeJsonExtension.fromJson(
-              jsonSerialization['dateDerniereConnexion'],
+          : _i5.Protocol().deserialize<_i2.User>(jsonSerialization['user']),
+      hopitalId: jsonSerialization['hopitalId'] as int?,
+      hopital: jsonSerialization['hopital'] == null
+          ? null
+          : _i5.Protocol().deserialize<_i3.Hopital>(
+              jsonSerialization['hopital'],
             ),
-      qualification: jsonSerialization['qualification'] as String,
-      pointDeServiceId: jsonSerialization['pointDeServiceId'] as int,
-      pointDeService: jsonSerialization['pointDeService'] == null
+      pharmacieId: jsonSerialization['pharmacieId'] as int?,
+      pharmacie: jsonSerialization['pharmacie'] == null
           ? null
-          : _i3.Protocol().deserialize<_i2.PointDeService>(
-              jsonSerialization['pointDeService'],
+          : _i5.Protocol().deserialize<_i4.Pharmacie>(
+              jsonSerialization['pharmacie'],
             ),
     );
   }
@@ -76,25 +74,21 @@ abstract class PersonnelSoignant
   @override
   int? id;
 
-  String nomPersonnel;
+  String matricule;
 
-  String prenomPersonnel;
+  String specialite;
 
-  String email;
+  int userId;
 
-  String roleAcces;
+  _i2.User? user;
 
-  String motDePasseHash;
+  int? hopitalId;
 
-  String? tokenSession;
+  _i3.Hopital? hopital;
 
-  DateTime? dateDerniereConnexion;
+  int? pharmacieId;
 
-  String qualification;
-
-  int pointDeServiceId;
-
-  _i2.PointDeService? pointDeService;
+  _i4.Pharmacie? pharmacie;
 
   @override
   _i1.Table<int?> get table => t;
@@ -104,33 +98,28 @@ abstract class PersonnelSoignant
   @_i1.useResult
   PersonnelSoignant copyWith({
     int? id,
-    String? nomPersonnel,
-    String? prenomPersonnel,
-    String? email,
-    String? roleAcces,
-    String? motDePasseHash,
-    String? tokenSession,
-    DateTime? dateDerniereConnexion,
-    String? qualification,
-    int? pointDeServiceId,
-    _i2.PointDeService? pointDeService,
+    String? matricule,
+    String? specialite,
+    int? userId,
+    _i2.User? user,
+    int? hopitalId,
+    _i3.Hopital? hopital,
+    int? pharmacieId,
+    _i4.Pharmacie? pharmacie,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
       '__className__': 'PersonnelSoignant',
       if (id != null) 'id': id,
-      'nomPersonnel': nomPersonnel,
-      'prenomPersonnel': prenomPersonnel,
-      'email': email,
-      'roleAcces': roleAcces,
-      'motDePasseHash': motDePasseHash,
-      if (tokenSession != null) 'tokenSession': tokenSession,
-      if (dateDerniereConnexion != null)
-        'dateDerniereConnexion': dateDerniereConnexion?.toJson(),
-      'qualification': qualification,
-      'pointDeServiceId': pointDeServiceId,
-      if (pointDeService != null) 'pointDeService': pointDeService?.toJson(),
+      'matricule': matricule,
+      'specialite': specialite,
+      'userId': userId,
+      if (user != null) 'user': user?.toJson(),
+      if (hopitalId != null) 'hopitalId': hopitalId,
+      if (hopital != null) 'hopital': hopital?.toJson(),
+      if (pharmacieId != null) 'pharmacieId': pharmacieId,
+      if (pharmacie != null) 'pharmacie': pharmacie?.toJson(),
     };
   }
 
@@ -139,25 +128,27 @@ abstract class PersonnelSoignant
     return {
       '__className__': 'PersonnelSoignant',
       if (id != null) 'id': id,
-      'nomPersonnel': nomPersonnel,
-      'prenomPersonnel': prenomPersonnel,
-      'email': email,
-      'roleAcces': roleAcces,
-      'motDePasseHash': motDePasseHash,
-      if (tokenSession != null) 'tokenSession': tokenSession,
-      if (dateDerniereConnexion != null)
-        'dateDerniereConnexion': dateDerniereConnexion?.toJson(),
-      'qualification': qualification,
-      'pointDeServiceId': pointDeServiceId,
-      if (pointDeService != null)
-        'pointDeService': pointDeService?.toJsonForProtocol(),
+      'matricule': matricule,
+      'specialite': specialite,
+      'userId': userId,
+      if (user != null) 'user': user?.toJsonForProtocol(),
+      if (hopitalId != null) 'hopitalId': hopitalId,
+      if (hopital != null) 'hopital': hopital?.toJsonForProtocol(),
+      if (pharmacieId != null) 'pharmacieId': pharmacieId,
+      if (pharmacie != null) 'pharmacie': pharmacie?.toJsonForProtocol(),
     };
   }
 
   static PersonnelSoignantInclude include({
-    _i2.PointDeServiceInclude? pointDeService,
+    _i2.UserInclude? user,
+    _i3.HopitalInclude? hopital,
+    _i4.PharmacieInclude? pharmacie,
   }) {
-    return PersonnelSoignantInclude._(pointDeService: pointDeService);
+    return PersonnelSoignantInclude._(
+      user: user,
+      hopital: hopital,
+      pharmacie: pharmacie,
+    );
   }
 
   static PersonnelSoignantIncludeList includeList({
@@ -191,28 +182,24 @@ class _Undefined {}
 class _PersonnelSoignantImpl extends PersonnelSoignant {
   _PersonnelSoignantImpl({
     int? id,
-    required String nomPersonnel,
-    required String prenomPersonnel,
-    required String email,
-    required String roleAcces,
-    required String motDePasseHash,
-    String? tokenSession,
-    DateTime? dateDerniereConnexion,
-    required String qualification,
-    required int pointDeServiceId,
-    _i2.PointDeService? pointDeService,
+    required String matricule,
+    required String specialite,
+    required int userId,
+    _i2.User? user,
+    int? hopitalId,
+    _i3.Hopital? hopital,
+    int? pharmacieId,
+    _i4.Pharmacie? pharmacie,
   }) : super._(
          id: id,
-         nomPersonnel: nomPersonnel,
-         prenomPersonnel: prenomPersonnel,
-         email: email,
-         roleAcces: roleAcces,
-         motDePasseHash: motDePasseHash,
-         tokenSession: tokenSession,
-         dateDerniereConnexion: dateDerniereConnexion,
-         qualification: qualification,
-         pointDeServiceId: pointDeServiceId,
-         pointDeService: pointDeService,
+         matricule: matricule,
+         specialite: specialite,
+         userId: userId,
+         user: user,
+         hopitalId: hopitalId,
+         hopital: hopital,
+         pharmacieId: pharmacieId,
+         pharmacie: pharmacie,
        );
 
   /// Returns a shallow copy of this [PersonnelSoignant]
@@ -221,33 +208,27 @@ class _PersonnelSoignantImpl extends PersonnelSoignant {
   @override
   PersonnelSoignant copyWith({
     Object? id = _Undefined,
-    String? nomPersonnel,
-    String? prenomPersonnel,
-    String? email,
-    String? roleAcces,
-    String? motDePasseHash,
-    Object? tokenSession = _Undefined,
-    Object? dateDerniereConnexion = _Undefined,
-    String? qualification,
-    int? pointDeServiceId,
-    Object? pointDeService = _Undefined,
+    String? matricule,
+    String? specialite,
+    int? userId,
+    Object? user = _Undefined,
+    Object? hopitalId = _Undefined,
+    Object? hopital = _Undefined,
+    Object? pharmacieId = _Undefined,
+    Object? pharmacie = _Undefined,
   }) {
     return PersonnelSoignant(
       id: id is int? ? id : this.id,
-      nomPersonnel: nomPersonnel ?? this.nomPersonnel,
-      prenomPersonnel: prenomPersonnel ?? this.prenomPersonnel,
-      email: email ?? this.email,
-      roleAcces: roleAcces ?? this.roleAcces,
-      motDePasseHash: motDePasseHash ?? this.motDePasseHash,
-      tokenSession: tokenSession is String? ? tokenSession : this.tokenSession,
-      dateDerniereConnexion: dateDerniereConnexion is DateTime?
-          ? dateDerniereConnexion
-          : this.dateDerniereConnexion,
-      qualification: qualification ?? this.qualification,
-      pointDeServiceId: pointDeServiceId ?? this.pointDeServiceId,
-      pointDeService: pointDeService is _i2.PointDeService?
-          ? pointDeService
-          : this.pointDeService?.copyWith(),
+      matricule: matricule ?? this.matricule,
+      specialite: specialite ?? this.specialite,
+      userId: userId ?? this.userId,
+      user: user is _i2.User? ? user : this.user?.copyWith(),
+      hopitalId: hopitalId is int? ? hopitalId : this.hopitalId,
+      hopital: hopital is _i3.Hopital? ? hopital : this.hopital?.copyWith(),
+      pharmacieId: pharmacieId is int? ? pharmacieId : this.pharmacieId,
+      pharmacie: pharmacie is _i4.Pharmacie?
+          ? pharmacie
+          : this.pharmacie?.copyWith(),
     );
   }
 }
@@ -256,53 +237,28 @@ class PersonnelSoignantUpdateTable
     extends _i1.UpdateTable<PersonnelSoignantTable> {
   PersonnelSoignantUpdateTable(super.table);
 
-  _i1.ColumnValue<String, String> nomPersonnel(String value) => _i1.ColumnValue(
-    table.nomPersonnel,
+  _i1.ColumnValue<String, String> matricule(String value) => _i1.ColumnValue(
+    table.matricule,
     value,
   );
 
-  _i1.ColumnValue<String, String> prenomPersonnel(String value) =>
-      _i1.ColumnValue(
-        table.prenomPersonnel,
-        value,
-      );
-
-  _i1.ColumnValue<String, String> email(String value) => _i1.ColumnValue(
-    table.email,
+  _i1.ColumnValue<String, String> specialite(String value) => _i1.ColumnValue(
+    table.specialite,
     value,
   );
 
-  _i1.ColumnValue<String, String> roleAcces(String value) => _i1.ColumnValue(
-    table.roleAcces,
+  _i1.ColumnValue<int, int> userId(int value) => _i1.ColumnValue(
+    table.userId,
     value,
   );
 
-  _i1.ColumnValue<String, String> motDePasseHash(String value) =>
-      _i1.ColumnValue(
-        table.motDePasseHash,
-        value,
-      );
+  _i1.ColumnValue<int, int> hopitalId(int? value) => _i1.ColumnValue(
+    table.hopitalId,
+    value,
+  );
 
-  _i1.ColumnValue<String, String> tokenSession(String? value) =>
-      _i1.ColumnValue(
-        table.tokenSession,
-        value,
-      );
-
-  _i1.ColumnValue<DateTime, DateTime> dateDerniereConnexion(DateTime? value) =>
-      _i1.ColumnValue(
-        table.dateDerniereConnexion,
-        value,
-      );
-
-  _i1.ColumnValue<String, String> qualification(String value) =>
-      _i1.ColumnValue(
-        table.qualification,
-        value,
-      );
-
-  _i1.ColumnValue<int, int> pointDeServiceId(int value) => _i1.ColumnValue(
-    table.pointDeServiceId,
+  _i1.ColumnValue<int, int> pharmacieId(int? value) => _i1.ColumnValue(
+    table.pharmacieId,
     value,
   );
 }
@@ -311,111 +267,133 @@ class PersonnelSoignantTable extends _i1.Table<int?> {
   PersonnelSoignantTable({super.tableRelation})
     : super(tableName: 'personnel_soignant') {
     updateTable = PersonnelSoignantUpdateTable(this);
-    nomPersonnel = _i1.ColumnString(
-      'nomPersonnel',
+    matricule = _i1.ColumnString(
+      'matricule',
       this,
     );
-    prenomPersonnel = _i1.ColumnString(
-      'prenomPersonnel',
+    specialite = _i1.ColumnString(
+      'specialite',
       this,
     );
-    email = _i1.ColumnString(
-      'email',
+    userId = _i1.ColumnInt(
+      'userId',
       this,
     );
-    roleAcces = _i1.ColumnString(
-      'roleAcces',
+    hopitalId = _i1.ColumnInt(
+      'hopitalId',
       this,
     );
-    motDePasseHash = _i1.ColumnString(
-      'motDePasseHash',
-      this,
-    );
-    tokenSession = _i1.ColumnString(
-      'tokenSession',
-      this,
-    );
-    dateDerniereConnexion = _i1.ColumnDateTime(
-      'dateDerniereConnexion',
-      this,
-    );
-    qualification = _i1.ColumnString(
-      'qualification',
-      this,
-    );
-    pointDeServiceId = _i1.ColumnInt(
-      'pointDeServiceId',
+    pharmacieId = _i1.ColumnInt(
+      'pharmacieId',
       this,
     );
   }
 
   late final PersonnelSoignantUpdateTable updateTable;
 
-  late final _i1.ColumnString nomPersonnel;
+  late final _i1.ColumnString matricule;
 
-  late final _i1.ColumnString prenomPersonnel;
+  late final _i1.ColumnString specialite;
 
-  late final _i1.ColumnString email;
+  late final _i1.ColumnInt userId;
 
-  late final _i1.ColumnString roleAcces;
+  _i2.UserTable? _user;
 
-  late final _i1.ColumnString motDePasseHash;
+  late final _i1.ColumnInt hopitalId;
 
-  late final _i1.ColumnString tokenSession;
+  _i3.HopitalTable? _hopital;
 
-  late final _i1.ColumnDateTime dateDerniereConnexion;
+  late final _i1.ColumnInt pharmacieId;
 
-  late final _i1.ColumnString qualification;
+  _i4.PharmacieTable? _pharmacie;
 
-  late final _i1.ColumnInt pointDeServiceId;
-
-  _i2.PointDeServiceTable? _pointDeService;
-
-  _i2.PointDeServiceTable get pointDeService {
-    if (_pointDeService != null) return _pointDeService!;
-    _pointDeService = _i1.createRelationTable(
-      relationFieldName: 'pointDeService',
-      field: PersonnelSoignant.t.pointDeServiceId,
-      foreignField: _i2.PointDeService.t.id,
+  _i2.UserTable get user {
+    if (_user != null) return _user!;
+    _user = _i1.createRelationTable(
+      relationFieldName: 'user',
+      field: PersonnelSoignant.t.userId,
+      foreignField: _i2.User.t.id,
       tableRelation: tableRelation,
       createTable: (foreignTableRelation) =>
-          _i2.PointDeServiceTable(tableRelation: foreignTableRelation),
+          _i2.UserTable(tableRelation: foreignTableRelation),
     );
-    return _pointDeService!;
+    return _user!;
+  }
+
+  _i3.HopitalTable get hopital {
+    if (_hopital != null) return _hopital!;
+    _hopital = _i1.createRelationTable(
+      relationFieldName: 'hopital',
+      field: PersonnelSoignant.t.hopitalId,
+      foreignField: _i3.Hopital.t.id,
+      tableRelation: tableRelation,
+      createTable: (foreignTableRelation) =>
+          _i3.HopitalTable(tableRelation: foreignTableRelation),
+    );
+    return _hopital!;
+  }
+
+  _i4.PharmacieTable get pharmacie {
+    if (_pharmacie != null) return _pharmacie!;
+    _pharmacie = _i1.createRelationTable(
+      relationFieldName: 'pharmacie',
+      field: PersonnelSoignant.t.pharmacieId,
+      foreignField: _i4.Pharmacie.t.id,
+      tableRelation: tableRelation,
+      createTable: (foreignTableRelation) =>
+          _i4.PharmacieTable(tableRelation: foreignTableRelation),
+    );
+    return _pharmacie!;
   }
 
   @override
   List<_i1.Column> get columns => [
     id,
-    nomPersonnel,
-    prenomPersonnel,
-    email,
-    roleAcces,
-    motDePasseHash,
-    tokenSession,
-    dateDerniereConnexion,
-    qualification,
-    pointDeServiceId,
+    matricule,
+    specialite,
+    userId,
+    hopitalId,
+    pharmacieId,
   ];
 
   @override
   _i1.Table? getRelationTable(String relationField) {
-    if (relationField == 'pointDeService') {
-      return pointDeService;
+    if (relationField == 'user') {
+      return user;
+    }
+    if (relationField == 'hopital') {
+      return hopital;
+    }
+    if (relationField == 'pharmacie') {
+      return pharmacie;
     }
     return null;
   }
 }
 
 class PersonnelSoignantInclude extends _i1.IncludeObject {
-  PersonnelSoignantInclude._({_i2.PointDeServiceInclude? pointDeService}) {
-    _pointDeService = pointDeService;
+  PersonnelSoignantInclude._({
+    _i2.UserInclude? user,
+    _i3.HopitalInclude? hopital,
+    _i4.PharmacieInclude? pharmacie,
+  }) {
+    _user = user;
+    _hopital = hopital;
+    _pharmacie = pharmacie;
   }
 
-  _i2.PointDeServiceInclude? _pointDeService;
+  _i2.UserInclude? _user;
+
+  _i3.HopitalInclude? _hopital;
+
+  _i4.PharmacieInclude? _pharmacie;
 
   @override
-  Map<String, _i1.Include?> get includes => {'pointDeService': _pointDeService};
+  Map<String, _i1.Include?> get includes => {
+    'user': _user,
+    'hopital': _hopital,
+    'pharmacie': _pharmacie,
+  };
 
   @override
   _i1.Table<int?> get table => PersonnelSoignant.t;
@@ -445,6 +423,8 @@ class PersonnelSoignantRepository {
   const PersonnelSoignantRepository._();
 
   final attachRow = const PersonnelSoignantAttachRowRepository._();
+
+  final detachRow = const PersonnelSoignantDetachRowRepository._();
 
   /// Returns a list of [PersonnelSoignant]s matching the given query parameters.
   ///
@@ -741,27 +721,121 @@ class PersonnelSoignantRepository {
 class PersonnelSoignantAttachRowRepository {
   const PersonnelSoignantAttachRowRepository._();
 
-  /// Creates a relation between the given [PersonnelSoignant] and [PointDeService]
-  /// by setting the [PersonnelSoignant]'s foreign key `pointDeServiceId` to refer to the [PointDeService].
-  Future<void> pointDeService(
+  /// Creates a relation between the given [PersonnelSoignant] and [User]
+  /// by setting the [PersonnelSoignant]'s foreign key `userId` to refer to the [User].
+  Future<void> user(
     _i1.DatabaseSession session,
     PersonnelSoignant personnelSoignant,
-    _i2.PointDeService pointDeService, {
+    _i2.User user, {
     _i1.Transaction? transaction,
   }) async {
     if (personnelSoignant.id == null) {
       throw ArgumentError.notNull('personnelSoignant.id');
     }
-    if (pointDeService.id == null) {
-      throw ArgumentError.notNull('pointDeService.id');
+    if (user.id == null) {
+      throw ArgumentError.notNull('user.id');
+    }
+
+    var $personnelSoignant = personnelSoignant.copyWith(userId: user.id);
+    await session.db.updateRow<PersonnelSoignant>(
+      $personnelSoignant,
+      columns: [PersonnelSoignant.t.userId],
+      transaction: transaction,
+    );
+  }
+
+  /// Creates a relation between the given [PersonnelSoignant] and [Hopital]
+  /// by setting the [PersonnelSoignant]'s foreign key `hopitalId` to refer to the [Hopital].
+  Future<void> hopital(
+    _i1.DatabaseSession session,
+    PersonnelSoignant personnelSoignant,
+    _i3.Hopital hopital, {
+    _i1.Transaction? transaction,
+  }) async {
+    if (personnelSoignant.id == null) {
+      throw ArgumentError.notNull('personnelSoignant.id');
+    }
+    if (hopital.id == null) {
+      throw ArgumentError.notNull('hopital.id');
+    }
+
+    var $personnelSoignant = personnelSoignant.copyWith(hopitalId: hopital.id);
+    await session.db.updateRow<PersonnelSoignant>(
+      $personnelSoignant,
+      columns: [PersonnelSoignant.t.hopitalId],
+      transaction: transaction,
+    );
+  }
+
+  /// Creates a relation between the given [PersonnelSoignant] and [Pharmacie]
+  /// by setting the [PersonnelSoignant]'s foreign key `pharmacieId` to refer to the [Pharmacie].
+  Future<void> pharmacie(
+    _i1.DatabaseSession session,
+    PersonnelSoignant personnelSoignant,
+    _i4.Pharmacie pharmacie, {
+    _i1.Transaction? transaction,
+  }) async {
+    if (personnelSoignant.id == null) {
+      throw ArgumentError.notNull('personnelSoignant.id');
+    }
+    if (pharmacie.id == null) {
+      throw ArgumentError.notNull('pharmacie.id');
     }
 
     var $personnelSoignant = personnelSoignant.copyWith(
-      pointDeServiceId: pointDeService.id,
+      pharmacieId: pharmacie.id,
     );
     await session.db.updateRow<PersonnelSoignant>(
       $personnelSoignant,
-      columns: [PersonnelSoignant.t.pointDeServiceId],
+      columns: [PersonnelSoignant.t.pharmacieId],
+      transaction: transaction,
+    );
+  }
+}
+
+class PersonnelSoignantDetachRowRepository {
+  const PersonnelSoignantDetachRowRepository._();
+
+  /// Detaches the relation between this [PersonnelSoignant] and the [Hopital] set in `hopital`
+  /// by setting the [PersonnelSoignant]'s foreign key `hopitalId` to `null`.
+  ///
+  /// This removes the association between the two models without deleting
+  /// the related record.
+  Future<void> hopital(
+    _i1.DatabaseSession session,
+    PersonnelSoignant personnelSoignant, {
+    _i1.Transaction? transaction,
+  }) async {
+    if (personnelSoignant.id == null) {
+      throw ArgumentError.notNull('personnelSoignant.id');
+    }
+
+    var $personnelSoignant = personnelSoignant.copyWith(hopitalId: null);
+    await session.db.updateRow<PersonnelSoignant>(
+      $personnelSoignant,
+      columns: [PersonnelSoignant.t.hopitalId],
+      transaction: transaction,
+    );
+  }
+
+  /// Detaches the relation between this [PersonnelSoignant] and the [Pharmacie] set in `pharmacie`
+  /// by setting the [PersonnelSoignant]'s foreign key `pharmacieId` to `null`.
+  ///
+  /// This removes the association between the two models without deleting
+  /// the related record.
+  Future<void> pharmacie(
+    _i1.DatabaseSession session,
+    PersonnelSoignant personnelSoignant, {
+    _i1.Transaction? transaction,
+  }) async {
+    if (personnelSoignant.id == null) {
+      throw ArgumentError.notNull('personnelSoignant.id');
+    }
+
+    var $personnelSoignant = personnelSoignant.copyWith(pharmacieId: null);
+    await session.db.updateRow<PersonnelSoignant>(
+      $personnelSoignant,
+      columns: [PersonnelSoignant.t.pharmacieId],
       transaction: transaction,
     );
   }

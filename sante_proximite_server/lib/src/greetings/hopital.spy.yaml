@@ -1,0 +1,9 @@
+class: Hopital
+extends: StructureDeSante
+table: hopital
+fields:
+  urgences24h: bool, column=urgences_24h
+  capaciteLits: int, column=capacite_lits
+  specialites: String
+  description: String
+  typeHopital: String, column=type_hopital

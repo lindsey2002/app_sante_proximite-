@@ -1,10 +1,10 @@
-class: PointDeService
-table: point_de_service
+class: StructureDeSante
+#table: structure_de_sante
 fields:
   nomEtablissement: String
-  typeStructure: String
   adresse: String
   latitude: double
   longitude: double
   telephone: String?
+  email: String
   estActif: bool, default=true

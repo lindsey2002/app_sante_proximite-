@@ -17,24 +17,34 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _i3;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
-import 'greetings/greeting.dart' as _i5;
-import 'greetings/personnel_soignant.dart' as _i6;
-import 'greetings/plage_horaire.dart' as _i7;
-import 'greetings/point_de_service.dart' as _i8;
-import 'greetings/point_de_service_avec_distance.dart' as _i9;
-import 'greetings/profil_beneficiaire.dart' as _i10;
-import 'greetings/rendez_vous.dart' as _i11;
-import 'greetings/usager.dart' as _i12;
-import 'package:sante_proximite_server/src/generated/greetings/point_de_service_avec_distance.dart'
-    as _i13;
-export 'greetings/greeting.dart';
-export 'greetings/personnel_soignant.dart';
-export 'greetings/plage_horaire.dart';
-export 'greetings/point_de_service.dart';
-export 'greetings/point_de_service_avec_distance.dart';
-export 'greetings/profil_beneficiaire.dart';
+import 'greetings/fermeture.dart' as _i5;
+import 'greetings/rendez_vous.dart' as _i6;
+import 'greetings/evenement.dart' as _i7;
+import 'greetings/greeting.dart' as _i8;
+import 'greetings/hopital.dart' as _i9;
+import 'greetings/ordonnance.dart' as _i10;
+import 'greetings/personnel_soignant.dart' as _i11;
+import 'greetings/pharmacie.dart' as _i12;
+import 'greetings/point_de_service_avec_distance.dart' as _i13;
+import 'greetings/profil_patient.dart' as _i14;
+import 'greetings/rechercher_produit.dart' as _i15;
+import 'greetings/stock.dart' as _i16;
+import 'greetings/structure_de_sante.dart' as _i17;
+import 'greetings/user.dart' as _i18;
+export 'greetings/fermeture.dart';
 export 'greetings/rendez_vous.dart';
-export 'greetings/usager.dart';
+export 'greetings/evenement.dart';
+export 'greetings/greeting.dart';
+export 'greetings/hopital.dart';
+export 'greetings/ordonnance.dart';
+export 'greetings/personnel_soignant.dart';
+export 'greetings/pharmacie.dart';
+export 'greetings/point_de_service_avec_distance.dart';
+export 'greetings/profil_patient.dart';
+export 'greetings/rechercher_produit.dart';
+export 'greetings/stock.dart';
+export 'greetings/structure_de_sante.dart';
+export 'greetings/user.dart';
 
 class Protocol extends _i1.SerializationManagerServer {
   Protocol._();
@@ -45,8 +55,8 @@ class Protocol extends _i1.SerializationManagerServer {
 
   static final List<_i2.TableDefinition> targetTableDefinitions = [
     _i2.TableDefinition(
-      name: 'personnel_soignant',
-      dartName: 'PersonnelSoignant',
+      name: 'app_user',
+      dartName: 'User',
       schema: 'public',
       module: 'sante_proximite',
       columns: [
@@ -55,78 +65,48 @@ class Protocol extends _i1.SerializationManagerServer {
           columnType: _i2.ColumnType.bigint,
           isNullable: false,
           dartType: 'int?',
-          columnDefault: 'nextval(\'personnel_soignant_id_seq\'::regclass)',
+          columnDefault: 'nextval(\'app_user_id_seq\'::regclass)',
         ),
         _i2.ColumnDefinition(
-          name: 'nomPersonnel',
+          name: 'nom_utilisateur',
           columnType: _i2.ColumnType.text,
           isNullable: false,
           dartType: 'String',
         ),
         _i2.ColumnDefinition(
-          name: 'prenomPersonnel',
+          name: 'prenom_utilisateur',
           columnType: _i2.ColumnType.text,
           isNullable: false,
           dartType: 'String',
         ),
         _i2.ColumnDefinition(
-          name: 'email',
-          columnType: _i2.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _i2.ColumnDefinition(
-          name: 'roleAcces',
-          columnType: _i2.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _i2.ColumnDefinition(
-          name: 'motDePasseHash',
-          columnType: _i2.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _i2.ColumnDefinition(
-          name: 'tokenSession',
+          name: 'telephone',
           columnType: _i2.ColumnType.text,
           isNullable: true,
           dartType: 'String?',
         ),
         _i2.ColumnDefinition(
-          name: 'dateDerniereConnexion',
-          columnType: _i2.ColumnType.timestampWithoutTimeZone,
-          isNullable: true,
-          dartType: 'DateTime?',
-        ),
-        _i2.ColumnDefinition(
-          name: 'qualification',
-          columnType: _i2.ColumnType.text,
+          name: 'authUserId',
+          columnType: _i2.ColumnType.uuid,
           isNullable: false,
-          dartType: 'String',
-        ),
-        _i2.ColumnDefinition(
-          name: 'pointDeServiceId',
-          columnType: _i2.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
+          dartType: 'UuidValue',
         ),
       ],
       foreignKeys: [
         _i2.ForeignKeyDefinition(
-          constraintName: 'personnel_soignant_fk_0',
-          columns: ['pointDeServiceId'],
-          referenceTable: 'point_de_service',
+          constraintName: 'app_user_fk_0',
+          columns: ['authUserId'],
+          referenceTable: 'serverpod_auth_core_user',
           referenceTableSchema: 'public',
           referenceColumns: ['id'],
           onUpdate: _i2.ForeignKeyAction.noAction,
-          onDelete: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.cascade,
           matchType: null,
         ),
       ],
       indexes: [
         _i2.IndexDefinition(
-          indexName: 'personnel_soignant_pkey',
+          indexName: 'app_user_pkey',
           tableSpace: null,
           elements: [
             _i2.IndexElementDefinition(
@@ -138,101 +118,25 @@ class Protocol extends _i1.SerializationManagerServer {
           isUnique: true,
           isPrimary: true,
         ),
-      ],
-      managed: true,
-    ),
-    _i2.TableDefinition(
-      name: 'plage_horaire',
-      dartName: 'PlageHoraire',
-      schema: 'public',
-      module: 'sante_proximite',
-      columns: [
-        _i2.ColumnDefinition(
-          name: 'id',
-          columnType: _i2.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int?',
-          columnDefault: 'nextval(\'plage_horaire_id_seq\'::regclass)',
-        ),
-        _i2.ColumnDefinition(
-          name: 'personnelSoignantId',
-          columnType: _i2.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _i2.ColumnDefinition(
-          name: 'dateDuJour',
-          columnType: _i2.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _i2.ColumnDefinition(
-          name: 'heureDebut',
-          columnType: _i2.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _i2.ColumnDefinition(
-          name: 'heureFin',
-          columnType: _i2.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _i2.ColumnDefinition(
-          name: 'estReservee',
-          columnType: _i2.ColumnType.boolean,
-          isNullable: false,
-          dartType: 'bool',
-        ),
-        _i2.ColumnDefinition(
-          name: 'pointDeServiceId',
-          columnType: _i2.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-      ],
-      foreignKeys: [
-        _i2.ForeignKeyDefinition(
-          constraintName: 'plage_horaire_fk_0',
-          columns: ['personnelSoignantId'],
-          referenceTable: 'personnel_soignant',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _i2.ForeignKeyAction.noAction,
-          onDelete: _i2.ForeignKeyAction.noAction,
-          matchType: null,
-        ),
-        _i2.ForeignKeyDefinition(
-          constraintName: 'plage_horaire_fk_1',
-          columns: ['pointDeServiceId'],
-          referenceTable: 'point_de_service',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _i2.ForeignKeyAction.noAction,
-          onDelete: _i2.ForeignKeyAction.noAction,
-          matchType: null,
-        ),
-      ],
-      indexes: [
         _i2.IndexDefinition(
-          indexName: 'plage_horaire_pkey',
+          indexName: 'app_user_auth_user_unique_idx',
           tableSpace: null,
           elements: [
             _i2.IndexElementDefinition(
               type: _i2.IndexElementDefinitionType.column,
-              definition: 'id',
+              definition: 'authUserId',
             ),
           ],
           type: 'btree',
           isUnique: true,
-          isPrimary: true,
+          isPrimary: false,
         ),
       ],
       managed: true,
     ),
     _i2.TableDefinition(
-      name: 'point_de_service',
-      dartName: 'PointDeService',
+      name: 'hopital',
+      dartName: 'Hopital',
       schema: 'public',
       module: 'sante_proximite',
       columns: [
@@ -241,16 +145,10 @@ class Protocol extends _i1.SerializationManagerServer {
           columnType: _i2.ColumnType.bigint,
           isNullable: false,
           dartType: 'int?',
-          columnDefault: 'nextval(\'point_de_service_id_seq\'::regclass)',
+          columnDefault: 'nextval(\'hopital_id_seq\'::regclass)',
         ),
         _i2.ColumnDefinition(
           name: 'nomEtablissement',
-          columnType: _i2.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _i2.ColumnDefinition(
-          name: 'typeStructure',
           columnType: _i2.ColumnType.text,
           isNullable: false,
           dartType: 'String',
@@ -280,17 +178,53 @@ class Protocol extends _i1.SerializationManagerServer {
           dartType: 'String?',
         ),
         _i2.ColumnDefinition(
+          name: 'email',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
           name: 'estActif',
           columnType: _i2.ColumnType.boolean,
           isNullable: false,
           dartType: 'bool',
           columnDefault: 'true',
         ),
+        _i2.ColumnDefinition(
+          name: 'urgences_24h',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'capacite_lits',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'specialites',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'description',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'type_hopital',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
       ],
       foreignKeys: [],
       indexes: [
         _i2.IndexDefinition(
-          indexName: 'point_de_service_pkey',
+          indexName: 'hopital_pkey',
           tableSpace: null,
           elements: [
             _i2.IndexElementDefinition(
@@ -306,8 +240,8 @@ class Protocol extends _i1.SerializationManagerServer {
       managed: true,
     ),
     _i2.TableDefinition(
-      name: 'profil_beneficiaire',
-      dartName: 'ProfilBeneficiaire',
+      name: 'ordonnance',
+      dartName: 'Ordonnance',
       schema: 'public',
       module: 'sante_proximite',
       columns: [
@@ -316,16 +250,310 @@ class Protocol extends _i1.SerializationManagerServer {
           columnType: _i2.ColumnType.bigint,
           isNullable: false,
           dartType: 'int?',
-          columnDefault: 'nextval(\'profil_beneficiaire_id_seq\'::regclass)',
+          columnDefault: 'nextval(\'ordonnance_id_seq\'::regclass)',
         ),
         _i2.ColumnDefinition(
-          name: 'nom',
+          name: 'dateEmission',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'dateExpiration',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'description',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'statut',
           columnType: _i2.ColumnType.text,
           isNullable: false,
           dartType: 'String',
         ),
         _i2.ColumnDefinition(
-          name: 'prenom',
+          name: 'photoOrdonnance',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'profilPatientId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'pharmacieId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'ordonnance_fk_0',
+          columns: ['profilPatientId'],
+          referenceTable: 'profil_patient',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _i2.ForeignKeyDefinition(
+          constraintName: 'ordonnance_fk_1',
+          columns: ['pharmacieId'],
+          referenceTable: 'pharmacie',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'ordonnance_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'personnel_soignant',
+      dartName: 'PersonnelSoignant',
+      schema: 'public',
+      module: 'sante_proximite',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'personnel_soignant_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'matricule',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'specialite',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'hopitalId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'pharmacieId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'personnel_soignant_fk_0',
+          columns: ['userId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _i2.ForeignKeyDefinition(
+          constraintName: 'personnel_soignant_fk_1',
+          columns: ['hopitalId'],
+          referenceTable: 'hopital',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _i2.ForeignKeyDefinition(
+          constraintName: 'personnel_soignant_fk_2',
+          columns: ['pharmacieId'],
+          referenceTable: 'pharmacie',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'personnel_soignant_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'personnel_soignant_user_unique_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'pharmacie',
+      dartName: 'Pharmacie',
+      schema: 'public',
+      module: 'sante_proximite',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'pharmacie_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'nomEtablissement',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'adresse',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'latitude',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'longitude',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'telephone',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'email',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'estActif',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+        _i2.ColumnDefinition(
+          name: 'pharmacie_de_garde',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'statut_ouverture',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'numero_licence',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'pharmacie_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'profil_patient',
+      dartName: 'ProfilPatient',
+      schema: 'public',
+      module: 'sante_proximite',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'profil_patient_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'nom_patient',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'prenom_patient',
           columnType: _i2.ColumnType.text,
           isNullable: false,
           dartType: 'String',
@@ -337,13 +565,31 @@ class Protocol extends _i1.SerializationManagerServer {
           dartType: 'String',
         ),
         _i2.ColumnDefinition(
-          name: 'age',
-          columnType: _i2.ColumnType.bigint,
+          name: 'dateNaissance',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
           isNullable: false,
-          dartType: 'int',
+          dartType: 'DateTime',
         ),
         _i2.ColumnDefinition(
-          name: 'usagerId',
+          name: 'telephone',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'adresse',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'groupe_sanguin',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
           columnType: _i2.ColumnType.bigint,
           isNullable: false,
           dartType: 'int',
@@ -351,9 +597,9 @@ class Protocol extends _i1.SerializationManagerServer {
       ],
       foreignKeys: [
         _i2.ForeignKeyDefinition(
-          constraintName: 'profil_beneficiaire_fk_0',
-          columns: ['usagerId'],
-          referenceTable: 'usager',
+          constraintName: 'profil_patient_fk_0',
+          columns: ['userId'],
+          referenceTable: 'app_user',
           referenceTableSchema: 'public',
           referenceColumns: ['id'],
           onUpdate: _i2.ForeignKeyAction.noAction,
@@ -363,7 +609,74 @@ class Protocol extends _i1.SerializationManagerServer {
       ],
       indexes: [
         _i2.IndexDefinition(
-          indexName: 'profil_beneficiaire_pkey',
+          indexName: 'profil_patient_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'recherche_de_produit',
+      dartName: 'RechercherProduit',
+      schema: 'public',
+      module: 'sante_proximite',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'recherche_de_produit_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'termeRecherche',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'dateHeure',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'rayonKm',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'profilPatientId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'recherche_de_produit_fk_0',
+          columns: ['profilPatientId'],
+          referenceTable: 'profil_patient',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'recherche_de_produit_pkey',
           tableSpace: null,
           elements: [
             _i2.IndexElementDefinition(
@@ -392,13 +705,37 @@ class Protocol extends _i1.SerializationManagerServer {
           columnDefault: 'nextval(\'rendez_vous_id_seq\'::regclass)',
         ),
         _i2.ColumnDefinition(
-          name: 'dateRdv',
+          name: 'titre',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'description',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'dateDebut',
           columnType: _i2.ColumnType.timestampWithoutTimeZone,
           isNullable: false,
           dartType: 'DateTime',
         ),
         _i2.ColumnDefinition(
-          name: 'heure',
+          name: 'dateFin',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'typeEvenement',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'dateHeure',
           columnType: _i2.ColumnType.timestampWithoutTimeZone,
           isNullable: false,
           dartType: 'DateTime',
@@ -410,47 +747,35 @@ class Protocol extends _i1.SerializationManagerServer {
           dartType: 'String',
         ),
         _i2.ColumnDefinition(
-          name: 'recapitulatifDescription',
+          name: 'motif',
           columnType: _i2.ColumnType.text,
           isNullable: true,
           dartType: 'String?',
         ),
         _i2.ColumnDefinition(
-          name: 'codeRdv',
-          columnType: _i2.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _i2.ColumnDefinition(
-          name: 'pieceJointeUrl',
+          name: 'commentaire',
           columnType: _i2.ColumnType.text,
           isNullable: true,
           dartType: 'String?',
         ),
         _i2.ColumnDefinition(
-          name: 'plageHoraireId',
+          name: 'profilPatientId',
           columnType: _i2.ColumnType.bigint,
           isNullable: false,
           dartType: 'int',
         ),
         _i2.ColumnDefinition(
-          name: 'profilBeneficiaireId',
+          name: 'hopitalId',
           columnType: _i2.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _i2.ColumnDefinition(
-          name: 'pointDeServiceId',
-          columnType: _i2.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
+          isNullable: true,
+          dartType: 'int?',
         ),
       ],
       foreignKeys: [
         _i2.ForeignKeyDefinition(
           constraintName: 'rendez_vous_fk_0',
-          columns: ['plageHoraireId'],
-          referenceTable: 'plage_horaire',
+          columns: ['profilPatientId'],
+          referenceTable: 'profil_patient',
           referenceTableSchema: 'public',
           referenceColumns: ['id'],
           onUpdate: _i2.ForeignKeyAction.noAction,
@@ -459,18 +784,8 @@ class Protocol extends _i1.SerializationManagerServer {
         ),
         _i2.ForeignKeyDefinition(
           constraintName: 'rendez_vous_fk_1',
-          columns: ['profilBeneficiaireId'],
-          referenceTable: 'profil_beneficiaire',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _i2.ForeignKeyAction.noAction,
-          onDelete: _i2.ForeignKeyAction.noAction,
-          matchType: null,
-        ),
-        _i2.ForeignKeyDefinition(
-          constraintName: 'rendez_vous_fk_2',
-          columns: ['pointDeServiceId'],
-          referenceTable: 'point_de_service',
+          columns: ['hopitalId'],
+          referenceTable: 'hopital',
           referenceTableSchema: 'public',
           referenceColumns: ['id'],
           onUpdate: _i2.ForeignKeyAction.noAction,
@@ -496,8 +811,8 @@ class Protocol extends _i1.SerializationManagerServer {
       managed: true,
     ),
     _i2.TableDefinition(
-      name: 'usager',
-      dartName: 'Usager',
+      name: 'stock',
+      dartName: 'Stock',
       schema: 'public',
       module: 'sante_proximite',
       columns: [
@@ -506,55 +821,70 @@ class Protocol extends _i1.SerializationManagerServer {
           columnType: _i2.ColumnType.bigint,
           isNullable: false,
           dartType: 'int?',
-          columnDefault: 'nextval(\'usager_id_seq\'::regclass)',
+          columnDefault: 'nextval(\'stock_id_seq\'::regclass)',
         ),
         _i2.ColumnDefinition(
-          name: 'nom',
+          name: 'nomProduit',
           columnType: _i2.ColumnType.text,
           isNullable: false,
           dartType: 'String',
         ),
         _i2.ColumnDefinition(
-          name: 'prenom',
-          columnType: _i2.ColumnType.text,
+          name: 'quantite',
+          columnType: _i2.ColumnType.bigint,
           isNullable: false,
-          dartType: 'String',
+          dartType: 'int',
         ),
         _i2.ColumnDefinition(
-          name: 'telephone',
-          columnType: _i2.ColumnType.text,
+          name: 'prix',
+          columnType: _i2.ColumnType.doublePrecision,
           isNullable: false,
-          dartType: 'String',
+          dartType: 'double',
         ),
         _i2.ColumnDefinition(
-          name: 'email',
-          columnType: _i2.ColumnType.text,
+          name: 'disponibilite',
+          columnType: _i2.ColumnType.boolean,
           isNullable: false,
-          dartType: 'String',
+          dartType: 'bool',
         ),
         _i2.ColumnDefinition(
-          name: 'motDePasseHash',
-          columnType: _i2.ColumnType.text,
+          name: 'rechercheProduitId',
+          columnType: _i2.ColumnType.bigint,
           isNullable: false,
-          dartType: 'String',
+          dartType: 'int',
         ),
         _i2.ColumnDefinition(
-          name: 'tokenSession',
-          columnType: _i2.ColumnType.text,
+          name: 'pharmacieId',
+          columnType: _i2.ColumnType.bigint,
           isNullable: true,
-          dartType: 'String?',
-        ),
-        _i2.ColumnDefinition(
-          name: 'dateDerniereConnexion',
-          columnType: _i2.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
+          dartType: 'int?',
         ),
       ],
-      foreignKeys: [],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'stock_fk_0',
+          columns: ['rechercheProduitId'],
+          referenceTable: 'recherche_de_produit',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _i2.ForeignKeyDefinition(
+          constraintName: 'stock_fk_1',
+          columns: ['pharmacieId'],
+          referenceTable: 'pharmacie',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
       indexes: [
         _i2.IndexDefinition(
-          indexName: 'usager_pkey',
+          indexName: 'stock_pkey',
           tableSpace: null,
           elements: [
             _i2.IndexElementDefinition(
@@ -601,63 +931,92 @@ class Protocol extends _i1.SerializationManagerServer {
       }
     }
 
-    if (t == _i5.Greeting) {
-      return _i5.Greeting.fromJson(data) as T;
+    if (t == _i5.Fermeture) {
+      return _i5.Fermeture.fromJson(data) as T;
     }
-    if (t == _i6.PersonnelSoignant) {
-      return _i6.PersonnelSoignant.fromJson(data) as T;
+    if (t == _i6.RendezVous) {
+      return _i6.RendezVous.fromJson(data) as T;
     }
-    if (t == _i7.PlageHoraire) {
-      return _i7.PlageHoraire.fromJson(data) as T;
+    if (t == _i7.Evenement) {
+      return _i7.Evenement.fromJson(data) as T;
     }
-    if (t == _i8.PointDeService) {
-      return _i8.PointDeService.fromJson(data) as T;
+    if (t == _i8.Greeting) {
+      return _i8.Greeting.fromJson(data) as T;
     }
-    if (t == _i9.PointDeServiceAvecDistance) {
-      return _i9.PointDeServiceAvecDistance.fromJson(data) as T;
+    if (t == _i9.Hopital) {
+      return _i9.Hopital.fromJson(data) as T;
     }
-    if (t == _i10.ProfilBeneficiaire) {
-      return _i10.ProfilBeneficiaire.fromJson(data) as T;
+    if (t == _i10.Ordonnance) {
+      return _i10.Ordonnance.fromJson(data) as T;
     }
-    if (t == _i11.RendezVous) {
-      return _i11.RendezVous.fromJson(data) as T;
+    if (t == _i11.PersonnelSoignant) {
+      return _i11.PersonnelSoignant.fromJson(data) as T;
     }
-    if (t == _i12.Usager) {
-      return _i12.Usager.fromJson(data) as T;
+    if (t == _i12.Pharmacie) {
+      return _i12.Pharmacie.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i5.Greeting?>()) {
-      return (data != null ? _i5.Greeting.fromJson(data) : null) as T;
+    if (t == _i13.StructureDeSanteAvecDistance) {
+      return _i13.StructureDeSanteAvecDistance.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i6.PersonnelSoignant?>()) {
-      return (data != null ? _i6.PersonnelSoignant.fromJson(data) : null) as T;
+    if (t == _i14.ProfilPatient) {
+      return _i14.ProfilPatient.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i7.PlageHoraire?>()) {
-      return (data != null ? _i7.PlageHoraire.fromJson(data) : null) as T;
+    if (t == _i15.RechercherProduit) {
+      return _i15.RechercherProduit.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i8.PointDeService?>()) {
-      return (data != null ? _i8.PointDeService.fromJson(data) : null) as T;
+    if (t == _i16.Stock) {
+      return _i16.Stock.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i9.PointDeServiceAvecDistance?>()) {
+    if (t == _i17.StructureDeSante) {
+      return _i17.StructureDeSante.fromJson(data) as T;
+    }
+    if (t == _i18.User) {
+      return _i18.User.fromJson(data) as T;
+    }
+    if (t == _i1.getType<_i5.Fermeture?>()) {
+      return (data != null ? _i5.Fermeture.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i6.RendezVous?>()) {
+      return (data != null ? _i6.RendezVous.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i7.Evenement?>()) {
+      return (data != null ? _i7.Evenement.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i8.Greeting?>()) {
+      return (data != null ? _i8.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i9.Hopital?>()) {
+      return (data != null ? _i9.Hopital.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i10.Ordonnance?>()) {
+      return (data != null ? _i10.Ordonnance.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i11.PersonnelSoignant?>()) {
+      return (data != null ? _i11.PersonnelSoignant.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i12.Pharmacie?>()) {
+      return (data != null ? _i12.Pharmacie.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i13.StructureDeSanteAvecDistance?>()) {
       return (data != null
-              ? _i9.PointDeServiceAvecDistance.fromJson(data)
+              ? _i13.StructureDeSanteAvecDistance.fromJson(data)
               : null)
           as T;
     }
-    if (t == _i1.getType<_i10.ProfilBeneficiaire?>()) {
-      return (data != null ? _i10.ProfilBeneficiaire.fromJson(data) : null)
-          as T;
+    if (t == _i1.getType<_i14.ProfilPatient?>()) {
+      return (data != null ? _i14.ProfilPatient.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i11.RendezVous?>()) {
-      return (data != null ? _i11.RendezVous.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i15.RechercherProduit?>()) {
+      return (data != null ? _i15.RechercherProduit.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i12.Usager?>()) {
-      return (data != null ? _i12.Usager.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i16.Stock?>()) {
+      return (data != null ? _i16.Stock.fromJson(data) : null) as T;
     }
-    if (t == List<_i13.PointDeServiceAvecDistance>) {
-      return (data as List)
-              .map((e) => deserialize<_i13.PointDeServiceAvecDistance>(e))
-              .toList()
-          as T;
+    if (t == _i1.getType<_i17.StructureDeSante?>()) {
+      return (data != null ? _i17.StructureDeSante.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i18.User?>()) {
+      return (data != null ? _i18.User.fromJson(data) : null) as T;
     }
     try {
       return _i3.Protocol().deserialize<T>(data, t);
@@ -673,14 +1032,20 @@ class Protocol extends _i1.SerializationManagerServer {
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
-      _i5.Greeting => 'Greeting',
-      _i6.PersonnelSoignant => 'PersonnelSoignant',
-      _i7.PlageHoraire => 'PlageHoraire',
-      _i8.PointDeService => 'PointDeService',
-      _i9.PointDeServiceAvecDistance => 'PointDeServiceAvecDistance',
-      _i10.ProfilBeneficiaire => 'ProfilBeneficiaire',
-      _i11.RendezVous => 'RendezVous',
-      _i12.Usager => 'Usager',
+      _i5.Fermeture => 'Fermeture',
+      _i6.RendezVous => 'RendezVous',
+      _i7.Evenement => 'Evenement',
+      _i8.Greeting => 'Greeting',
+      _i9.Hopital => 'Hopital',
+      _i10.Ordonnance => 'Ordonnance',
+      _i11.PersonnelSoignant => 'PersonnelSoignant',
+      _i12.Pharmacie => 'Pharmacie',
+      _i13.StructureDeSanteAvecDistance => 'StructureDeSanteAvecDistance',
+      _i14.ProfilPatient => 'ProfilPatient',
+      _i15.RechercherProduit => 'RechercherProduit',
+      _i16.Stock => 'Stock',
+      _i17.StructureDeSante => 'StructureDeSante',
+      _i18.User => 'User',
       _ => null,
     };
   }
@@ -698,22 +1063,34 @@ class Protocol extends _i1.SerializationManagerServer {
     }
 
     switch (data) {
-      case _i5.Greeting():
-        return 'Greeting';
-      case _i6.PersonnelSoignant():
-        return 'PersonnelSoignant';
-      case _i7.PlageHoraire():
-        return 'PlageHoraire';
-      case _i8.PointDeService():
-        return 'PointDeService';
-      case _i9.PointDeServiceAvecDistance():
-        return 'PointDeServiceAvecDistance';
-      case _i10.ProfilBeneficiaire():
-        return 'ProfilBeneficiaire';
-      case _i11.RendezVous():
+      case _i5.Fermeture():
+        return 'Fermeture';
+      case _i6.RendezVous():
         return 'RendezVous';
-      case _i12.Usager():
-        return 'Usager';
+      case _i7.Evenement():
+        return 'Evenement';
+      case _i8.Greeting():
+        return 'Greeting';
+      case _i9.Hopital():
+        return 'Hopital';
+      case _i10.Ordonnance():
+        return 'Ordonnance';
+      case _i11.PersonnelSoignant():
+        return 'PersonnelSoignant';
+      case _i12.Pharmacie():
+        return 'Pharmacie';
+      case _i13.StructureDeSanteAvecDistance():
+        return 'StructureDeSanteAvecDistance';
+      case _i14.ProfilPatient():
+        return 'ProfilPatient';
+      case _i15.RechercherProduit():
+        return 'RechercherProduit';
+      case _i16.Stock():
+        return 'Stock';
+      case _i17.StructureDeSante():
+        return 'StructureDeSante';
+      case _i18.User():
+        return 'User';
     }
     className = _i2.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -736,29 +1113,47 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
-    if (dataClassName == 'Greeting') {
-      return deserialize<_i5.Greeting>(data['data']);
-    }
-    if (dataClassName == 'PersonnelSoignant') {
-      return deserialize<_i6.PersonnelSoignant>(data['data']);
-    }
-    if (dataClassName == 'PlageHoraire') {
-      return deserialize<_i7.PlageHoraire>(data['data']);
-    }
-    if (dataClassName == 'PointDeService') {
-      return deserialize<_i8.PointDeService>(data['data']);
-    }
-    if (dataClassName == 'PointDeServiceAvecDistance') {
-      return deserialize<_i9.PointDeServiceAvecDistance>(data['data']);
-    }
-    if (dataClassName == 'ProfilBeneficiaire') {
-      return deserialize<_i10.ProfilBeneficiaire>(data['data']);
+    if (dataClassName == 'Fermeture') {
+      return deserialize<_i5.Fermeture>(data['data']);
     }
     if (dataClassName == 'RendezVous') {
-      return deserialize<_i11.RendezVous>(data['data']);
+      return deserialize<_i6.RendezVous>(data['data']);
     }
-    if (dataClassName == 'Usager') {
-      return deserialize<_i12.Usager>(data['data']);
+    if (dataClassName == 'Evenement') {
+      return deserialize<_i7.Evenement>(data['data']);
+    }
+    if (dataClassName == 'Greeting') {
+      return deserialize<_i8.Greeting>(data['data']);
+    }
+    if (dataClassName == 'Hopital') {
+      return deserialize<_i9.Hopital>(data['data']);
+    }
+    if (dataClassName == 'Ordonnance') {
+      return deserialize<_i10.Ordonnance>(data['data']);
+    }
+    if (dataClassName == 'PersonnelSoignant') {
+      return deserialize<_i11.PersonnelSoignant>(data['data']);
+    }
+    if (dataClassName == 'Pharmacie') {
+      return deserialize<_i12.Pharmacie>(data['data']);
+    }
+    if (dataClassName == 'StructureDeSanteAvecDistance') {
+      return deserialize<_i13.StructureDeSanteAvecDistance>(data['data']);
+    }
+    if (dataClassName == 'ProfilPatient') {
+      return deserialize<_i14.ProfilPatient>(data['data']);
+    }
+    if (dataClassName == 'RechercherProduit') {
+      return deserialize<_i15.RechercherProduit>(data['data']);
+    }
+    if (dataClassName == 'Stock') {
+      return deserialize<_i16.Stock>(data['data']);
+    }
+    if (dataClassName == 'StructureDeSante') {
+      return deserialize<_i17.StructureDeSante>(data['data']);
+    }
+    if (dataClassName == 'User') {
+      return deserialize<_i18.User>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -796,18 +1191,24 @@ class Protocol extends _i1.SerializationManagerServer {
       }
     }
     switch (t) {
-      case _i6.PersonnelSoignant:
-        return _i6.PersonnelSoignant.t;
-      case _i7.PlageHoraire:
-        return _i7.PlageHoraire.t;
-      case _i8.PointDeService:
-        return _i8.PointDeService.t;
-      case _i10.ProfilBeneficiaire:
-        return _i10.ProfilBeneficiaire.t;
-      case _i11.RendezVous:
-        return _i11.RendezVous.t;
-      case _i12.Usager:
-        return _i12.Usager.t;
+      case _i6.RendezVous:
+        return _i6.RendezVous.t;
+      case _i9.Hopital:
+        return _i9.Hopital.t;
+      case _i10.Ordonnance:
+        return _i10.Ordonnance.t;
+      case _i11.PersonnelSoignant:
+        return _i11.PersonnelSoignant.t;
+      case _i12.Pharmacie:
+        return _i12.Pharmacie.t;
+      case _i14.ProfilPatient:
+        return _i14.ProfilPatient.t;
+      case _i15.RechercherProduit:
+        return _i15.RechercherProduit.t;
+      case _i16.Stock:
+        return _i16.Stock.t;
+      case _i18.User:
+        return _i18.User.t;
     }
     return null;
   }

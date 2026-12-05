@@ -1,0 +1,11 @@
+class: ProfilPatient
+table: profil_patient
+fields:
+  nomPatient: String, column=nom_patient
+  prenomPatient: String, column=prenom_patient
+  lienParente: String
+  dateNaissance: DateTime
+  telephone: String?
+  adresse: String
+  groupeSanguin: String?, column=groupe_sanguin
+  user: User?, relation

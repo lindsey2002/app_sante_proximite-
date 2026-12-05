@@ -11,43 +11,58 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:serverpod_client/serverpod_client.dart' as _i1;
+import '../protocol.dart' as _i1;
+import 'package:serverpod_client/serverpod_client.dart' as _i2;
 
-abstract class PointDeService implements _i1.SerializableModel {
-  PointDeService._({
+abstract class Pharmacie extends _i1.StructureDeSante
+    implements _i2.SerializableModel {
+  Pharmacie._({
     this.id,
-    required this.nomEtablissement,
-    required this.typeStructure,
-    required this.adresse,
-    required this.latitude,
-    required this.longitude,
-    this.telephone,
-    bool? estActif,
-  }) : estActif = estActif ?? true;
+    required super.nomEtablissement,
+    required super.adresse,
+    required super.latitude,
+    required super.longitude,
+    super.telephone,
+    required super.email,
+    super.estActif,
+    required this.pharmacieDeGarde,
+    required this.statutOuverture,
+    required this.numeroLicence,
+  });
 
-  factory PointDeService({
+  factory Pharmacie({
     int? id,
     required String nomEtablissement,
-    required String typeStructure,
     required String adresse,
     required double latitude,
     required double longitude,
     String? telephone,
+    required String email,
     bool? estActif,
-  }) = _PointDeServiceImpl;
+    required bool pharmacieDeGarde,
+    required bool statutOuverture,
+    required String numeroLicence,
+  }) = _PharmacieImpl;
 
-  factory PointDeService.fromJson(Map<String, dynamic> jsonSerialization) {
-    return PointDeService(
+  factory Pharmacie.fromJson(Map<String, dynamic> jsonSerialization) {
+    return Pharmacie(
       id: jsonSerialization['id'] as int?,
       nomEtablissement: jsonSerialization['nomEtablissement'] as String,
-      typeStructure: jsonSerialization['typeStructure'] as String,
       adresse: jsonSerialization['adresse'] as String,
       latitude: (jsonSerialization['latitude'] as num).toDouble(),
       longitude: (jsonSerialization['longitude'] as num).toDouble(),
       telephone: jsonSerialization['telephone'] as String?,
+      email: jsonSerialization['email'] as String,
       estActif: jsonSerialization['estActif'] == null
           ? null
-          : _i1.BoolJsonExtension.fromJson(jsonSerialization['estActif']),
+          : _i2.BoolJsonExtension.fromJson(jsonSerialization['estActif']),
+      pharmacieDeGarde: _i2.BoolJsonExtension.fromJson(
+        jsonSerialization['pharmacieDeGarde'],
+      ),
+      statutOuverture: _i2.BoolJsonExtension.fromJson(
+        jsonSerialization['statutOuverture'],
+      ),
+      numeroLicence: jsonSerialization['numeroLicence'] as String,
     );
   }
 
@@ -56,100 +71,111 @@ abstract class PointDeService implements _i1.SerializableModel {
   /// the id will be null.
   int? id;
 
-  String nomEtablissement;
+  bool pharmacieDeGarde;
 
-  String typeStructure;
+  bool statutOuverture;
 
-  String adresse;
+  String numeroLicence;
 
-  double latitude;
-
-  double longitude;
-
-  String? telephone;
-
-  bool estActif;
-
-  /// Returns a shallow copy of this [PointDeService]
+  /// Returns a shallow copy of this [Pharmacie]
   /// with some or all fields replaced by the given arguments.
-  @_i1.useResult
-  PointDeService copyWith({
+  @override
+  @_i2.useResult
+  Pharmacie copyWith({
     int? id,
     String? nomEtablissement,
-    String? typeStructure,
     String? adresse,
     double? latitude,
     double? longitude,
-    String? telephone,
+    Object? telephone,
+    String? email,
     bool? estActif,
+    bool? pharmacieDeGarde,
+    bool? statutOuverture,
+    String? numeroLicence,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
-      '__className__': 'PointDeService',
+      '__className__': 'Pharmacie',
       if (id != null) 'id': id,
       'nomEtablissement': nomEtablissement,
-      'typeStructure': typeStructure,
       'adresse': adresse,
       'latitude': latitude,
       'longitude': longitude,
       if (telephone != null) 'telephone': telephone,
+      'email': email,
       'estActif': estActif,
+      'pharmacieDeGarde': pharmacieDeGarde,
+      'statutOuverture': statutOuverture,
+      'numeroLicence': numeroLicence,
     };
   }
 
   @override
   String toString() {
-    return _i1.SerializationManager.encode(this);
+    return _i2.SerializationManager.encode(this);
   }
 }
 
 class _Undefined {}
 
-class _PointDeServiceImpl extends PointDeService {
-  _PointDeServiceImpl({
+class _PharmacieImpl extends Pharmacie {
+  _PharmacieImpl({
     int? id,
     required String nomEtablissement,
-    required String typeStructure,
     required String adresse,
     required double latitude,
     required double longitude,
     String? telephone,
+    required String email,
     bool? estActif,
+    required bool pharmacieDeGarde,
+    required bool statutOuverture,
+    required String numeroLicence,
   }) : super._(
          id: id,
          nomEtablissement: nomEtablissement,
-         typeStructure: typeStructure,
          adresse: adresse,
          latitude: latitude,
          longitude: longitude,
          telephone: telephone,
+         email: email,
          estActif: estActif,
+         pharmacieDeGarde: pharmacieDeGarde,
+         statutOuverture: statutOuverture,
+         numeroLicence: numeroLicence,
        );
 
-  /// Returns a shallow copy of this [PointDeService]
+  /// Returns a shallow copy of this [Pharmacie]
   /// with some or all fields replaced by the given arguments.
-  @_i1.useResult
+  @_i2.useResult
   @override
-  PointDeService copyWith({
+  Pharmacie copyWith({
     Object? id = _Undefined,
     String? nomEtablissement,
-    String? typeStructure,
     String? adresse,
     double? latitude,
     double? longitude,
     Object? telephone = _Undefined,
+    String? email,
     bool? estActif,
+    bool? pharmacieDeGarde,
+    bool? statutOuverture,
+    String? numeroLicence,
   }) {
-    return PointDeService(
+    return Pharmacie(
       id: id is int? ? id : this.id,
       nomEtablissement: nomEtablissement ?? this.nomEtablissement,
-      typeStructure: typeStructure ?? this.typeStructure,
       adresse: adresse ?? this.adresse,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       telephone: telephone is String? ? telephone : this.telephone,
+      email: email ?? this.email,
       estActif: estActif ?? this.estActif,
+      pharmacieDeGarde: pharmacieDeGarde ?? this.pharmacieDeGarde,
+      statutOuverture: statutOuverture ?? this.statutOuverture,
+      numeroLicence: numeroLicence ?? this.numeroLicence,
     );
   }
 }

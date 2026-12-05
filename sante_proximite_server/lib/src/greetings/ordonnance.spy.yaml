@@ -1,0 +1,10 @@
+class: Ordonnance
+table: ordonnance
+fields:
+  dateEmission: DateTime
+  dateExpiration: DateTime?
+  description: String?
+  statut: String
+  photoOrdonnance: String
+  profilPatient: ProfilPatient?, relation
+  pharmacie: Pharmacie?, relation(optional)

@@ -11,72 +11,75 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:serverpod_client/serverpod_client.dart' as _i1;
-import '../greetings/plage_horaire.dart' as _i2;
-import '../greetings/profil_beneficiaire.dart' as _i3;
-import '../greetings/point_de_service.dart' as _i4;
+import '../protocol.dart' as _i1;
+import 'package:serverpod_client/serverpod_client.dart' as _i2;
+import '../greetings/profil_patient.dart' as _i3;
+import '../greetings/hopital.dart' as _i4;
 import 'package:sante_proximite_client/src/protocol/protocol.dart' as _i5;
 
-abstract class RendezVous implements _i1.SerializableModel {
+abstract class RendezVous extends _i1.Evenement
+    implements _i2.SerializableModel {
   RendezVous._({
     this.id,
-    required this.dateRdv,
-    required this.heure,
+    required super.titre,
+    required super.description,
+    required super.dateDebut,
+    required super.dateFin,
+    required super.typeEvenement,
+    required this.dateHeure,
     required this.status,
-    this.recapitulatifDescription,
-    required this.codeRdv,
-    this.pieceJointeUrl,
-    required this.plageHoraireId,
-    this.plageHoraire,
-    required this.profilBeneficiaireId,
-    this.profilBeneficiaire,
-    required this.pointDeServiceId,
-    this.pointDeService,
+    this.motif,
+    this.commentaire,
+    required this.profilPatientId,
+    this.profilPatient,
+    this.hopitalId,
+    this.hopital,
   });
 
   factory RendezVous({
     int? id,
-    required DateTime dateRdv,
-    required DateTime heure,
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String typeEvenement,
+    required DateTime dateHeure,
     required String status,
-    String? recapitulatifDescription,
-    required String codeRdv,
-    String? pieceJointeUrl,
-    required int plageHoraireId,
-    _i2.PlageHoraire? plageHoraire,
-    required int profilBeneficiaireId,
-    _i3.ProfilBeneficiaire? profilBeneficiaire,
-    required int pointDeServiceId,
-    _i4.PointDeService? pointDeService,
+    String? motif,
+    String? commentaire,
+    required int profilPatientId,
+    _i3.ProfilPatient? profilPatient,
+    int? hopitalId,
+    _i4.Hopital? hopital,
   }) = _RendezVousImpl;
 
   factory RendezVous.fromJson(Map<String, dynamic> jsonSerialization) {
     return RendezVous(
       id: jsonSerialization['id'] as int?,
-      dateRdv: _i1.DateTimeJsonExtension.fromJson(jsonSerialization['dateRdv']),
-      heure: _i1.DateTimeJsonExtension.fromJson(jsonSerialization['heure']),
+      titre: jsonSerialization['titre'] as String,
+      description: jsonSerialization['description'] as String,
+      dateDebut: _i2.DateTimeJsonExtension.fromJson(
+        jsonSerialization['dateDebut'],
+      ),
+      dateFin: _i2.DateTimeJsonExtension.fromJson(jsonSerialization['dateFin']),
+      typeEvenement: jsonSerialization['typeEvenement'] as String,
+      dateHeure: _i2.DateTimeJsonExtension.fromJson(
+        jsonSerialization['dateHeure'],
+      ),
       status: jsonSerialization['status'] as String,
-      recapitulatifDescription:
-          jsonSerialization['recapitulatifDescription'] as String?,
-      codeRdv: jsonSerialization['codeRdv'] as String,
-      pieceJointeUrl: jsonSerialization['pieceJointeUrl'] as String?,
-      plageHoraireId: jsonSerialization['plageHoraireId'] as int,
-      plageHoraire: jsonSerialization['plageHoraire'] == null
+      motif: jsonSerialization['motif'] as String?,
+      commentaire: jsonSerialization['commentaire'] as String?,
+      profilPatientId: jsonSerialization['profilPatientId'] as int,
+      profilPatient: jsonSerialization['profilPatient'] == null
           ? null
-          : _i5.Protocol().deserialize<_i2.PlageHoraire>(
-              jsonSerialization['plageHoraire'],
+          : _i5.Protocol().deserialize<_i3.ProfilPatient>(
+              jsonSerialization['profilPatient'],
             ),
-      profilBeneficiaireId: jsonSerialization['profilBeneficiaireId'] as int,
-      profilBeneficiaire: jsonSerialization['profilBeneficiaire'] == null
+      hopitalId: jsonSerialization['hopitalId'] as int?,
+      hopital: jsonSerialization['hopital'] == null
           ? null
-          : _i5.Protocol().deserialize<_i3.ProfilBeneficiaire>(
-              jsonSerialization['profilBeneficiaire'],
-            ),
-      pointDeServiceId: jsonSerialization['pointDeServiceId'] as int,
-      pointDeService: jsonSerialization['pointDeService'] == null
-          ? null
-          : _i5.Protocol().deserialize<_i4.PointDeService>(
-              jsonSerialization['pointDeService'],
+          : _i5.Protocol().deserialize<_i4.Hopital>(
+              jsonSerialization['hopital'],
             ),
     );
   }
@@ -86,73 +89,66 @@ abstract class RendezVous implements _i1.SerializableModel {
   /// the id will be null.
   int? id;
 
-  DateTime dateRdv;
-
-  DateTime heure;
+  DateTime dateHeure;
 
   String status;
 
-  String? recapitulatifDescription;
+  String? motif;
 
-  String codeRdv;
+  String? commentaire;
 
-  String? pieceJointeUrl;
+  int profilPatientId;
 
-  int plageHoraireId;
+  _i3.ProfilPatient? profilPatient;
 
-  _i2.PlageHoraire? plageHoraire;
+  int? hopitalId;
 
-  int profilBeneficiaireId;
-
-  _i3.ProfilBeneficiaire? profilBeneficiaire;
-
-  int pointDeServiceId;
-
-  _i4.PointDeService? pointDeService;
+  _i4.Hopital? hopital;
 
   /// Returns a shallow copy of this [RendezVous]
   /// with some or all fields replaced by the given arguments.
-  @_i1.useResult
+  @override
+  @_i2.useResult
   RendezVous copyWith({
     int? id,
-    DateTime? dateRdv,
-    DateTime? heure,
+    String? titre,
+    String? description,
+    DateTime? dateDebut,
+    DateTime? dateFin,
+    String? typeEvenement,
+    DateTime? dateHeure,
     String? status,
-    String? recapitulatifDescription,
-    String? codeRdv,
-    String? pieceJointeUrl,
-    int? plageHoraireId,
-    _i2.PlageHoraire? plageHoraire,
-    int? profilBeneficiaireId,
-    _i3.ProfilBeneficiaire? profilBeneficiaire,
-    int? pointDeServiceId,
-    _i4.PointDeService? pointDeService,
+    String? motif,
+    String? commentaire,
+    int? profilPatientId,
+    _i3.ProfilPatient? profilPatient,
+    int? hopitalId,
+    _i4.Hopital? hopital,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
       '__className__': 'RendezVous',
       if (id != null) 'id': id,
-      'dateRdv': dateRdv.toJson(),
-      'heure': heure.toJson(),
+      'titre': titre,
+      'description': description,
+      'dateDebut': dateDebut.toJson(),
+      'dateFin': dateFin.toJson(),
+      'typeEvenement': typeEvenement,
+      'dateHeure': dateHeure.toJson(),
       'status': status,
-      if (recapitulatifDescription != null)
-        'recapitulatifDescription': recapitulatifDescription,
-      'codeRdv': codeRdv,
-      if (pieceJointeUrl != null) 'pieceJointeUrl': pieceJointeUrl,
-      'plageHoraireId': plageHoraireId,
-      if (plageHoraire != null) 'plageHoraire': plageHoraire?.toJson(),
-      'profilBeneficiaireId': profilBeneficiaireId,
-      if (profilBeneficiaire != null)
-        'profilBeneficiaire': profilBeneficiaire?.toJson(),
-      'pointDeServiceId': pointDeServiceId,
-      if (pointDeService != null) 'pointDeService': pointDeService?.toJson(),
+      if (motif != null) 'motif': motif,
+      if (commentaire != null) 'commentaire': commentaire,
+      'profilPatientId': profilPatientId,
+      if (profilPatient != null) 'profilPatient': profilPatient?.toJson(),
+      if (hopitalId != null) 'hopitalId': hopitalId,
+      if (hopital != null) 'hopital': hopital?.toJson(),
     };
   }
 
   @override
   String toString() {
-    return _i1.SerializationManager.encode(this);
+    return _i2.SerializationManager.encode(this);
   }
 }
 
@@ -161,77 +157,73 @@ class _Undefined {}
 class _RendezVousImpl extends RendezVous {
   _RendezVousImpl({
     int? id,
-    required DateTime dateRdv,
-    required DateTime heure,
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String typeEvenement,
+    required DateTime dateHeure,
     required String status,
-    String? recapitulatifDescription,
-    required String codeRdv,
-    String? pieceJointeUrl,
-    required int plageHoraireId,
-    _i2.PlageHoraire? plageHoraire,
-    required int profilBeneficiaireId,
-    _i3.ProfilBeneficiaire? profilBeneficiaire,
-    required int pointDeServiceId,
-    _i4.PointDeService? pointDeService,
+    String? motif,
+    String? commentaire,
+    required int profilPatientId,
+    _i3.ProfilPatient? profilPatient,
+    int? hopitalId,
+    _i4.Hopital? hopital,
   }) : super._(
          id: id,
-         dateRdv: dateRdv,
-         heure: heure,
+         titre: titre,
+         description: description,
+         dateDebut: dateDebut,
+         dateFin: dateFin,
+         typeEvenement: typeEvenement,
+         dateHeure: dateHeure,
          status: status,
-         recapitulatifDescription: recapitulatifDescription,
-         codeRdv: codeRdv,
-         pieceJointeUrl: pieceJointeUrl,
-         plageHoraireId: plageHoraireId,
-         plageHoraire: plageHoraire,
-         profilBeneficiaireId: profilBeneficiaireId,
-         profilBeneficiaire: profilBeneficiaire,
-         pointDeServiceId: pointDeServiceId,
-         pointDeService: pointDeService,
+         motif: motif,
+         commentaire: commentaire,
+         profilPatientId: profilPatientId,
+         profilPatient: profilPatient,
+         hopitalId: hopitalId,
+         hopital: hopital,
        );
 
   /// Returns a shallow copy of this [RendezVous]
   /// with some or all fields replaced by the given arguments.
-  @_i1.useResult
+  @_i2.useResult
   @override
   RendezVous copyWith({
     Object? id = _Undefined,
-    DateTime? dateRdv,
-    DateTime? heure,
+    String? titre,
+    String? description,
+    DateTime? dateDebut,
+    DateTime? dateFin,
+    String? typeEvenement,
+    DateTime? dateHeure,
     String? status,
-    Object? recapitulatifDescription = _Undefined,
-    String? codeRdv,
-    Object? pieceJointeUrl = _Undefined,
-    int? plageHoraireId,
-    Object? plageHoraire = _Undefined,
-    int? profilBeneficiaireId,
-    Object? profilBeneficiaire = _Undefined,
-    int? pointDeServiceId,
-    Object? pointDeService = _Undefined,
+    Object? motif = _Undefined,
+    Object? commentaire = _Undefined,
+    int? profilPatientId,
+    Object? profilPatient = _Undefined,
+    Object? hopitalId = _Undefined,
+    Object? hopital = _Undefined,
   }) {
     return RendezVous(
       id: id is int? ? id : this.id,
-      dateRdv: dateRdv ?? this.dateRdv,
-      heure: heure ?? this.heure,
+      titre: titre ?? this.titre,
+      description: description ?? this.description,
+      dateDebut: dateDebut ?? this.dateDebut,
+      dateFin: dateFin ?? this.dateFin,
+      typeEvenement: typeEvenement ?? this.typeEvenement,
+      dateHeure: dateHeure ?? this.dateHeure,
       status: status ?? this.status,
-      recapitulatifDescription: recapitulatifDescription is String?
-          ? recapitulatifDescription
-          : this.recapitulatifDescription,
-      codeRdv: codeRdv ?? this.codeRdv,
-      pieceJointeUrl: pieceJointeUrl is String?
-          ? pieceJointeUrl
-          : this.pieceJointeUrl,
-      plageHoraireId: plageHoraireId ?? this.plageHoraireId,
-      plageHoraire: plageHoraire is _i2.PlageHoraire?
-          ? plageHoraire
-          : this.plageHoraire?.copyWith(),
-      profilBeneficiaireId: profilBeneficiaireId ?? this.profilBeneficiaireId,
-      profilBeneficiaire: profilBeneficiaire is _i3.ProfilBeneficiaire?
-          ? profilBeneficiaire
-          : this.profilBeneficiaire?.copyWith(),
-      pointDeServiceId: pointDeServiceId ?? this.pointDeServiceId,
-      pointDeService: pointDeService is _i4.PointDeService?
-          ? pointDeService
-          : this.pointDeService?.copyWith(),
+      motif: motif is String? ? motif : this.motif,
+      commentaire: commentaire is String? ? commentaire : this.commentaire,
+      profilPatientId: profilPatientId ?? this.profilPatientId,
+      profilPatient: profilPatient is _i3.ProfilPatient?
+          ? profilPatient
+          : this.profilPatient?.copyWith(),
+      hopitalId: hopitalId is int? ? hopitalId : this.hopitalId,
+      hopital: hopital is _i4.Hopital? ? hopital : this.hopital?.copyWith(),
     );
   }
 }

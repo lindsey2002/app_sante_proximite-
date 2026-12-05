@@ -14,14 +14,12 @@
 import 'package:serverpod/serverpod.dart' as _i1;
 import '../auth/email_idp_endpoint.dart' as _i2;
 import '../auth/jwt_refresh_endpoint.dart' as _i3;
-import '../endpoints/plage_horaire_endpoint.dart' as _i4;
-import '../endpoints/point_de_service_endpoint.dart' as _i5;
-import '../endpoints/rendez_vous_endpoint.dart' as _i6;
-import '../greetings/greeting_endpoint.dart' as _i7;
+import '../endpoints/user_endpoint.dart' as _i4;
+import '../greetings/greeting_endpoint.dart' as _i5;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i8;
+    as _i6;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
-    as _i9;
+    as _i7;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -39,25 +37,13 @@ class Endpoints extends _i1.EndpointDispatch {
           'jwtRefresh',
           null,
         ),
-      'plageHoraire': _i4.PlageHoraireEndpoint()
+      'user': _i4.UserEndpoint()
         ..initialize(
           server,
-          'plageHoraire',
+          'user',
           null,
         ),
-      'pointDeService': _i5.PointDeServiceEndpoint()
-        ..initialize(
-          server,
-          'pointDeService',
-          null,
-        ),
-      'rendezVous': _i6.RendezVousEndpoint()
-        ..initialize(
-          server,
-          'rendezVous',
-          null,
-        ),
-      'greeting': _i7.GreetingEndpoint()
+      'greeting': _i5.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -268,111 +254,82 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
-    connectors['plageHoraire'] = _i1.EndpointConnector(
-      name: 'plageHoraire',
-      endpoint: endpoints['plageHoraire']!,
+    connectors['user'] = _i1.EndpointConnector(
+      name: 'user',
+      endpoint: endpoints['user']!,
       methodConnectors: {
-        'supprimerPlageHoraire': _i1.MethodConnector(
-          name: 'supprimerPlageHoraire',
+        'createProfil': _i1.MethodConnector(
+          name: 'createProfil',
           params: {
-            'plageId': _i1.ParameterDescription(
-              name: 'plageId',
-              type: _i1.getType<int>(),
+            'nomUtilisateur': _i1.ParameterDescription(
+              name: 'nomUtilisateur',
+              type: _i1.getType<String>(),
               nullable: false,
+            ),
+            'prenomUtilisateur': _i1.ParameterDescription(
+              name: 'prenomUtilisateur',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'telephone': _i1.ParameterDescription(
+              name: 'telephone',
+              type: _i1.getType<String?>(),
+              nullable: true,
             ),
           },
           call:
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['plageHoraire'] as _i4.PlageHoraireEndpoint)
-                  .supprimerPlageHoraire(
+              ) async => (endpoints['user'] as _i4.UserEndpoint).createProfil(
+                session,
+                nomUtilisateur: params['nomUtilisateur'],
+                prenomUtilisateur: params['prenomUtilisateur'],
+                telephone: params['telephone'],
+              ),
+        ),
+        'getMyProfile': _i1.MethodConnector(
+          name: 'getMyProfile',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['user'] as _i4.UserEndpoint).getMyProfile(session),
+        ),
+        'updateMyProfile': _i1.MethodConnector(
+          name: 'updateMyProfile',
+          params: {
+            'nomUtilisateur': _i1.ParameterDescription(
+              name: 'nomUtilisateur',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'prenomUtilisateur': _i1.ParameterDescription(
+              name: 'prenomUtilisateur',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'telephone': _i1.ParameterDescription(
+              name: 'telephone',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['user'] as _i4.UserEndpoint).updateMyProfile(
                     session,
-                    plageId: params['plageId'],
+                    nomUtilisateur: params['nomUtilisateur'],
+                    prenomUtilisateur: params['prenomUtilisateur'],
+                    telephone: params['telephone'],
                   ),
         ),
       },
-    );
-    connectors['pointDeService'] = _i1.EndpointConnector(
-      name: 'pointDeService',
-      endpoint: endpoints['pointDeService']!,
-      methodConnectors: {
-        'recherchePointDeService': _i1.MethodConnector(
-          name: 'recherchePointDeService',
-          params: {
-            'typeStructure': _i1.ParameterDescription(
-              name: 'typeStructure',
-              type: _i1.getType<String?>(),
-              nullable: true,
-            ),
-            'query': _i1.ParameterDescription(
-              name: 'query',
-              type: _i1.getType<String?>(),
-              nullable: true,
-            ),
-            'latitudeUsager': _i1.ParameterDescription(
-              name: 'latitudeUsager',
-              type: _i1.getType<double?>(),
-              nullable: true,
-            ),
-            'longitudeUsager': _i1.ParameterDescription(
-              name: 'longitudeUsager',
-              type: _i1.getType<double?>(),
-              nullable: true,
-            ),
-            'limit': _i1.ParameterDescription(
-              name: 'limit',
-              type: _i1.getType<int>(),
-              nullable: false,
-            ),
-            'offset': _i1.ParameterDescription(
-              name: 'offset',
-              type: _i1.getType<int>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async =>
-                  (endpoints['pointDeService'] as _i5.PointDeServiceEndpoint)
-                      .recherchePointDeService(
-                        session,
-                        typeStructure: params['typeStructure'],
-                        query: params['query'],
-                        latitudeUsager: params['latitudeUsager'],
-                        longitudeUsager: params['longitudeUsager'],
-                        limit: params['limit'],
-                        offset: params['offset'],
-                      ),
-        ),
-        'recupererPointDeService': _i1.MethodConnector(
-          name: 'recupererPointDeService',
-          params: {
-            'id': _i1.ParameterDescription(
-              name: 'id',
-              type: _i1.getType<int>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async =>
-                  (endpoints['pointDeService'] as _i5.PointDeServiceEndpoint)
-                      .recupererPointDeService(
-                        session,
-                        params['id'],
-                      ),
-        ),
-      },
-    );
-    connectors['rendezVous'] = _i1.EndpointConnector(
-      name: 'rendezVous',
-      endpoint: endpoints['rendezVous']!,
-      methodConnectors: {},
     );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
@@ -391,16 +348,16 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i5.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i8.Endpoints()
+    modules['serverpod_auth_idp'] = _i6.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i9.Endpoints()
+    modules['serverpod_auth_core'] = _i7.Endpoints()
       ..initializeEndpoints(server);
   }
 }

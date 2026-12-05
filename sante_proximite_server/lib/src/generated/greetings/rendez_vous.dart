@@ -11,73 +11,75 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 // ignore_for_file: unnecessary_null_comparison
 
-import 'package:serverpod/serverpod.dart' as _i1;
-import '../greetings/plage_horaire.dart' as _i2;
-import '../greetings/profil_beneficiaire.dart' as _i3;
-import '../greetings/point_de_service.dart' as _i4;
+import '../protocol.dart' as _i1;
+import 'package:serverpod/serverpod.dart' as _i2;
+import '../greetings/profil_patient.dart' as _i3;
+import '../greetings/hopital.dart' as _i4;
 import 'package:sante_proximite_server/src/generated/protocol.dart' as _i5;
 
-abstract class RendezVous
-    implements _i1.TableRow<int?>, _i1.ProtocolSerialization {
+abstract class RendezVous extends _i1.Evenement
+    implements _i2.TableRow<int?>, _i2.ProtocolSerialization {
   RendezVous._({
     this.id,
-    required this.dateRdv,
-    required this.heure,
+    required super.titre,
+    required super.description,
+    required super.dateDebut,
+    required super.dateFin,
+    required super.typeEvenement,
+    required this.dateHeure,
     required this.status,
-    this.recapitulatifDescription,
-    required this.codeRdv,
-    this.pieceJointeUrl,
-    required this.plageHoraireId,
-    this.plageHoraire,
-    required this.profilBeneficiaireId,
-    this.profilBeneficiaire,
-    required this.pointDeServiceId,
-    this.pointDeService,
+    this.motif,
+    this.commentaire,
+    required this.profilPatientId,
+    this.profilPatient,
+    this.hopitalId,
+    this.hopital,
   });
 
   factory RendezVous({
     int? id,
-    required DateTime dateRdv,
-    required DateTime heure,
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String typeEvenement,
+    required DateTime dateHeure,
     required String status,
-    String? recapitulatifDescription,
-    required String codeRdv,
-    String? pieceJointeUrl,
-    required int plageHoraireId,
-    _i2.PlageHoraire? plageHoraire,
-    required int profilBeneficiaireId,
-    _i3.ProfilBeneficiaire? profilBeneficiaire,
-    required int pointDeServiceId,
-    _i4.PointDeService? pointDeService,
+    String? motif,
+    String? commentaire,
+    required int profilPatientId,
+    _i3.ProfilPatient? profilPatient,
+    int? hopitalId,
+    _i4.Hopital? hopital,
   }) = _RendezVousImpl;
 
   factory RendezVous.fromJson(Map<String, dynamic> jsonSerialization) {
     return RendezVous(
       id: jsonSerialization['id'] as int?,
-      dateRdv: _i1.DateTimeJsonExtension.fromJson(jsonSerialization['dateRdv']),
-      heure: _i1.DateTimeJsonExtension.fromJson(jsonSerialization['heure']),
+      titre: jsonSerialization['titre'] as String,
+      description: jsonSerialization['description'] as String,
+      dateDebut: _i2.DateTimeJsonExtension.fromJson(
+        jsonSerialization['dateDebut'],
+      ),
+      dateFin: _i2.DateTimeJsonExtension.fromJson(jsonSerialization['dateFin']),
+      typeEvenement: jsonSerialization['typeEvenement'] as String,
+      dateHeure: _i2.DateTimeJsonExtension.fromJson(
+        jsonSerialization['dateHeure'],
+      ),
       status: jsonSerialization['status'] as String,
-      recapitulatifDescription:
-          jsonSerialization['recapitulatifDescription'] as String?,
-      codeRdv: jsonSerialization['codeRdv'] as String,
-      pieceJointeUrl: jsonSerialization['pieceJointeUrl'] as String?,
-      plageHoraireId: jsonSerialization['plageHoraireId'] as int,
-      plageHoraire: jsonSerialization['plageHoraire'] == null
+      motif: jsonSerialization['motif'] as String?,
+      commentaire: jsonSerialization['commentaire'] as String?,
+      profilPatientId: jsonSerialization['profilPatientId'] as int,
+      profilPatient: jsonSerialization['profilPatient'] == null
           ? null
-          : _i5.Protocol().deserialize<_i2.PlageHoraire>(
-              jsonSerialization['plageHoraire'],
+          : _i5.Protocol().deserialize<_i3.ProfilPatient>(
+              jsonSerialization['profilPatient'],
             ),
-      profilBeneficiaireId: jsonSerialization['profilBeneficiaireId'] as int,
-      profilBeneficiaire: jsonSerialization['profilBeneficiaire'] == null
+      hopitalId: jsonSerialization['hopitalId'] as int?,
+      hopital: jsonSerialization['hopital'] == null
           ? null
-          : _i5.Protocol().deserialize<_i3.ProfilBeneficiaire>(
-              jsonSerialization['profilBeneficiaire'],
-            ),
-      pointDeServiceId: jsonSerialization['pointDeServiceId'] as int,
-      pointDeService: jsonSerialization['pointDeService'] == null
-          ? null
-          : _i5.Protocol().deserialize<_i4.PointDeService>(
-              jsonSerialization['pointDeService'],
+          : _i5.Protocol().deserialize<_i4.Hopital>(
+              jsonSerialization['hopital'],
             ),
     );
   }
@@ -89,70 +91,63 @@ abstract class RendezVous
   @override
   int? id;
 
-  DateTime dateRdv;
-
-  DateTime heure;
+  DateTime dateHeure;
 
   String status;
 
-  String? recapitulatifDescription;
+  String? motif;
 
-  String codeRdv;
+  String? commentaire;
 
-  String? pieceJointeUrl;
+  int profilPatientId;
 
-  int plageHoraireId;
+  _i3.ProfilPatient? profilPatient;
 
-  _i2.PlageHoraire? plageHoraire;
+  int? hopitalId;
 
-  int profilBeneficiaireId;
-
-  _i3.ProfilBeneficiaire? profilBeneficiaire;
-
-  int pointDeServiceId;
-
-  _i4.PointDeService? pointDeService;
+  _i4.Hopital? hopital;
 
   @override
-  _i1.Table<int?> get table => t;
+  _i2.Table<int?> get table => t;
 
   /// Returns a shallow copy of this [RendezVous]
   /// with some or all fields replaced by the given arguments.
-  @_i1.useResult
+  @override
+  @_i2.useResult
   RendezVous copyWith({
     int? id,
-    DateTime? dateRdv,
-    DateTime? heure,
+    String? titre,
+    String? description,
+    DateTime? dateDebut,
+    DateTime? dateFin,
+    String? typeEvenement,
+    DateTime? dateHeure,
     String? status,
-    String? recapitulatifDescription,
-    String? codeRdv,
-    String? pieceJointeUrl,
-    int? plageHoraireId,
-    _i2.PlageHoraire? plageHoraire,
-    int? profilBeneficiaireId,
-    _i3.ProfilBeneficiaire? profilBeneficiaire,
-    int? pointDeServiceId,
-    _i4.PointDeService? pointDeService,
+    String? motif,
+    String? commentaire,
+    int? profilPatientId,
+    _i3.ProfilPatient? profilPatient,
+    int? hopitalId,
+    _i4.Hopital? hopital,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
       '__className__': 'RendezVous',
       if (id != null) 'id': id,
-      'dateRdv': dateRdv.toJson(),
-      'heure': heure.toJson(),
+      'titre': titre,
+      'description': description,
+      'dateDebut': dateDebut.toJson(),
+      'dateFin': dateFin.toJson(),
+      'typeEvenement': typeEvenement,
+      'dateHeure': dateHeure.toJson(),
       'status': status,
-      if (recapitulatifDescription != null)
-        'recapitulatifDescription': recapitulatifDescription,
-      'codeRdv': codeRdv,
-      if (pieceJointeUrl != null) 'pieceJointeUrl': pieceJointeUrl,
-      'plageHoraireId': plageHoraireId,
-      if (plageHoraire != null) 'plageHoraire': plageHoraire?.toJson(),
-      'profilBeneficiaireId': profilBeneficiaireId,
-      if (profilBeneficiaire != null)
-        'profilBeneficiaire': profilBeneficiaire?.toJson(),
-      'pointDeServiceId': pointDeServiceId,
-      if (pointDeService != null) 'pointDeService': pointDeService?.toJson(),
+      if (motif != null) 'motif': motif,
+      if (commentaire != null) 'commentaire': commentaire,
+      'profilPatientId': profilPatientId,
+      if (profilPatient != null) 'profilPatient': profilPatient?.toJson(),
+      if (hopitalId != null) 'hopitalId': hopitalId,
+      if (hopital != null) 'hopital': hopital?.toJson(),
     };
   }
 
@@ -161,44 +156,40 @@ abstract class RendezVous
     return {
       '__className__': 'RendezVous',
       if (id != null) 'id': id,
-      'dateRdv': dateRdv.toJson(),
-      'heure': heure.toJson(),
+      'titre': titre,
+      'description': description,
+      'dateDebut': dateDebut.toJson(),
+      'dateFin': dateFin.toJson(),
+      'typeEvenement': typeEvenement,
+      'dateHeure': dateHeure.toJson(),
       'status': status,
-      if (recapitulatifDescription != null)
-        'recapitulatifDescription': recapitulatifDescription,
-      'codeRdv': codeRdv,
-      if (pieceJointeUrl != null) 'pieceJointeUrl': pieceJointeUrl,
-      'plageHoraireId': plageHoraireId,
-      if (plageHoraire != null)
-        'plageHoraire': plageHoraire?.toJsonForProtocol(),
-      'profilBeneficiaireId': profilBeneficiaireId,
-      if (profilBeneficiaire != null)
-        'profilBeneficiaire': profilBeneficiaire?.toJsonForProtocol(),
-      'pointDeServiceId': pointDeServiceId,
-      if (pointDeService != null)
-        'pointDeService': pointDeService?.toJsonForProtocol(),
+      if (motif != null) 'motif': motif,
+      if (commentaire != null) 'commentaire': commentaire,
+      'profilPatientId': profilPatientId,
+      if (profilPatient != null)
+        'profilPatient': profilPatient?.toJsonForProtocol(),
+      if (hopitalId != null) 'hopitalId': hopitalId,
+      if (hopital != null) 'hopital': hopital?.toJsonForProtocol(),
     };
   }
 
   static RendezVousInclude include({
-    _i2.PlageHoraireInclude? plageHoraire,
-    _i3.ProfilBeneficiaireInclude? profilBeneficiaire,
-    _i4.PointDeServiceInclude? pointDeService,
+    _i3.ProfilPatientInclude? profilPatient,
+    _i4.HopitalInclude? hopital,
   }) {
     return RendezVousInclude._(
-      plageHoraire: plageHoraire,
-      profilBeneficiaire: profilBeneficiaire,
-      pointDeService: pointDeService,
+      profilPatient: profilPatient,
+      hopital: hopital,
     );
   }
 
   static RendezVousIncludeList includeList({
-    _i1.WhereExpressionBuilder<RendezVousTable>? where,
+    _i2.WhereExpressionBuilder<RendezVousTable>? where,
     int? limit,
     int? offset,
-    _i1.OrderByBuilder<RendezVousTable>? orderBy,
+    _i2.OrderByBuilder<RendezVousTable>? orderBy,
     bool orderDescending = false,
-    _i1.OrderByListBuilder<RendezVousTable>? orderByList,
+    _i2.OrderByListBuilder<RendezVousTable>? orderByList,
     RendezVousInclude? include,
   }) {
     return RendezVousIncludeList._(
@@ -214,7 +205,7 @@ abstract class RendezVous
 
   @override
   String toString() {
-    return _i1.SerializationManager.encode(this);
+    return _i2.SerializationManager.encode(this);
   }
 }
 
@@ -223,299 +214,297 @@ class _Undefined {}
 class _RendezVousImpl extends RendezVous {
   _RendezVousImpl({
     int? id,
-    required DateTime dateRdv,
-    required DateTime heure,
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String typeEvenement,
+    required DateTime dateHeure,
     required String status,
-    String? recapitulatifDescription,
-    required String codeRdv,
-    String? pieceJointeUrl,
-    required int plageHoraireId,
-    _i2.PlageHoraire? plageHoraire,
-    required int profilBeneficiaireId,
-    _i3.ProfilBeneficiaire? profilBeneficiaire,
-    required int pointDeServiceId,
-    _i4.PointDeService? pointDeService,
+    String? motif,
+    String? commentaire,
+    required int profilPatientId,
+    _i3.ProfilPatient? profilPatient,
+    int? hopitalId,
+    _i4.Hopital? hopital,
   }) : super._(
          id: id,
-         dateRdv: dateRdv,
-         heure: heure,
+         titre: titre,
+         description: description,
+         dateDebut: dateDebut,
+         dateFin: dateFin,
+         typeEvenement: typeEvenement,
+         dateHeure: dateHeure,
          status: status,
-         recapitulatifDescription: recapitulatifDescription,
-         codeRdv: codeRdv,
-         pieceJointeUrl: pieceJointeUrl,
-         plageHoraireId: plageHoraireId,
-         plageHoraire: plageHoraire,
-         profilBeneficiaireId: profilBeneficiaireId,
-         profilBeneficiaire: profilBeneficiaire,
-         pointDeServiceId: pointDeServiceId,
-         pointDeService: pointDeService,
+         motif: motif,
+         commentaire: commentaire,
+         profilPatientId: profilPatientId,
+         profilPatient: profilPatient,
+         hopitalId: hopitalId,
+         hopital: hopital,
        );
 
   /// Returns a shallow copy of this [RendezVous]
   /// with some or all fields replaced by the given arguments.
-  @_i1.useResult
+  @_i2.useResult
   @override
   RendezVous copyWith({
     Object? id = _Undefined,
-    DateTime? dateRdv,
-    DateTime? heure,
+    String? titre,
+    String? description,
+    DateTime? dateDebut,
+    DateTime? dateFin,
+    String? typeEvenement,
+    DateTime? dateHeure,
     String? status,
-    Object? recapitulatifDescription = _Undefined,
-    String? codeRdv,
-    Object? pieceJointeUrl = _Undefined,
-    int? plageHoraireId,
-    Object? plageHoraire = _Undefined,
-    int? profilBeneficiaireId,
-    Object? profilBeneficiaire = _Undefined,
-    int? pointDeServiceId,
-    Object? pointDeService = _Undefined,
+    Object? motif = _Undefined,
+    Object? commentaire = _Undefined,
+    int? profilPatientId,
+    Object? profilPatient = _Undefined,
+    Object? hopitalId = _Undefined,
+    Object? hopital = _Undefined,
   }) {
     return RendezVous(
       id: id is int? ? id : this.id,
-      dateRdv: dateRdv ?? this.dateRdv,
-      heure: heure ?? this.heure,
+      titre: titre ?? this.titre,
+      description: description ?? this.description,
+      dateDebut: dateDebut ?? this.dateDebut,
+      dateFin: dateFin ?? this.dateFin,
+      typeEvenement: typeEvenement ?? this.typeEvenement,
+      dateHeure: dateHeure ?? this.dateHeure,
       status: status ?? this.status,
-      recapitulatifDescription: recapitulatifDescription is String?
-          ? recapitulatifDescription
-          : this.recapitulatifDescription,
-      codeRdv: codeRdv ?? this.codeRdv,
-      pieceJointeUrl: pieceJointeUrl is String?
-          ? pieceJointeUrl
-          : this.pieceJointeUrl,
-      plageHoraireId: plageHoraireId ?? this.plageHoraireId,
-      plageHoraire: plageHoraire is _i2.PlageHoraire?
-          ? plageHoraire
-          : this.plageHoraire?.copyWith(),
-      profilBeneficiaireId: profilBeneficiaireId ?? this.profilBeneficiaireId,
-      profilBeneficiaire: profilBeneficiaire is _i3.ProfilBeneficiaire?
-          ? profilBeneficiaire
-          : this.profilBeneficiaire?.copyWith(),
-      pointDeServiceId: pointDeServiceId ?? this.pointDeServiceId,
-      pointDeService: pointDeService is _i4.PointDeService?
-          ? pointDeService
-          : this.pointDeService?.copyWith(),
+      motif: motif is String? ? motif : this.motif,
+      commentaire: commentaire is String? ? commentaire : this.commentaire,
+      profilPatientId: profilPatientId ?? this.profilPatientId,
+      profilPatient: profilPatient is _i3.ProfilPatient?
+          ? profilPatient
+          : this.profilPatient?.copyWith(),
+      hopitalId: hopitalId is int? ? hopitalId : this.hopitalId,
+      hopital: hopital is _i4.Hopital? ? hopital : this.hopital?.copyWith(),
     );
   }
 }
 
-class RendezVousUpdateTable extends _i1.UpdateTable<RendezVousTable> {
+class RendezVousUpdateTable extends _i2.UpdateTable<RendezVousTable> {
   RendezVousUpdateTable(super.table);
 
-  _i1.ColumnValue<DateTime, DateTime> dateRdv(DateTime value) =>
-      _i1.ColumnValue(
-        table.dateRdv,
-        value,
-      );
-
-  _i1.ColumnValue<DateTime, DateTime> heure(DateTime value) => _i1.ColumnValue(
-    table.heure,
+  _i2.ColumnValue<String, String> titre(String value) => _i2.ColumnValue(
+    table.titre,
     value,
   );
 
-  _i1.ColumnValue<String, String> status(String value) => _i1.ColumnValue(
+  _i2.ColumnValue<String, String> description(String value) => _i2.ColumnValue(
+    table.description,
+    value,
+  );
+
+  _i2.ColumnValue<DateTime, DateTime> dateDebut(DateTime value) =>
+      _i2.ColumnValue(
+        table.dateDebut,
+        value,
+      );
+
+  _i2.ColumnValue<DateTime, DateTime> dateFin(DateTime value) =>
+      _i2.ColumnValue(
+        table.dateFin,
+        value,
+      );
+
+  _i2.ColumnValue<String, String> typeEvenement(String value) =>
+      _i2.ColumnValue(
+        table.typeEvenement,
+        value,
+      );
+
+  _i2.ColumnValue<DateTime, DateTime> dateHeure(DateTime value) =>
+      _i2.ColumnValue(
+        table.dateHeure,
+        value,
+      );
+
+  _i2.ColumnValue<String, String> status(String value) => _i2.ColumnValue(
     table.status,
     value,
   );
 
-  _i1.ColumnValue<String, String> recapitulatifDescription(String? value) =>
-      _i1.ColumnValue(
-        table.recapitulatifDescription,
-        value,
-      );
-
-  _i1.ColumnValue<String, String> codeRdv(String value) => _i1.ColumnValue(
-    table.codeRdv,
+  _i2.ColumnValue<String, String> motif(String? value) => _i2.ColumnValue(
+    table.motif,
     value,
   );
 
-  _i1.ColumnValue<String, String> pieceJointeUrl(String? value) =>
-      _i1.ColumnValue(
-        table.pieceJointeUrl,
-        value,
-      );
-
-  _i1.ColumnValue<int, int> plageHoraireId(int value) => _i1.ColumnValue(
-    table.plageHoraireId,
+  _i2.ColumnValue<String, String> commentaire(String? value) => _i2.ColumnValue(
+    table.commentaire,
     value,
   );
 
-  _i1.ColumnValue<int, int> profilBeneficiaireId(int value) => _i1.ColumnValue(
-    table.profilBeneficiaireId,
+  _i2.ColumnValue<int, int> profilPatientId(int value) => _i2.ColumnValue(
+    table.profilPatientId,
     value,
   );
 
-  _i1.ColumnValue<int, int> pointDeServiceId(int value) => _i1.ColumnValue(
-    table.pointDeServiceId,
+  _i2.ColumnValue<int, int> hopitalId(int? value) => _i2.ColumnValue(
+    table.hopitalId,
     value,
   );
 }
 
-class RendezVousTable extends _i1.Table<int?> {
+class RendezVousTable extends _i2.Table<int?> {
   RendezVousTable({super.tableRelation}) : super(tableName: 'rendez_vous') {
     updateTable = RendezVousUpdateTable(this);
-    dateRdv = _i1.ColumnDateTime(
-      'dateRdv',
+    titre = _i2.ColumnString(
+      'titre',
       this,
     );
-    heure = _i1.ColumnDateTime(
-      'heure',
+    description = _i2.ColumnString(
+      'description',
       this,
     );
-    status = _i1.ColumnString(
+    dateDebut = _i2.ColumnDateTime(
+      'dateDebut',
+      this,
+    );
+    dateFin = _i2.ColumnDateTime(
+      'dateFin',
+      this,
+    );
+    typeEvenement = _i2.ColumnString(
+      'typeEvenement',
+      this,
+    );
+    dateHeure = _i2.ColumnDateTime(
+      'dateHeure',
+      this,
+    );
+    status = _i2.ColumnString(
       'status',
       this,
     );
-    recapitulatifDescription = _i1.ColumnString(
-      'recapitulatifDescription',
+    motif = _i2.ColumnString(
+      'motif',
       this,
     );
-    codeRdv = _i1.ColumnString(
-      'codeRdv',
+    commentaire = _i2.ColumnString(
+      'commentaire',
       this,
     );
-    pieceJointeUrl = _i1.ColumnString(
-      'pieceJointeUrl',
+    profilPatientId = _i2.ColumnInt(
+      'profilPatientId',
       this,
     );
-    plageHoraireId = _i1.ColumnInt(
-      'plageHoraireId',
-      this,
-    );
-    profilBeneficiaireId = _i1.ColumnInt(
-      'profilBeneficiaireId',
-      this,
-    );
-    pointDeServiceId = _i1.ColumnInt(
-      'pointDeServiceId',
+    hopitalId = _i2.ColumnInt(
+      'hopitalId',
       this,
     );
   }
 
   late final RendezVousUpdateTable updateTable;
 
-  late final _i1.ColumnDateTime dateRdv;
+  late final _i2.ColumnString titre;
 
-  late final _i1.ColumnDateTime heure;
+  late final _i2.ColumnString description;
 
-  late final _i1.ColumnString status;
+  late final _i2.ColumnDateTime dateDebut;
 
-  late final _i1.ColumnString recapitulatifDescription;
+  late final _i2.ColumnDateTime dateFin;
 
-  late final _i1.ColumnString codeRdv;
+  late final _i2.ColumnString typeEvenement;
 
-  late final _i1.ColumnString pieceJointeUrl;
+  late final _i2.ColumnDateTime dateHeure;
 
-  late final _i1.ColumnInt plageHoraireId;
+  late final _i2.ColumnString status;
 
-  _i2.PlageHoraireTable? _plageHoraire;
+  late final _i2.ColumnString motif;
 
-  late final _i1.ColumnInt profilBeneficiaireId;
+  late final _i2.ColumnString commentaire;
 
-  _i3.ProfilBeneficiaireTable? _profilBeneficiaire;
+  late final _i2.ColumnInt profilPatientId;
 
-  late final _i1.ColumnInt pointDeServiceId;
+  _i3.ProfilPatientTable? _profilPatient;
 
-  _i4.PointDeServiceTable? _pointDeService;
+  late final _i2.ColumnInt hopitalId;
 
-  _i2.PlageHoraireTable get plageHoraire {
-    if (_plageHoraire != null) return _plageHoraire!;
-    _plageHoraire = _i1.createRelationTable(
-      relationFieldName: 'plageHoraire',
-      field: RendezVous.t.plageHoraireId,
-      foreignField: _i2.PlageHoraire.t.id,
+  _i4.HopitalTable? _hopital;
+
+  _i3.ProfilPatientTable get profilPatient {
+    if (_profilPatient != null) return _profilPatient!;
+    _profilPatient = _i2.createRelationTable(
+      relationFieldName: 'profilPatient',
+      field: RendezVous.t.profilPatientId,
+      foreignField: _i3.ProfilPatient.t.id,
       tableRelation: tableRelation,
       createTable: (foreignTableRelation) =>
-          _i2.PlageHoraireTable(tableRelation: foreignTableRelation),
+          _i3.ProfilPatientTable(tableRelation: foreignTableRelation),
     );
-    return _plageHoraire!;
+    return _profilPatient!;
   }
 
-  _i3.ProfilBeneficiaireTable get profilBeneficiaire {
-    if (_profilBeneficiaire != null) return _profilBeneficiaire!;
-    _profilBeneficiaire = _i1.createRelationTable(
-      relationFieldName: 'profilBeneficiaire',
-      field: RendezVous.t.profilBeneficiaireId,
-      foreignField: _i3.ProfilBeneficiaire.t.id,
+  _i4.HopitalTable get hopital {
+    if (_hopital != null) return _hopital!;
+    _hopital = _i2.createRelationTable(
+      relationFieldName: 'hopital',
+      field: RendezVous.t.hopitalId,
+      foreignField: _i4.Hopital.t.id,
       tableRelation: tableRelation,
       createTable: (foreignTableRelation) =>
-          _i3.ProfilBeneficiaireTable(tableRelation: foreignTableRelation),
+          _i4.HopitalTable(tableRelation: foreignTableRelation),
     );
-    return _profilBeneficiaire!;
-  }
-
-  _i4.PointDeServiceTable get pointDeService {
-    if (_pointDeService != null) return _pointDeService!;
-    _pointDeService = _i1.createRelationTable(
-      relationFieldName: 'pointDeService',
-      field: RendezVous.t.pointDeServiceId,
-      foreignField: _i4.PointDeService.t.id,
-      tableRelation: tableRelation,
-      createTable: (foreignTableRelation) =>
-          _i4.PointDeServiceTable(tableRelation: foreignTableRelation),
-    );
-    return _pointDeService!;
+    return _hopital!;
   }
 
   @override
-  List<_i1.Column> get columns => [
+  List<_i2.Column> get columns => [
     id,
-    dateRdv,
-    heure,
+    titre,
+    description,
+    dateDebut,
+    dateFin,
+    typeEvenement,
+    dateHeure,
     status,
-    recapitulatifDescription,
-    codeRdv,
-    pieceJointeUrl,
-    plageHoraireId,
-    profilBeneficiaireId,
-    pointDeServiceId,
+    motif,
+    commentaire,
+    profilPatientId,
+    hopitalId,
   ];
 
   @override
-  _i1.Table? getRelationTable(String relationField) {
-    if (relationField == 'plageHoraire') {
-      return plageHoraire;
+  _i2.Table? getRelationTable(String relationField) {
+    if (relationField == 'profilPatient') {
+      return profilPatient;
     }
-    if (relationField == 'profilBeneficiaire') {
-      return profilBeneficiaire;
-    }
-    if (relationField == 'pointDeService') {
-      return pointDeService;
+    if (relationField == 'hopital') {
+      return hopital;
     }
     return null;
   }
 }
 
-class RendezVousInclude extends _i1.IncludeObject {
+class RendezVousInclude extends _i2.IncludeObject {
   RendezVousInclude._({
-    _i2.PlageHoraireInclude? plageHoraire,
-    _i3.ProfilBeneficiaireInclude? profilBeneficiaire,
-    _i4.PointDeServiceInclude? pointDeService,
+    _i3.ProfilPatientInclude? profilPatient,
+    _i4.HopitalInclude? hopital,
   }) {
-    _plageHoraire = plageHoraire;
-    _profilBeneficiaire = profilBeneficiaire;
-    _pointDeService = pointDeService;
+    _profilPatient = profilPatient;
+    _hopital = hopital;
   }
 
-  _i2.PlageHoraireInclude? _plageHoraire;
+  _i3.ProfilPatientInclude? _profilPatient;
 
-  _i3.ProfilBeneficiaireInclude? _profilBeneficiaire;
-
-  _i4.PointDeServiceInclude? _pointDeService;
+  _i4.HopitalInclude? _hopital;
 
   @override
-  Map<String, _i1.Include?> get includes => {
-    'plageHoraire': _plageHoraire,
-    'profilBeneficiaire': _profilBeneficiaire,
-    'pointDeService': _pointDeService,
+  Map<String, _i2.Include?> get includes => {
+    'profilPatient': _profilPatient,
+    'hopital': _hopital,
   };
 
   @override
-  _i1.Table<int?> get table => RendezVous.t;
+  _i2.Table<int?> get table => RendezVous.t;
 }
 
-class RendezVousIncludeList extends _i1.IncludeList {
+class RendezVousIncludeList extends _i2.IncludeList {
   RendezVousIncludeList._({
-    _i1.WhereExpressionBuilder<RendezVousTable>? where,
+    _i2.WhereExpressionBuilder<RendezVousTable>? where,
     super.limit,
     super.offset,
     super.orderBy,
@@ -527,16 +516,18 @@ class RendezVousIncludeList extends _i1.IncludeList {
   }
 
   @override
-  Map<String, _i1.Include?> get includes => include?.includes ?? {};
+  Map<String, _i2.Include?> get includes => include?.includes ?? {};
 
   @override
-  _i1.Table<int?> get table => RendezVous.t;
+  _i2.Table<int?> get table => RendezVous.t;
 }
 
 class RendezVousRepository {
   const RendezVousRepository._();
 
   final attachRow = const RendezVousAttachRowRepository._();
+
+  final detachRow = const RendezVousDetachRowRepository._();
 
   /// Returns a list of [RendezVous]s matching the given query parameters.
   ///
@@ -561,17 +552,17 @@ class RendezVousRepository {
   /// );
   /// ```
   Future<List<RendezVous>> find(
-    _i1.DatabaseSession session, {
-    _i1.WhereExpressionBuilder<RendezVousTable>? where,
+    _i2.DatabaseSession session, {
+    _i2.WhereExpressionBuilder<RendezVousTable>? where,
     int? limit,
     int? offset,
-    _i1.OrderByBuilder<RendezVousTable>? orderBy,
+    _i2.OrderByBuilder<RendezVousTable>? orderBy,
     bool orderDescending = false,
-    _i1.OrderByListBuilder<RendezVousTable>? orderByList,
-    _i1.Transaction? transaction,
+    _i2.OrderByListBuilder<RendezVousTable>? orderByList,
+    _i2.Transaction? transaction,
     RendezVousInclude? include,
-    _i1.LockMode? lockMode,
-    _i1.LockBehavior? lockBehavior,
+    _i2.LockMode? lockMode,
+    _i2.LockBehavior? lockBehavior,
   }) async {
     return session.db.find<RendezVous>(
       where: where?.call(RendezVous.t),
@@ -605,16 +596,16 @@ class RendezVousRepository {
   /// );
   /// ```
   Future<RendezVous?> findFirstRow(
-    _i1.DatabaseSession session, {
-    _i1.WhereExpressionBuilder<RendezVousTable>? where,
+    _i2.DatabaseSession session, {
+    _i2.WhereExpressionBuilder<RendezVousTable>? where,
     int? offset,
-    _i1.OrderByBuilder<RendezVousTable>? orderBy,
+    _i2.OrderByBuilder<RendezVousTable>? orderBy,
     bool orderDescending = false,
-    _i1.OrderByListBuilder<RendezVousTable>? orderByList,
-    _i1.Transaction? transaction,
+    _i2.OrderByListBuilder<RendezVousTable>? orderByList,
+    _i2.Transaction? transaction,
     RendezVousInclude? include,
-    _i1.LockMode? lockMode,
-    _i1.LockBehavior? lockBehavior,
+    _i2.LockMode? lockMode,
+    _i2.LockBehavior? lockBehavior,
   }) async {
     return session.db.findFirstRow<RendezVous>(
       where: where?.call(RendezVous.t),
@@ -631,12 +622,12 @@ class RendezVousRepository {
 
   /// Finds a single [RendezVous] by its [id] or null if no such row exists.
   Future<RendezVous?> findById(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     int id, {
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
     RendezVousInclude? include,
-    _i1.LockMode? lockMode,
-    _i1.LockBehavior? lockBehavior,
+    _i2.LockMode? lockMode,
+    _i2.LockBehavior? lockBehavior,
   }) async {
     return session.db.findById<RendezVous>(
       id,
@@ -658,9 +649,9 @@ class RendezVousRepository {
   /// rows are silently skipped, and only the successfully inserted rows are
   /// returned.
   Future<List<RendezVous>> insert(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     List<RendezVous> rows, {
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
     bool ignoreConflicts = false,
   }) async {
     return session.db.insert<RendezVous>(
@@ -674,9 +665,9 @@ class RendezVousRepository {
   ///
   /// The returned [RendezVous] will have its `id` field set.
   Future<RendezVous> insertRow(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     RendezVous row, {
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.insertRow<RendezVous>(
       row,
@@ -690,10 +681,10 @@ class RendezVousRepository {
   /// This is an atomic operation, meaning that if one of the rows fails to
   /// update, none of the rows will be updated.
   Future<List<RendezVous>> update(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     List<RendezVous> rows, {
-    _i1.ColumnSelections<RendezVousTable>? columns,
-    _i1.Transaction? transaction,
+    _i2.ColumnSelections<RendezVousTable>? columns,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.update<RendezVous>(
       rows,
@@ -706,10 +697,10 @@ class RendezVousRepository {
   /// Optionally, a list of [columns] can be provided to only update those
   /// columns. Defaults to all columns.
   Future<RendezVous> updateRow(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     RendezVous row, {
-    _i1.ColumnSelections<RendezVousTable>? columns,
-    _i1.Transaction? transaction,
+    _i2.ColumnSelections<RendezVousTable>? columns,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.updateRow<RendezVous>(
       row,
@@ -721,10 +712,10 @@ class RendezVousRepository {
   /// Updates a single [RendezVous] by its [id] with the specified [columnValues].
   /// Returns the updated row or null if no row with the given id exists.
   Future<RendezVous?> updateById(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     int id, {
-    required _i1.ColumnValueListBuilder<RendezVousUpdateTable> columnValues,
-    _i1.Transaction? transaction,
+    required _i2.ColumnValueListBuilder<RendezVousUpdateTable> columnValues,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.updateById<RendezVous>(
       id,
@@ -736,15 +727,15 @@ class RendezVousRepository {
   /// Updates all [RendezVous]s matching the [where] expression with the specified [columnValues].
   /// Returns the list of updated rows.
   Future<List<RendezVous>> updateWhere(
-    _i1.DatabaseSession session, {
-    required _i1.ColumnValueListBuilder<RendezVousUpdateTable> columnValues,
-    required _i1.WhereExpressionBuilder<RendezVousTable> where,
+    _i2.DatabaseSession session, {
+    required _i2.ColumnValueListBuilder<RendezVousUpdateTable> columnValues,
+    required _i2.WhereExpressionBuilder<RendezVousTable> where,
     int? limit,
     int? offset,
-    _i1.OrderByBuilder<RendezVousTable>? orderBy,
-    _i1.OrderByListBuilder<RendezVousTable>? orderByList,
+    _i2.OrderByBuilder<RendezVousTable>? orderBy,
+    _i2.OrderByListBuilder<RendezVousTable>? orderByList,
     bool orderDescending = false,
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.updateWhere<RendezVous>(
       columnValues: columnValues(RendezVous.t.updateTable),
@@ -762,9 +753,9 @@ class RendezVousRepository {
   /// This is an atomic operation, meaning that if one of the rows fail to
   /// be deleted, none of the rows will be deleted.
   Future<List<RendezVous>> delete(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     List<RendezVous> rows, {
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.delete<RendezVous>(
       rows,
@@ -774,9 +765,9 @@ class RendezVousRepository {
 
   /// Deletes a single [RendezVous].
   Future<RendezVous> deleteRow(
-    _i1.DatabaseSession session,
+    _i2.DatabaseSession session,
     RendezVous row, {
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.deleteRow<RendezVous>(
       row,
@@ -786,9 +777,9 @@ class RendezVousRepository {
 
   /// Deletes all rows matching the [where] expression.
   Future<List<RendezVous>> deleteWhere(
-    _i1.DatabaseSession session, {
-    required _i1.WhereExpressionBuilder<RendezVousTable> where,
-    _i1.Transaction? transaction,
+    _i2.DatabaseSession session, {
+    required _i2.WhereExpressionBuilder<RendezVousTable> where,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.deleteWhere<RendezVous>(
       where: where(RendezVous.t),
@@ -799,10 +790,10 @@ class RendezVousRepository {
   /// Counts the number of rows matching the [where] expression. If omitted,
   /// will return the count of all rows in the table.
   Future<int> count(
-    _i1.DatabaseSession session, {
-    _i1.WhereExpressionBuilder<RendezVousTable>? where,
+    _i2.DatabaseSession session, {
+    _i2.WhereExpressionBuilder<RendezVousTable>? where,
     int? limit,
-    _i1.Transaction? transaction,
+    _i2.Transaction? transaction,
   }) async {
     return session.db.count<RendezVous>(
       where: where?.call(RendezVous.t),
@@ -813,11 +804,11 @@ class RendezVousRepository {
 
   /// Acquires row-level locks on [RendezVous] rows matching the [where] expression.
   Future<void> lockRows(
-    _i1.DatabaseSession session, {
-    required _i1.WhereExpressionBuilder<RendezVousTable> where,
-    required _i1.LockMode lockMode,
-    required _i1.Transaction transaction,
-    _i1.LockBehavior lockBehavior = _i1.LockBehavior.wait,
+    _i2.DatabaseSession session, {
+    required _i2.WhereExpressionBuilder<RendezVousTable> where,
+    required _i2.LockMode lockMode,
+    required _i2.Transaction transaction,
+    _i2.LockBehavior lockBehavior = _i2.LockBehavior.wait,
   }) async {
     return session.db.lockRows<RendezVous>(
       where: where(RendezVous.t),
@@ -831,73 +822,74 @@ class RendezVousRepository {
 class RendezVousAttachRowRepository {
   const RendezVousAttachRowRepository._();
 
-  /// Creates a relation between the given [RendezVous] and [PlageHoraire]
-  /// by setting the [RendezVous]'s foreign key `plageHoraireId` to refer to the [PlageHoraire].
-  Future<void> plageHoraire(
-    _i1.DatabaseSession session,
+  /// Creates a relation between the given [RendezVous] and [ProfilPatient]
+  /// by setting the [RendezVous]'s foreign key `profilPatientId` to refer to the [ProfilPatient].
+  Future<void> profilPatient(
+    _i2.DatabaseSession session,
     RendezVous rendezVous,
-    _i2.PlageHoraire plageHoraire, {
-    _i1.Transaction? transaction,
+    _i3.ProfilPatient profilPatient, {
+    _i2.Transaction? transaction,
   }) async {
     if (rendezVous.id == null) {
       throw ArgumentError.notNull('rendezVous.id');
     }
-    if (plageHoraire.id == null) {
-      throw ArgumentError.notNull('plageHoraire.id');
+    if (profilPatient.id == null) {
+      throw ArgumentError.notNull('profilPatient.id');
     }
 
-    var $rendezVous = rendezVous.copyWith(plageHoraireId: plageHoraire.id);
+    var $rendezVous = rendezVous.copyWith(profilPatientId: profilPatient.id);
     await session.db.updateRow<RendezVous>(
       $rendezVous,
-      columns: [RendezVous.t.plageHoraireId],
+      columns: [RendezVous.t.profilPatientId],
       transaction: transaction,
     );
   }
 
-  /// Creates a relation between the given [RendezVous] and [ProfilBeneficiaire]
-  /// by setting the [RendezVous]'s foreign key `profilBeneficiaireId` to refer to the [ProfilBeneficiaire].
-  Future<void> profilBeneficiaire(
-    _i1.DatabaseSession session,
+  /// Creates a relation between the given [RendezVous] and [Hopital]
+  /// by setting the [RendezVous]'s foreign key `hopitalId` to refer to the [Hopital].
+  Future<void> hopital(
+    _i2.DatabaseSession session,
     RendezVous rendezVous,
-    _i3.ProfilBeneficiaire profilBeneficiaire, {
-    _i1.Transaction? transaction,
+    _i4.Hopital hopital, {
+    _i2.Transaction? transaction,
   }) async {
     if (rendezVous.id == null) {
       throw ArgumentError.notNull('rendezVous.id');
     }
-    if (profilBeneficiaire.id == null) {
-      throw ArgumentError.notNull('profilBeneficiaire.id');
+    if (hopital.id == null) {
+      throw ArgumentError.notNull('hopital.id');
     }
 
-    var $rendezVous = rendezVous.copyWith(
-      profilBeneficiaireId: profilBeneficiaire.id,
-    );
+    var $rendezVous = rendezVous.copyWith(hopitalId: hopital.id);
     await session.db.updateRow<RendezVous>(
       $rendezVous,
-      columns: [RendezVous.t.profilBeneficiaireId],
+      columns: [RendezVous.t.hopitalId],
       transaction: transaction,
     );
   }
+}
 
-  /// Creates a relation between the given [RendezVous] and [PointDeService]
-  /// by setting the [RendezVous]'s foreign key `pointDeServiceId` to refer to the [PointDeService].
-  Future<void> pointDeService(
-    _i1.DatabaseSession session,
-    RendezVous rendezVous,
-    _i4.PointDeService pointDeService, {
-    _i1.Transaction? transaction,
+class RendezVousDetachRowRepository {
+  const RendezVousDetachRowRepository._();
+
+  /// Detaches the relation between this [RendezVous] and the [Hopital] set in `hopital`
+  /// by setting the [RendezVous]'s foreign key `hopitalId` to `null`.
+  ///
+  /// This removes the association between the two models without deleting
+  /// the related record.
+  Future<void> hopital(
+    _i2.DatabaseSession session,
+    RendezVous rendezVous, {
+    _i2.Transaction? transaction,
   }) async {
     if (rendezVous.id == null) {
       throw ArgumentError.notNull('rendezVous.id');
     }
-    if (pointDeService.id == null) {
-      throw ArgumentError.notNull('pointDeService.id');
-    }
 
-    var $rendezVous = rendezVous.copyWith(pointDeServiceId: pointDeService.id);
+    var $rendezVous = rendezVous.copyWith(hopitalId: null);
     await session.db.updateRow<RendezVous>(
       $rendezVous,
-      columns: [RendezVous.t.pointDeServiceId],
+      columns: [RendezVous.t.hopitalId],
       transaction: transaction,
     );
   }

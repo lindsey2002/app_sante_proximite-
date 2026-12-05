@@ -1,4 +1,4 @@
-class: PointDeServiceAvecDistance
+class: StructureDeSanteAvecDistance
 fields:
-  pointDeService: PointDeService
+  structureDeSante: StructureDeSante
   distanceKm: double?

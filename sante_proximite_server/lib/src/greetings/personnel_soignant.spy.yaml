@@ -1,12 +1,13 @@
 class: PersonnelSoignant
 table: personnel_soignant
 fields:
-  nomPersonnel: String
-  prenomPersonnel: String
-  email: String
-  roleAcces: String
-  motDePasseHash: String
-  tokenSession: String?
-  dateDerniereConnexion: DateTime?
-  qualification: String
-  pointDeService: PointDeService?, relation
+  matricule: String
+  specialite: String
+  role: String
+  user: User?, relation
+  hopital: Hopital?, relation(optional)
+  pharmacie: Pharmacie?, relation(optional)
+indexes:
+  personnel_soignant_user_unique_idx:
+    fields: userId
+    unique: true

@@ -1,0 +1,6 @@
+class: Fermeture
+extends: Evenement
+#table: fermeture
+fields:
+  motif: String
+  

@@ -1,0 +1,7 @@
+class: Evenement
+fields:
+  titre: String
+  description: String
+  dateDebut: DateTime
+  dateFin: DateTime
+  typeEvenement: String

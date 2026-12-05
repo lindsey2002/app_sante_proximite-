@@ -1,0 +1,12 @@
+class: User
+table: app_user
+fields:
+  nomUtilisateur: String, column=nom_utilisateur
+  prenomUtilisateur: String, column=prenom_utilisateur
+  telephone: String?
+  #structureDeSante: StructureDeSante?, relation
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+indexes:
+  app_user_auth_user_unique_idx:
+    fields: authUserId
+    unique: true

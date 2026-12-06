@@ -15,7 +15,8 @@ import '../protocol.dart' as _i1;
 import 'package:serverpod/serverpod.dart' as _i2;
 import '../greetings/profil_patient.dart' as _i3;
 import '../greetings/hopital.dart' as _i4;
-import 'package:sante_proximite_server/src/generated/protocol.dart' as _i5;
+import '../greetings/personnel_soignant.dart' as _i5;
+import 'package:sante_proximite_server/src/generated/protocol.dart' as _i6;
 
 abstract class RendezVous extends _i1.Evenement
     implements _i2.TableRow<int?>, _i2.ProtocolSerialization {
@@ -34,6 +35,8 @@ abstract class RendezVous extends _i1.Evenement
     this.profilPatient,
     this.hopitalId,
     this.hopital,
+    this.personnelSoignantId,
+    this.personnelSoignant,
   });
 
   factory RendezVous({
@@ -51,6 +54,8 @@ abstract class RendezVous extends _i1.Evenement
     _i3.ProfilPatient? profilPatient,
     int? hopitalId,
     _i4.Hopital? hopital,
+    int? personnelSoignantId,
+    _i5.PersonnelSoignant? personnelSoignant,
   }) = _RendezVousImpl;
 
   factory RendezVous.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -72,14 +77,20 @@ abstract class RendezVous extends _i1.Evenement
       profilPatientId: jsonSerialization['profilPatientId'] as int,
       profilPatient: jsonSerialization['profilPatient'] == null
           ? null
-          : _i5.Protocol().deserialize<_i3.ProfilPatient>(
+          : _i6.Protocol().deserialize<_i3.ProfilPatient>(
               jsonSerialization['profilPatient'],
             ),
       hopitalId: jsonSerialization['hopitalId'] as int?,
       hopital: jsonSerialization['hopital'] == null
           ? null
-          : _i5.Protocol().deserialize<_i4.Hopital>(
+          : _i6.Protocol().deserialize<_i4.Hopital>(
               jsonSerialization['hopital'],
+            ),
+      personnelSoignantId: jsonSerialization['personnelSoignantId'] as int?,
+      personnelSoignant: jsonSerialization['personnelSoignant'] == null
+          ? null
+          : _i6.Protocol().deserialize<_i5.PersonnelSoignant>(
+              jsonSerialization['personnelSoignant'],
             ),
     );
   }
@@ -107,6 +118,10 @@ abstract class RendezVous extends _i1.Evenement
 
   _i4.Hopital? hopital;
 
+  int? personnelSoignantId;
+
+  _i5.PersonnelSoignant? personnelSoignant;
+
   @override
   _i2.Table<int?> get table => t;
 
@@ -129,6 +144,8 @@ abstract class RendezVous extends _i1.Evenement
     _i3.ProfilPatient? profilPatient,
     int? hopitalId,
     _i4.Hopital? hopital,
+    int? personnelSoignantId,
+    _i5.PersonnelSoignant? personnelSoignant,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -148,6 +165,10 @@ abstract class RendezVous extends _i1.Evenement
       if (profilPatient != null) 'profilPatient': profilPatient?.toJson(),
       if (hopitalId != null) 'hopitalId': hopitalId,
       if (hopital != null) 'hopital': hopital?.toJson(),
+      if (personnelSoignantId != null)
+        'personnelSoignantId': personnelSoignantId,
+      if (personnelSoignant != null)
+        'personnelSoignant': personnelSoignant?.toJson(),
     };
   }
 
@@ -170,16 +191,22 @@ abstract class RendezVous extends _i1.Evenement
         'profilPatient': profilPatient?.toJsonForProtocol(),
       if (hopitalId != null) 'hopitalId': hopitalId,
       if (hopital != null) 'hopital': hopital?.toJsonForProtocol(),
+      if (personnelSoignantId != null)
+        'personnelSoignantId': personnelSoignantId,
+      if (personnelSoignant != null)
+        'personnelSoignant': personnelSoignant?.toJsonForProtocol(),
     };
   }
 
   static RendezVousInclude include({
     _i3.ProfilPatientInclude? profilPatient,
     _i4.HopitalInclude? hopital,
+    _i5.PersonnelSoignantInclude? personnelSoignant,
   }) {
     return RendezVousInclude._(
       profilPatient: profilPatient,
       hopital: hopital,
+      personnelSoignant: personnelSoignant,
     );
   }
 
@@ -227,6 +254,8 @@ class _RendezVousImpl extends RendezVous {
     _i3.ProfilPatient? profilPatient,
     int? hopitalId,
     _i4.Hopital? hopital,
+    int? personnelSoignantId,
+    _i5.PersonnelSoignant? personnelSoignant,
   }) : super._(
          id: id,
          titre: titre,
@@ -242,6 +271,8 @@ class _RendezVousImpl extends RendezVous {
          profilPatient: profilPatient,
          hopitalId: hopitalId,
          hopital: hopital,
+         personnelSoignantId: personnelSoignantId,
+         personnelSoignant: personnelSoignant,
        );
 
   /// Returns a shallow copy of this [RendezVous]
@@ -263,6 +294,8 @@ class _RendezVousImpl extends RendezVous {
     Object? profilPatient = _Undefined,
     Object? hopitalId = _Undefined,
     Object? hopital = _Undefined,
+    Object? personnelSoignantId = _Undefined,
+    Object? personnelSoignant = _Undefined,
   }) {
     return RendezVous(
       id: id is int? ? id : this.id,
@@ -281,6 +314,12 @@ class _RendezVousImpl extends RendezVous {
           : this.profilPatient?.copyWith(),
       hopitalId: hopitalId is int? ? hopitalId : this.hopitalId,
       hopital: hopital is _i4.Hopital? ? hopital : this.hopital?.copyWith(),
+      personnelSoignantId: personnelSoignantId is int?
+          ? personnelSoignantId
+          : this.personnelSoignantId,
+      personnelSoignant: personnelSoignant is _i5.PersonnelSoignant?
+          ? personnelSoignant
+          : this.personnelSoignant?.copyWith(),
     );
   }
 }
@@ -346,6 +385,11 @@ class RendezVousUpdateTable extends _i2.UpdateTable<RendezVousTable> {
     table.hopitalId,
     value,
   );
+
+  _i2.ColumnValue<int, int> personnelSoignantId(int? value) => _i2.ColumnValue(
+    table.personnelSoignantId,
+    value,
+  );
 }
 
 class RendezVousTable extends _i2.Table<int?> {
@@ -395,6 +439,10 @@ class RendezVousTable extends _i2.Table<int?> {
       'hopitalId',
       this,
     );
+    personnelSoignantId = _i2.ColumnInt(
+      'personnelSoignantId',
+      this,
+    );
   }
 
   late final RendezVousUpdateTable updateTable;
@@ -425,6 +473,10 @@ class RendezVousTable extends _i2.Table<int?> {
 
   _i4.HopitalTable? _hopital;
 
+  late final _i2.ColumnInt personnelSoignantId;
+
+  _i5.PersonnelSoignantTable? _personnelSoignant;
+
   _i3.ProfilPatientTable get profilPatient {
     if (_profilPatient != null) return _profilPatient!;
     _profilPatient = _i2.createRelationTable(
@@ -451,6 +503,19 @@ class RendezVousTable extends _i2.Table<int?> {
     return _hopital!;
   }
 
+  _i5.PersonnelSoignantTable get personnelSoignant {
+    if (_personnelSoignant != null) return _personnelSoignant!;
+    _personnelSoignant = _i2.createRelationTable(
+      relationFieldName: 'personnelSoignant',
+      field: RendezVous.t.personnelSoignantId,
+      foreignField: _i5.PersonnelSoignant.t.id,
+      tableRelation: tableRelation,
+      createTable: (foreignTableRelation) =>
+          _i5.PersonnelSoignantTable(tableRelation: foreignTableRelation),
+    );
+    return _personnelSoignant!;
+  }
+
   @override
   List<_i2.Column> get columns => [
     id,
@@ -465,6 +530,7 @@ class RendezVousTable extends _i2.Table<int?> {
     commentaire,
     profilPatientId,
     hopitalId,
+    personnelSoignantId,
   ];
 
   @override
@@ -475,6 +541,9 @@ class RendezVousTable extends _i2.Table<int?> {
     if (relationField == 'hopital') {
       return hopital;
     }
+    if (relationField == 'personnelSoignant') {
+      return personnelSoignant;
+    }
     return null;
   }
 }
@@ -483,19 +552,24 @@ class RendezVousInclude extends _i2.IncludeObject {
   RendezVousInclude._({
     _i3.ProfilPatientInclude? profilPatient,
     _i4.HopitalInclude? hopital,
+    _i5.PersonnelSoignantInclude? personnelSoignant,
   }) {
     _profilPatient = profilPatient;
     _hopital = hopital;
+    _personnelSoignant = personnelSoignant;
   }
 
   _i3.ProfilPatientInclude? _profilPatient;
 
   _i4.HopitalInclude? _hopital;
 
+  _i5.PersonnelSoignantInclude? _personnelSoignant;
+
   @override
   Map<String, _i2.Include?> get includes => {
     'profilPatient': _profilPatient,
     'hopital': _hopital,
+    'personnelSoignant': _personnelSoignant,
   };
 
   @override
@@ -867,6 +941,31 @@ class RendezVousAttachRowRepository {
       transaction: transaction,
     );
   }
+
+  /// Creates a relation between the given [RendezVous] and [PersonnelSoignant]
+  /// by setting the [RendezVous]'s foreign key `personnelSoignantId` to refer to the [PersonnelSoignant].
+  Future<void> personnelSoignant(
+    _i2.DatabaseSession session,
+    RendezVous rendezVous,
+    _i5.PersonnelSoignant personnelSoignant, {
+    _i2.Transaction? transaction,
+  }) async {
+    if (rendezVous.id == null) {
+      throw ArgumentError.notNull('rendezVous.id');
+    }
+    if (personnelSoignant.id == null) {
+      throw ArgumentError.notNull('personnelSoignant.id');
+    }
+
+    var $rendezVous = rendezVous.copyWith(
+      personnelSoignantId: personnelSoignant.id,
+    );
+    await session.db.updateRow<RendezVous>(
+      $rendezVous,
+      columns: [RendezVous.t.personnelSoignantId],
+      transaction: transaction,
+    );
+  }
 }
 
 class RendezVousDetachRowRepository {
@@ -890,6 +989,28 @@ class RendezVousDetachRowRepository {
     await session.db.updateRow<RendezVous>(
       $rendezVous,
       columns: [RendezVous.t.hopitalId],
+      transaction: transaction,
+    );
+  }
+
+  /// Detaches the relation between this [RendezVous] and the [PersonnelSoignant] set in `personnelSoignant`
+  /// by setting the [RendezVous]'s foreign key `personnelSoignantId` to `null`.
+  ///
+  /// This removes the association between the two models without deleting
+  /// the related record.
+  Future<void> personnelSoignant(
+    _i2.DatabaseSession session,
+    RendezVous rendezVous, {
+    _i2.Transaction? transaction,
+  }) async {
+    if (rendezVous.id == null) {
+      throw ArgumentError.notNull('rendezVous.id');
+    }
+
+    var $rendezVous = rendezVous.copyWith(personnelSoignantId: null);
+    await session.db.updateRow<RendezVous>(
+      $rendezVous,
+      columns: [RendezVous.t.personnelSoignantId],
       transaction: transaction,
     );
   }

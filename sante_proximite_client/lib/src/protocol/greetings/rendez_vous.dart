@@ -15,7 +15,8 @@ import '../protocol.dart' as _i1;
 import 'package:serverpod_client/serverpod_client.dart' as _i2;
 import '../greetings/profil_patient.dart' as _i3;
 import '../greetings/hopital.dart' as _i4;
-import 'package:sante_proximite_client/src/protocol/protocol.dart' as _i5;
+import '../greetings/personnel_soignant.dart' as _i5;
+import 'package:sante_proximite_client/src/protocol/protocol.dart' as _i6;
 
 abstract class RendezVous extends _i1.Evenement
     implements _i2.SerializableModel {
@@ -34,6 +35,8 @@ abstract class RendezVous extends _i1.Evenement
     this.profilPatient,
     this.hopitalId,
     this.hopital,
+    this.personnelSoignantId,
+    this.personnelSoignant,
   });
 
   factory RendezVous({
@@ -51,6 +54,8 @@ abstract class RendezVous extends _i1.Evenement
     _i3.ProfilPatient? profilPatient,
     int? hopitalId,
     _i4.Hopital? hopital,
+    int? personnelSoignantId,
+    _i5.PersonnelSoignant? personnelSoignant,
   }) = _RendezVousImpl;
 
   factory RendezVous.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -72,14 +77,20 @@ abstract class RendezVous extends _i1.Evenement
       profilPatientId: jsonSerialization['profilPatientId'] as int,
       profilPatient: jsonSerialization['profilPatient'] == null
           ? null
-          : _i5.Protocol().deserialize<_i3.ProfilPatient>(
+          : _i6.Protocol().deserialize<_i3.ProfilPatient>(
               jsonSerialization['profilPatient'],
             ),
       hopitalId: jsonSerialization['hopitalId'] as int?,
       hopital: jsonSerialization['hopital'] == null
           ? null
-          : _i5.Protocol().deserialize<_i4.Hopital>(
+          : _i6.Protocol().deserialize<_i4.Hopital>(
               jsonSerialization['hopital'],
+            ),
+      personnelSoignantId: jsonSerialization['personnelSoignantId'] as int?,
+      personnelSoignant: jsonSerialization['personnelSoignant'] == null
+          ? null
+          : _i6.Protocol().deserialize<_i5.PersonnelSoignant>(
+              jsonSerialization['personnelSoignant'],
             ),
     );
   }
@@ -105,6 +116,10 @@ abstract class RendezVous extends _i1.Evenement
 
   _i4.Hopital? hopital;
 
+  int? personnelSoignantId;
+
+  _i5.PersonnelSoignant? personnelSoignant;
+
   /// Returns a shallow copy of this [RendezVous]
   /// with some or all fields replaced by the given arguments.
   @override
@@ -124,6 +139,8 @@ abstract class RendezVous extends _i1.Evenement
     _i3.ProfilPatient? profilPatient,
     int? hopitalId,
     _i4.Hopital? hopital,
+    int? personnelSoignantId,
+    _i5.PersonnelSoignant? personnelSoignant,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -143,6 +160,10 @@ abstract class RendezVous extends _i1.Evenement
       if (profilPatient != null) 'profilPatient': profilPatient?.toJson(),
       if (hopitalId != null) 'hopitalId': hopitalId,
       if (hopital != null) 'hopital': hopital?.toJson(),
+      if (personnelSoignantId != null)
+        'personnelSoignantId': personnelSoignantId,
+      if (personnelSoignant != null)
+        'personnelSoignant': personnelSoignant?.toJson(),
     };
   }
 
@@ -170,6 +191,8 @@ class _RendezVousImpl extends RendezVous {
     _i3.ProfilPatient? profilPatient,
     int? hopitalId,
     _i4.Hopital? hopital,
+    int? personnelSoignantId,
+    _i5.PersonnelSoignant? personnelSoignant,
   }) : super._(
          id: id,
          titre: titre,
@@ -185,6 +208,8 @@ class _RendezVousImpl extends RendezVous {
          profilPatient: profilPatient,
          hopitalId: hopitalId,
          hopital: hopital,
+         personnelSoignantId: personnelSoignantId,
+         personnelSoignant: personnelSoignant,
        );
 
   /// Returns a shallow copy of this [RendezVous]
@@ -206,6 +231,8 @@ class _RendezVousImpl extends RendezVous {
     Object? profilPatient = _Undefined,
     Object? hopitalId = _Undefined,
     Object? hopital = _Undefined,
+    Object? personnelSoignantId = _Undefined,
+    Object? personnelSoignant = _Undefined,
   }) {
     return RendezVous(
       id: id is int? ? id : this.id,
@@ -224,6 +251,12 @@ class _RendezVousImpl extends RendezVous {
           : this.profilPatient?.copyWith(),
       hopitalId: hopitalId is int? ? hopitalId : this.hopitalId,
       hopital: hopital is _i4.Hopital? ? hopital : this.hopital?.copyWith(),
+      personnelSoignantId: personnelSoignantId is int?
+          ? personnelSoignantId
+          : this.personnelSoignantId,
+      personnelSoignant: personnelSoignant is _i5.PersonnelSoignant?
+          ? personnelSoignant
+          : this.personnelSoignant?.copyWith(),
     );
   }
 }

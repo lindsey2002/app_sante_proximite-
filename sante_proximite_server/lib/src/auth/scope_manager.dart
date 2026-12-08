@@ -2,6 +2,7 @@ import 'package:sante_proximite_server/src/generated/protocol.dart';
 import 'package:serverpod/serverpod.dart';
 import 'package:serverpod_auth_idp_server/core.dart';
 import 'role_scopes.dart';
+import '../utils/app_exceptions.dart';
 
 // categories des comptes
 enum AppRole {
@@ -63,7 +64,7 @@ class ScopeManager {
   }
 
   // attribution des permissions au compte authentification
-  static Future<void> assignScopes(
+  static Future<void> _assignScopes(
     Session session, {
     required UuidValue authUserId,
     required AppRole role,
@@ -92,6 +93,17 @@ class ScopeManager {
     return AppRole.adminGlobal;
   }
 
+  static Future<void> assignPatientScopes(
+    Session session, {
+    required UuidValue authUserId,
+  }) async {
+    await _assignScopes(
+      session,
+      authUserId: authUserId,
+      role: AppRole.patient,
+    );
+  }
+
   // attribution des scopes a un membre du personnel apres verification de son
   // role et de son attachement
   static Future<void> assignProfessionalScopes(
@@ -104,16 +116,16 @@ class ScopeManager {
     );
 
     if (user == null) {
-      throw Exception('utilisateur introuvable');
+      throw NotFoundException('utilisateur introuvable');
     }
     // retrouver le profil professionnel
     final personnel = await PersonnelSoignant.db.findFirstRow(
       session,
-      where: (t) => t.userId.equals(user.id!),
+      where: (t) => t.userId.equals(user.id!), // a verifier
     );
 
     if (personnel == null) {
-      throw Exception('profil professionnel introuvable');
+      throw NotFoundException('profil professionnel introuvable');
     }
 
     final hasHopital = personnel.hopitalId != null;
@@ -124,17 +136,51 @@ class ScopeManager {
     switch (personnelRole) {
       case PersonnelRole.soignant:
         if (!hasHopital || hasPharmacie) {
-          throw Exception('un soignant doit etre rattache a un hopital');
+          throw ValidateException(
+            'un soignant doit etre rattache a un hopital',
+          );
         }
+        break;
       case PersonnelRole.pharmacien:
         if (!hasPharmacie || hasHopital) {
-          throw Exception('un pharmacien doit etre rattache a une pharmacie');
+          throw ValidateException(
+            'un pharmacien doit etre rattache a une pharmacie',
+          );
         }
+        break;
       case PersonnelRole.responsable:
         if (hasPharmacie == hasHopital) {
-          throw Exception('un responsable doit etre rattache a une seule structure');
+          throw ValidateException(
+            'un responsable doit etre rattache a une seule structure',
+          );
         }
+        break;
     }
-    await assignScopes(session, authUserId: authUserId, role: personnelRole.appRole);
+
+    await _assignScopes(
+      session,
+      authUserId: authUserId,
+      role: personnelRole.appRole,
+    );
+  }
+
+  static Future<void> replaceScopesAndRevokeTokens(
+    Session session, {
+    required UuidValue authUserId,
+    required AppRole role,
+  }) async {
+    
+    // remplace les anciennes permissions
+    await _assignScopes(
+      session,
+      authUserId: authUserId,
+      role: role,
+    );
+    
+    // revoque les jetons inexistants
+    await AuthServices.instance.tokenManager.revokeAllTokens(
+      session,
+      authUserId: authUserId,
+    );
   }
 }

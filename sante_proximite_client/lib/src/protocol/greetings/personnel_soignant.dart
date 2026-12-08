@@ -22,6 +22,7 @@ abstract class PersonnelSoignant implements _i1.SerializableModel {
     this.id,
     required this.matricule,
     required this.specialite,
+    required this.role,
     required this.userId,
     this.user,
     this.hopitalId,
@@ -34,6 +35,7 @@ abstract class PersonnelSoignant implements _i1.SerializableModel {
     int? id,
     required String matricule,
     required String specialite,
+    required String role,
     required int userId,
     _i2.User? user,
     int? hopitalId,
@@ -47,6 +49,7 @@ abstract class PersonnelSoignant implements _i1.SerializableModel {
       id: jsonSerialization['id'] as int?,
       matricule: jsonSerialization['matricule'] as String,
       specialite: jsonSerialization['specialite'] as String,
+      role: jsonSerialization['role'] as String,
       userId: jsonSerialization['userId'] as int,
       user: jsonSerialization['user'] == null
           ? null
@@ -75,6 +78,8 @@ abstract class PersonnelSoignant implements _i1.SerializableModel {
 
   String specialite;
 
+  String role;
+
   int userId;
 
   _i2.User? user;
@@ -94,6 +99,7 @@ abstract class PersonnelSoignant implements _i1.SerializableModel {
     int? id,
     String? matricule,
     String? specialite,
+    String? role,
     int? userId,
     _i2.User? user,
     int? hopitalId,
@@ -108,6 +114,7 @@ abstract class PersonnelSoignant implements _i1.SerializableModel {
       if (id != null) 'id': id,
       'matricule': matricule,
       'specialite': specialite,
+      'role': role,
       'userId': userId,
       if (user != null) 'user': user?.toJson(),
       if (hopitalId != null) 'hopitalId': hopitalId,
@@ -130,6 +137,7 @@ class _PersonnelSoignantImpl extends PersonnelSoignant {
     int? id,
     required String matricule,
     required String specialite,
+    required String role,
     required int userId,
     _i2.User? user,
     int? hopitalId,
@@ -140,6 +148,7 @@ class _PersonnelSoignantImpl extends PersonnelSoignant {
          id: id,
          matricule: matricule,
          specialite: specialite,
+         role: role,
          userId: userId,
          user: user,
          hopitalId: hopitalId,
@@ -156,6 +165,7 @@ class _PersonnelSoignantImpl extends PersonnelSoignant {
     Object? id = _Undefined,
     String? matricule,
     String? specialite,
+    String? role,
     int? userId,
     Object? user = _Undefined,
     Object? hopitalId = _Undefined,
@@ -167,6 +177,7 @@ class _PersonnelSoignantImpl extends PersonnelSoignant {
       id: id is int? ? id : this.id,
       matricule: matricule ?? this.matricule,
       specialite: specialite ?? this.specialite,
+      role: role ?? this.role,
       userId: userId ?? this.userId,
       user: user is _i2.User? ? user : this.user?.copyWith(),
       hopitalId: hopitalId is int? ? hopitalId : this.hopitalId,

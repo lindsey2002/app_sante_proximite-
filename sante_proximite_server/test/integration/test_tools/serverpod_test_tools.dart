@@ -16,10 +16,12 @@ import 'package:serverpod/serverpod.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
-import 'package:sante_proximite_server/src/generated/greetings/user.dart'
+import 'package:sante_proximite_server/src/generated/greetings/rendez_vous.dart'
     as _i5;
-import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
+import 'package:sante_proximite_server/src/generated/greetings/user.dart'
     as _i6;
+import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
+    as _i7;
 import 'package:sante_proximite_server/src/generated/protocol.dart';
 import 'package:sante_proximite_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -138,6 +140,8 @@ class TestEndpoints {
 
   late final _JwtRefreshEndpoint jwtRefresh;
 
+  late final _RendezVousEndpoint rendezVous;
+
   late final _UserEndpoint user;
 
   late final _GreetingEndpoint greeting;
@@ -155,6 +159,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     jwtRefresh = _JwtRefreshEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    rendezVous = _RendezVousEndpoint(
       endpoints,
       serializationManager,
     );
@@ -487,6 +495,56 @@ class _JwtRefreshEndpoint {
   }
 }
 
+class _RendezVousEndpoint {
+  _RendezVousEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<_i5.RendezVous> creerRendezVous(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required DateTime dateHeure,
+    int? profilPatientId,
+    int? hopitalId,
+    String? motif,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'rendezVous',
+            method: 'creerRendezVous',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'rendezVous',
+          methodName: 'creerRendezVous',
+          parameters: _i1.testObjectToJson({
+            'dateHeure': dateHeure,
+            'profilPatientId': profilPatientId,
+            'hopitalId': hopitalId,
+            'motif': motif,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i5.RendezVous>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _UserEndpoint {
   _UserEndpoint(
     this._endpointDispatch,
@@ -534,7 +592,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i5.User?> getMyProfile(
+  _i3.Future<_i6.User?> getMyProfile(
     _i1.TestSessionBuilder sessionBuilder,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -556,7 +614,7 @@ class _UserEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i5.User?>);
+                as _i3.Future<_i6.User?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -564,7 +622,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i5.User> updateMyProfile(
+  _i3.Future<_i6.User> updateMyProfile(
     _i1.TestSessionBuilder sessionBuilder, {
     required String nomUtilisateur,
     required String prenomUtilisateur,
@@ -593,7 +651,7 @@ class _UserEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i5.User>);
+                as _i3.Future<_i6.User>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -612,7 +670,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i6.Greeting> hello(
+  _i3.Future<_i7.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -635,7 +693,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.Greeting>);
+                as _i3.Future<_i7.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

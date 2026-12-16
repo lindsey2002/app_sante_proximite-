@@ -3,6 +3,8 @@ import 'package:serverpod_auth_idp_server/core.dart';
 import '../generated/protocol.dart';
 import '../utils/app_exceptions.dart' as app_exceptions;
 import '../utils/validators.dart';
+import '../auth/app_scopes.dart';
+import '../auth/permission_guard.dart';
 
 class UserEndpoint extends Endpoint {
   @override
@@ -128,6 +130,11 @@ class UserEndpoint extends Endpoint {
   Future<User?> getMyProfile(Session session) async {
     final authUserId = _requireAuthUserId(session);
 
+    PermissionGuard.requireScope(
+      session,
+      AppScopes.profileRead,
+    );
+
     return User.db.findFirstRow(
       session,
       where: (t) => t.authUserId.equals(authUserId),
@@ -142,6 +149,11 @@ class UserEndpoint extends Endpoint {
     String? telephone,
   }) async {
     final authUserId = _requireAuthUserId(session);
+
+    PermissionGuard.requireScope(
+      session,
+      AppScopes.profileUpdate,
+    );
 
     final normalizedNom = nomUtilisateur.trim();
     final normalizedPrenom = prenomUtilisateur.trim();

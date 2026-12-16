@@ -17,10 +17,12 @@ import 'package:serverpod_client/serverpod_client.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _i4;
-import 'package:sante_proximite_client/src/protocol/greetings/user.dart' as _i5;
+import 'package:sante_proximite_client/src/protocol/greetings/rendez_vous.dart'
+    as _i5;
+import 'package:sante_proximite_client/src/protocol/greetings/user.dart' as _i6;
 import 'package:sante_proximite_client/src/protocol/greetings/greeting.dart'
-    as _i6;
-import 'protocol.dart' as _i7;
+    as _i7;
+import 'protocol.dart' as _i8;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -244,6 +246,30 @@ class EndpointJwtRefresh extends _i4.EndpointRefreshJwtTokens {
 }
 
 /// {@category Endpoint}
+class EndpointRendezVous extends _i2.EndpointRef {
+  EndpointRendezVous(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'rendezVous';
+
+  _i3.Future<_i5.RendezVous> creerRendezVous({
+    required DateTime dateHeure,
+    int? profilPatientId,
+    int? hopitalId,
+    String? motif,
+  }) => caller.callServerEndpoint<_i5.RendezVous>(
+    'rendezVous',
+    'creerRendezVous',
+    {
+      'dateHeure': dateHeure,
+      'profilPatientId': profilPatientId,
+      'hopitalId': hopitalId,
+      'motif': motif,
+    },
+  );
+}
+
+/// {@category Endpoint}
 class EndpointUser extends _i2.EndpointRef {
   EndpointUser(_i2.EndpointCaller caller) : super(caller);
 
@@ -264,17 +290,17 @@ class EndpointUser extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i5.User?> getMyProfile() => caller.callServerEndpoint<_i5.User?>(
+  _i3.Future<_i6.User?> getMyProfile() => caller.callServerEndpoint<_i6.User?>(
     'user',
     'getMyProfile',
     {},
   );
 
-  _i3.Future<_i5.User> updateMyProfile({
+  _i3.Future<_i6.User> updateMyProfile({
     required String nomUtilisateur,
     required String prenomUtilisateur,
     String? telephone,
-  }) => caller.callServerEndpoint<_i5.User>(
+  }) => caller.callServerEndpoint<_i6.User>(
     'user',
     'updateMyProfile',
     {
@@ -295,8 +321,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i6.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i6.Greeting>(
+  _i3.Future<_i7.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i7.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -334,7 +360,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i7.Protocol(),
+         _i8.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -345,6 +371,7 @@ class Client extends _i2.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    rendezVous = EndpointRendezVous(this);
     user = EndpointUser(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
@@ -353,6 +380,8 @@ class Client extends _i2.ServerpodClientShared {
   late final EndpointEmailIdp emailIdp;
 
   late final EndpointJwtRefresh jwtRefresh;
+
+  late final EndpointRendezVous rendezVous;
 
   late final EndpointUser user;
 
@@ -364,6 +393,7 @@ class Client extends _i2.ServerpodClientShared {
   Map<String, _i2.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'rendezVous': rendezVous,
     'user': user,
     'greeting': greeting,
   };

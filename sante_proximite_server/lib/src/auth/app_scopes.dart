@@ -7,9 +7,16 @@ class AppScopes extends Scope {
   // profil utilisateur
   static const profileRead = AppScopes('profile.read');
   static const profileUpdate = AppScopes('profile.update');
+  static final Set<Scope> patient = {
+    AppScopes.profileRead,
+    AppScopes.profileUpdate,
+    AppScopes.appointmentRead,
+    AppScopes.appointmentCreate,
+  };
 
   static const appointmentRead = AppScopes('appointment.read');
   static const appointmentManage = AppScopes('appointment.manage');
+  static const appointmentCreate = AppScopes('appointment.create');
 
   static const consultationValidate = AppScopes('consultation.validate');
   static const patientRead = AppScopes('patient.read');

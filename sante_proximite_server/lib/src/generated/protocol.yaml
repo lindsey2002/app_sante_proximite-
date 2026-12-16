@@ -9,6 +9,8 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+rendezVous:
+  - creerRendezVous:
 user:
   - createProfil:
   - getMyProfile:

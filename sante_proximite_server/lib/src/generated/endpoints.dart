@@ -14,12 +14,13 @@
 import 'package:serverpod/serverpod.dart' as _i1;
 import '../auth/email_idp_endpoint.dart' as _i2;
 import '../auth/jwt_refresh_endpoint.dart' as _i3;
-import '../endpoints/user_endpoint.dart' as _i4;
-import '../greetings/greeting_endpoint.dart' as _i5;
+import '../endpoints/rendez_vous_endpoint.dart' as _i4;
+import '../endpoints/user_endpoint.dart' as _i5;
+import '../greetings/greeting_endpoint.dart' as _i6;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i6;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i7;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _i8;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -37,13 +38,19 @@ class Endpoints extends _i1.EndpointDispatch {
           'jwtRefresh',
           null,
         ),
-      'user': _i4.UserEndpoint()
+      'rendezVous': _i4.RendezVousEndpoint()
+        ..initialize(
+          server,
+          'rendezVous',
+          null,
+        ),
+      'user': _i5.UserEndpoint()
         ..initialize(
           server,
           'user',
           null,
         ),
-      'greeting': _i5.GreetingEndpoint()
+      'greeting': _i6.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -254,6 +261,49 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['rendezVous'] = _i1.EndpointConnector(
+      name: 'rendezVous',
+      endpoint: endpoints['rendezVous']!,
+      methodConnectors: {
+        'creerRendezVous': _i1.MethodConnector(
+          name: 'creerRendezVous',
+          params: {
+            'dateHeure': _i1.ParameterDescription(
+              name: 'dateHeure',
+              type: _i1.getType<DateTime>(),
+              nullable: false,
+            ),
+            'profilPatientId': _i1.ParameterDescription(
+              name: 'profilPatientId',
+              type: _i1.getType<int?>(),
+              nullable: true,
+            ),
+            'hopitalId': _i1.ParameterDescription(
+              name: 'hopitalId',
+              type: _i1.getType<int?>(),
+              nullable: true,
+            ),
+            'motif': _i1.ParameterDescription(
+              name: 'motif',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['rendezVous'] as _i4.RendezVousEndpoint)
+                  .creerRendezVous(
+                    session,
+                    dateHeure: params['dateHeure'],
+                    profilPatientId: params['profilPatientId'],
+                    hopitalId: params['hopitalId'],
+                    motif: params['motif'],
+                  ),
+        ),
+      },
+    );
     connectors['user'] = _i1.EndpointConnector(
       name: 'user',
       endpoint: endpoints['user']!,
@@ -281,7 +331,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['user'] as _i4.UserEndpoint).createProfil(
+              ) async => (endpoints['user'] as _i5.UserEndpoint).createProfil(
                 session,
                 nomUtilisateur: params['nomUtilisateur'],
                 prenomUtilisateur: params['prenomUtilisateur'],
@@ -296,7 +346,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['user'] as _i4.UserEndpoint).getMyProfile(session),
+                  (endpoints['user'] as _i5.UserEndpoint).getMyProfile(session),
         ),
         'updateMyProfile': _i1.MethodConnector(
           name: 'updateMyProfile',
@@ -322,7 +372,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['user'] as _i4.UserEndpoint).updateMyProfile(
+                  (endpoints['user'] as _i5.UserEndpoint).updateMyProfile(
                     session,
                     nomUtilisateur: params['nomUtilisateur'],
                     prenomUtilisateur: params['prenomUtilisateur'],
@@ -348,16 +398,16 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i5.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i6.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i6.Endpoints()
+    modules['serverpod_auth_idp'] = _i7.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i7.Endpoints()
+    modules['serverpod_auth_core'] = _i8.Endpoints()
       ..initializeEndpoints(server);
   }
 }

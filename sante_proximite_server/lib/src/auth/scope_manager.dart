@@ -25,7 +25,7 @@ enum PersonnelRole {
   static PersonnelRole fromString(String value) {
     return PersonnelRole.values.firstWhere(
       (role) => role.value == value.trim().toUpperCase(),
-      orElse: () => throw ArgumentError('Role professionnel invalide $value'),
+      orElse: () => throw ValidateException('Role professionnel invalide $value'),
     );
   }
 
@@ -44,7 +44,7 @@ enum PersonnelRole {
 // centralise la recuperation et l'attribution des scopes
 class ScopeManager {
   // retourne les permissions correspondant a une categorie
-  static Set<Scope> scopesForRole(AppRole role) {
+  static Set<Scope> _scopesForRole(AppRole role) {
     switch (role) {
       case AppRole.patient:
         return RoleScopes.patient;
@@ -69,7 +69,7 @@ class ScopeManager {
     required UuidValue authUserId,
     required AppRole role,
   }) async {
-    final scopes = scopesForRole(role);
+    final scopes = _scopesForRole(role);
 
     await AuthServices.instance.authUsers.update(
       session,
@@ -78,20 +78,6 @@ class ScopeManager {
     );
   }
 
-  //  converti le role enregistre dans personnel_soignant en categorie
-  // utilise par le systeme de scopes
-  static AppRole professionalRoleFromString(String role) {
-    return PersonnelRole.fromString(role).appRole;
-  }
-
-  // retourner les categories d'un compte patient et de l'administrateur adminGlobal
-  static AppRole patientRole() {
-    return AppRole.patient;
-  }
-
-  static AppRole adminRole() {
-    return AppRole.adminGlobal;
-  }
 
   static Future<void> assignPatientScopes(
     Session session, {
@@ -167,17 +153,15 @@ class ScopeManager {
   static Future<void> replaceScopesAndRevokeTokens(
     Session session, {
     required UuidValue authUserId,
-    required AppRole role,
   }) async {
     
-    // remplace les anciennes permissions
-    await _assignScopes(
+    // le role est recupere depuis la base de donnee
+    await assignProfessionalScopes(
       session,
       authUserId: authUserId,
-      role: role,
     );
     
-    // revoque les jetons inexistants
+    // revoque les jetons existants
     await AuthServices.instance.tokenManager.revokeAllTokens(
       session,
       authUserId: authUserId,

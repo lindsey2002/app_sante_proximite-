@@ -90,4 +90,11 @@ INSERT INTO "serverpod_migrations" ("module", "version", "timestamp")
     DO UPDATE SET "version" = '20260129181112269', "timestamp" = now();
 
 
+-- ajout d'un sql special -- 
+
+CREATE UNIQUE INDEX unique_rendez_vous_medecin_date_actif
+    ON "rendez_vous" ("personnelSoignantId", "dateHeure") 
+    WHERE "personnelSoignantId" IS NOT NULL 
+        AND  "status" <> 'annule';
+
 COMMIT;

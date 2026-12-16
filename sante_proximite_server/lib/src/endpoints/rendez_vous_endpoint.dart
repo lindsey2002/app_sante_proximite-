@@ -1,181 +1,183 @@
 import 'package:serverpod/serverpod.dart';
 import '../generated/protocol.dart';
+import '../auth/permission_guard.dart';
+import '../auth/app_scopes.dart';
+import '../utils/app_exceptions.dart';
 
 class RendezVousEndpoint extends Endpoint {
-  final Uuid _uuid = const Uuid();
+  @override
+  bool get requireLogin => true;
 
-  // generation d un code unique de reservation unique et lisible avec verification d unicite en base de donnee
-  Future<String> _genererCodeRdvUnique(Session session) async {
-    final now = DateTime.now();
-    final prefixeMois = '${now.year}${now.month.toString().padLeft(2, '0')}';
-
-    for (int tentative = 0; tentative < 5; tentative++) {
-      // extraction d une cle de 6 caracteres a partir d un uuid v4
-      final cleUuid = _uuid
-          .v4()
-          .replaceAll('-', '')
-          .substring(0, 6)
-          .toUpperCase();
-      final codePropose = 'RDV-$prefixeMois-$cleUuid';
-
-      // verification de l unicite du code de rendez vous en base de donnee
-      final existant = await RendezVous.db.findFirstRow(
-        session,
-        where: (t) => t.codeRdv.equals(codePropose),
-      );
-
-      if (existant == null) {
-        return codePropose;
-      }
-    }
-
-    // message au cas ou les essais echouent
-    throw FormatException(
-      "Une erreur est survenue lors de la generation de votre ticket. Veuillez reessayer plus tard.",
-    );
-  }
-
-  // cree un rdv avec validation metier et garantie d'atomicite
   Future<RendezVous> creerRendezVous(
     Session session, {
-    required int usagerId,
-    required int plageHoraireId,
-    int? profilBeneficiaireId,
+    required DateTime dateHeure,
+    int? profilPatientId,
+    int? hopitalId,
     String? motif,
   }) async {
-    // recuperation des profils beneficiaires de l'utilisateur
-    final beneficiaires = await ProfilBeneficiaire.db.find(
+    // 1. Verification des autorisations
+    PermissionGuard.requireScope(
       session,
-      where: (t) => t.usagerId.equals(usagerId),
+      AppScopes.appointmentCreate,
     );
-    final beneficiaireIds = beneficiaires.map((b) => b.id!).toSet();
-    final now = DateTime.now();
 
-    // validation: existence et statut de l'utilisateur
-    final usager = await Usager.db.findById(session, usagerId);
-    if (usager == null) {
-      throw FormatException("L'utilisateur est introuvable.");
+    // 2. Recuperation du compte connecte
+    final authUserId = session.authenticated!.userIdentifier;
+
+    final user = await User.db.findFirstRow(
+      session,
+      where: (t) => t.authUserId.equals(UuidValue.fromString(authUserId)),
+    );
+
+    if (user == null) {
+      throw NotFoundException("Utilisateur introuvable.");
     }
 
-    // validation de l'existence de la plage horaire
-    final plage = await PlageHoraire.db.findById(session, plageHoraireId);
-    if (plage == null) {
-      throw FormatException("La plage horaire specifie est introuvable");
-    }
+    // 3. Recuperation des profils patients
+    final profilsPatients = await ProfilPatient.db.find(
+      session,
+      where: (t) => t.userId.equals(user.id!),
+    );
 
-    // validation des creneaux disponible
-    if (plage.estReservee) {
-      throw FormatException("Ce creneau est deja reserve.");
-    }
-
-    // validation des preavis minimum 1h30 a ameliorer bloquer les creneaux qui sont proche des heures de rdv
-    final preavisMinimum = now.add(const Duration(minutes: 90));
-    if (plage.heureDebut.isBefore(preavisMinimum)) {
-      throw FormatException(
-        "Un rendez vous doit etre reserve au moins 1h30 a l'avance.",
+    if (profilsPatients.isEmpty) {
+      throw NotFoundException(
+        "Aucun profil patient associe a cet utilisateur.",
       );
     }
 
-    // Validation : anti-chevauchement utilisateur
-    final rdvSimultane = await RendezVous.db.findFirstRow(
+    final patientIds = profilsPatients.map((p) => p.id!).toSet();
+    final patientCibleId = profilPatientId ?? profilsPatients.first.id!;
+
+    if (!patientIds.contains(patientCibleId)) {
+      throw AuthorizationException(
+        "Ce profil patient ne vous appartient pas.",
+      );
+    }
+
+    final now = DateTime.now().toUtc();
+    final dateHeureUtc = dateHeure.toUtc();
+
+    // 4. Validation du delai minimum
+    if (dateHeure.isBefore(now.add(const Duration(minutes: 90)))) {
+      throw ValidateException(
+        "Un rendez-vous doit etre reserve au moins 1h30 a l'avance.",
+      );
+    }
+
+    // 5. Verification de l'hopital
+    if (hopitalId == null) {
+      throw ValidateException(
+        "Veuillez selectionner un hopital.",
+      );
+    }
+
+    final hopital = await Hopital.db.findById(
+      session,
+      hopitalId,
+    );
+
+    if (hopital == null) {
+      throw NotFoundException("Hopital introuvable.");
+    }
+
+    // 6. Verification des rendez-vous simultanes
+    /* final rdvSimultane = await RendezVous.db.findFirstRow(
       session,
       where: (t) =>
-          t.profilBeneficiaireId.inSet(beneficiaireIds) &
+          t.profilPatientId.equals(patientCibleId) &
           t.status.notEquals('annule') &
-          t.plageHoraireId.equals(plageHoraireId),
+          t.dateHeure.equals(dateHeure),
     );
 
     if (rdvSimultane != null) {
-      throw FormatException(
-        "Vous avez deja un rendez vous prevu a la meme heure.",
+      throw ValidateException(
+        "Vous avez deja un rendez-vous prevu a cette heure.",
       );
     }
-
-    // validation : 3 RDV max en 24h
-    final ilYa24h = now.subtract(const Duration(hours: 24));
-    final rdv24hCount = await RendezVous.db.count(
-      session,
-      where: (t) =>
-          t.profilBeneficiaireId.inSet(beneficiaireIds) &
-          t.status.notEquals('annule') &
-          (t.dateRdv >= ilYa24h),
+ */
+    // 7. Limite de 3 rendez-vous sur 24 heures
+    final fin24h = dateHeureUtc.add(
+      const Duration(hours: 24),
     );
 
-    if (rdv24hCount >= 3) {
-      throw FormatException(
-        "Vous avez deja atteint la limite maximale de rendez-vous pour aujourd'hui.",
+    if (dateHeureUtc.isBefore(
+      now.add(const Duration(minutes: 90)),
+    )) {
+      throw ValidateException(
+        "Un rendez-vous doit etre reserve 1h30 a l'avance",
       );
     }
 
-    // validation : 5 RDV max sur 7jours
-    final ilYa7jours = now.subtract(const Duration(days: 7));
-    final rdv7JoursCount = await RendezVous.db.count(
-      session,
-      where: (t) =>
-          t.profilBeneficiaireId.inSet(beneficiaireIds) &
-          t.status.notEquals('annule') &
-          (t.dateRdv >= ilYa7jours),
+    if (motif != null && motif.trim().length > 500) {
+      throw ValidateException("Le motif ne peut pas depasser 500 caracteres");
+    }
+
+    // 9. Creation du rendez-vous en attente d'attribution
+    final nouveauRdv = RendezVous(
+      titre: 'Rendez-vous medical',
+      description: motif ?? 'Demande de rendez-vous medical',
+      dateDebut: dateHeureUtc,
+      dateFin: dateHeureUtc.add(const Duration(minutes: 60)),
+      typeEvenement: 'RENDEZ_VOUS',
+
+      dateHeure: dateHeureUtc,
+      status: 'en_attente',
+      motif: motif,
+      profilPatientId: patientCibleId,
+      hopitalId: hopitalId,
+      personnelSoignantId: null,
     );
 
-    if (rdv7JoursCount >= 5) {
-      throw FormatException(
-        "Vous avez deja atteint la limite maximale de rendez-vous pour cette semaine.",
-      );
-    }
-
-    // selection du profil beneficiaire
-    int beneficiaireCibleId;
-    if (profilBeneficiaireId != null) {
-      if (!beneficiaireIds.contains(profilBeneficiaireId)) {
-        throw FormatException(
-          "Ce profil bénéficiaire n'appartient pas à cet utilisateur.",
-        );
-      }
-      beneficiaireCibleId = profilBeneficiaireId;
-    } else {
-      if (beneficiaires.isEmpty) {
-        throw FormatException(
-          "Aucun profil bénéficiaire associé à cet utilisateur.",
-        );
-      }
-      beneficiaireCibleId = beneficiaires.first.id!;
-    }
-
-    // generation du code unique
-    final codeRdv = await _genererCodeRdvUnique(session);
-
-    // transaction atomique
     return await session.db.transaction((transaction) async {
-      // verification pour eviter les acces simultanes
-      final plageVerouillee = await PlageHoraire.db.findById(
+      final rdvOccupe = await RendezVous.db.findFirstRow(
         session,
-        plageHoraireId,
+        where: (t) =>
+            t.hopitalId.equals(hopitalId) &
+            t.dateHeure.equals(dateHeureUtc) &
+            t.status.notEquals('annule'),
         transaction: transaction,
       );
 
-      if (plageVerouillee == null || plageVerouillee.estReservee) {
-        throw FormatException("Ce creneau est deja reserve.");
+      if (rdvOccupe != null) {
+        throw ValidateException("Ce creneau est deja reserve");
       }
 
-      // marquer la plage comme reserve
-      plageVerouillee.estReservee = true;
-      await PlageHoraire.db.updateRow(
+      final rdv24hCount = await RendezVous.db.count(
         session,
-        plageVerouillee,
+        where: (t) =>
+            t.profilPatientId.equals(patientCibleId) &
+            t.status.notEquals('annule') &
+            (t.dateHeure >= dateHeureUtc) &
+            (t.dateHeure < fin24h),
         transaction: transaction,
       );
 
-      // creation du rendez-vous
-      final nouveauRdv = RendezVous(
-        dateRdv: plageVerouillee.dateDuJour,
-        heure: plageVerouillee.heureDebut,
-        status: 'confirme',
-        recapitulatifDescription: motif,
-        codeRdv: codeRdv,
-        plageHoraireId: plageHoraireId,
-        profilBeneficiaireId: beneficiaireCibleId,
-        pointDeServiceId: plageVerouillee.pointDeServiceId,
+      if (rdv24hCount >= 3) {
+        throw ValidateException(
+          "Vous avez atteint la limite de 3 rendez-vous sur 24 heures.",
+        );
+      }
+
+      // 8. Limite de 5 rendez-vous sur 7 jours
+      final ilYa7jours = dateHeureUtc.add(
+        const Duration(days: 7),
       );
+
+      final rdv7JoursCount = await RendezVous.db.count(
+        session,
+        where: (t) =>
+            t.profilPatientId.equals(patientCibleId) &
+            t.status.notEquals('annule') &
+            (t.dateHeure >= dateHeureUtc) &
+            (t.dateHeure < ilYa7jours),
+        transaction: transaction,
+      );
+
+      if (rdv7JoursCount >= 5) {
+        throw ValidateException(
+          "Vous avez atteint la limite de 5 rendez-vous sur 7 jours.",
+        );
+      }
 
       return await RendezVous.db.insertRow(
         session,

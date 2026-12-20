@@ -31,6 +31,10 @@ import 'greetings/rechercher_produit.dart' as _i15;
 import 'greetings/stock.dart' as _i16;
 import 'greetings/structure_de_sante.dart' as _i17;
 import 'greetings/user.dart' as _i18;
+import 'package:sante_proximite_server/src/generated/greetings/hopital.dart'
+    as _i19;
+import 'package:sante_proximite_server/src/generated/greetings/pharmacie.dart'
+    as _i20;
 export 'greetings/fermeture.dart';
 export 'greetings/rendez_vous.dart';
 export 'greetings/evenement.dart';
@@ -189,6 +193,13 @@ class Protocol extends _i1.SerializationManagerServer {
           isNullable: false,
           dartType: 'bool',
           columnDefault: 'true',
+        ),
+        _i2.ColumnDefinition(
+          name: 'statut_validation',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'EN_ATTENTE\'::text',
         ),
         _i2.ColumnDefinition(
           name: 'urgences_24h',
@@ -501,6 +512,13 @@ class Protocol extends _i1.SerializationManagerServer {
           isNullable: false,
           dartType: 'bool',
           columnDefault: 'true',
+        ),
+        _i2.ColumnDefinition(
+          name: 'statut_validation',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'EN_ATTENTE\'::text',
         ),
         _i2.ColumnDefinition(
           name: 'pharmacie_de_garde',
@@ -1039,6 +1057,14 @@ class Protocol extends _i1.SerializationManagerServer {
     }
     if (t == _i1.getType<_i18.User?>()) {
       return (data != null ? _i18.User.fromJson(data) : null) as T;
+    }
+    if (t == List<_i19.Hopital>) {
+      return (data as List).map((e) => deserialize<_i19.Hopital>(e)).toList()
+          as T;
+    }
+    if (t == List<_i20.Pharmacie>) {
+      return (data as List).map((e) => deserialize<_i20.Pharmacie>(e)).toList()
+          as T;
     }
     try {
       return _i3.Protocol().deserialize<T>(data, t);

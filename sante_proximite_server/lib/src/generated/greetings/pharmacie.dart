@@ -25,6 +25,7 @@ abstract class Pharmacie extends _i1.StructureDeSante
     super.telephone,
     required super.email,
     super.estActif,
+    super.statutValidation,
     required this.pharmacieDeGarde,
     required this.statutOuverture,
     required this.numeroLicence,
@@ -39,6 +40,7 @@ abstract class Pharmacie extends _i1.StructureDeSante
     String? telephone,
     required String email,
     bool? estActif,
+    String? statutValidation,
     required bool pharmacieDeGarde,
     required bool statutOuverture,
     required String numeroLicence,
@@ -56,6 +58,7 @@ abstract class Pharmacie extends _i1.StructureDeSante
       estActif: jsonSerialization['estActif'] == null
           ? null
           : _i2.BoolJsonExtension.fromJson(jsonSerialization['estActif']),
+      statutValidation: jsonSerialization['statutValidation'] as String?,
       pharmacieDeGarde: _i2.BoolJsonExtension.fromJson(
         jsonSerialization['pharmacieDeGarde'],
       ),
@@ -95,6 +98,7 @@ abstract class Pharmacie extends _i1.StructureDeSante
     Object? telephone,
     String? email,
     bool? estActif,
+    String? statutValidation,
     bool? pharmacieDeGarde,
     bool? statutOuverture,
     String? numeroLicence,
@@ -111,6 +115,7 @@ abstract class Pharmacie extends _i1.StructureDeSante
       if (telephone != null) 'telephone': telephone,
       'email': email,
       'estActif': estActif,
+      'statutValidation': statutValidation,
       'pharmacieDeGarde': pharmacieDeGarde,
       'statutOuverture': statutOuverture,
       'numeroLicence': numeroLicence,
@@ -129,6 +134,7 @@ abstract class Pharmacie extends _i1.StructureDeSante
       if (telephone != null) 'telephone': telephone,
       'email': email,
       'estActif': estActif,
+      'statutValidation': statutValidation,
       'pharmacieDeGarde': pharmacieDeGarde,
       'statutOuverture': statutOuverture,
       'numeroLicence': numeroLicence,
@@ -177,6 +183,7 @@ class _PharmacieImpl extends Pharmacie {
     String? telephone,
     required String email,
     bool? estActif,
+    String? statutValidation,
     required bool pharmacieDeGarde,
     required bool statutOuverture,
     required String numeroLicence,
@@ -189,6 +196,7 @@ class _PharmacieImpl extends Pharmacie {
          telephone: telephone,
          email: email,
          estActif: estActif,
+         statutValidation: statutValidation,
          pharmacieDeGarde: pharmacieDeGarde,
          statutOuverture: statutOuverture,
          numeroLicence: numeroLicence,
@@ -207,6 +215,7 @@ class _PharmacieImpl extends Pharmacie {
     Object? telephone = _Undefined,
     String? email,
     bool? estActif,
+    String? statutValidation,
     bool? pharmacieDeGarde,
     bool? statutOuverture,
     String? numeroLicence,
@@ -220,6 +229,7 @@ class _PharmacieImpl extends Pharmacie {
       telephone: telephone is String? ? telephone : this.telephone,
       email: email ?? this.email,
       estActif: estActif ?? this.estActif,
+      statutValidation: statutValidation ?? this.statutValidation,
       pharmacieDeGarde: pharmacieDeGarde ?? this.pharmacieDeGarde,
       statutOuverture: statutOuverture ?? this.statutOuverture,
       numeroLicence: numeroLicence ?? this.numeroLicence,
@@ -265,6 +275,12 @@ class PharmacieUpdateTable extends _i2.UpdateTable<PharmacieTable> {
     table.estActif,
     value,
   );
+
+  _i2.ColumnValue<String, String> statutValidation(String value) =>
+      _i2.ColumnValue(
+        table.statutValidation,
+        value,
+      );
 
   _i2.ColumnValue<bool, bool> pharmacieDeGarde(bool value) => _i2.ColumnValue(
     table.pharmacieDeGarde,
@@ -315,6 +331,12 @@ class PharmacieTable extends _i2.Table<int?> {
       this,
       hasDefault: true,
     );
+    statutValidation = _i2.ColumnString(
+      'statut_validation',
+      this,
+      hasDefault: true,
+      fieldName: 'statutValidation',
+    );
     pharmacieDeGarde = _i2.ColumnBool(
       'pharmacie_de_garde',
       this,
@@ -348,6 +370,8 @@ class PharmacieTable extends _i2.Table<int?> {
 
   late final _i2.ColumnBool estActif;
 
+  late final _i2.ColumnString statutValidation;
+
   late final _i2.ColumnBool pharmacieDeGarde;
 
   late final _i2.ColumnBool statutOuverture;
@@ -364,6 +388,7 @@ class PharmacieTable extends _i2.Table<int?> {
     telephone,
     email,
     estActif,
+    statutValidation,
     pharmacieDeGarde,
     statutOuverture,
     numeroLicence,

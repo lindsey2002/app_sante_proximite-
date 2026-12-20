@@ -15,12 +15,13 @@ import 'package:serverpod/serverpod.dart' as _i1;
 import '../auth/email_idp_endpoint.dart' as _i2;
 import '../auth/jwt_refresh_endpoint.dart' as _i3;
 import '../endpoints/rendez_vous_endpoint.dart' as _i4;
-import '../endpoints/user_endpoint.dart' as _i5;
-import '../greetings/greeting_endpoint.dart' as _i6;
+import '../endpoints/structure_de_sante_endpoint.dart' as _i5;
+import '../endpoints/user_endpoint.dart' as _i6;
+import '../greetings/greeting_endpoint.dart' as _i7;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i7;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i8;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _i9;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -44,13 +45,19 @@ class Endpoints extends _i1.EndpointDispatch {
           'rendezVous',
           null,
         ),
-      'user': _i5.UserEndpoint()
+      'structureDeSante': _i5.StructureDeSanteEndpoint()
+        ..initialize(
+          server,
+          'structureDeSante',
+          null,
+        ),
+      'user': _i6.UserEndpoint()
         ..initialize(
           server,
           'user',
           null,
         ),
-      'greeting': _i6.GreetingEndpoint()
+      'greeting': _i7.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -304,6 +311,327 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['structureDeSante'] = _i1.EndpointConnector(
+      name: 'structureDeSante',
+      endpoint: endpoints['structureDeSante']!,
+      methodConnectors: {
+        'getHopitalById': _i1.MethodConnector(
+          name: 'getHopitalById',
+          params: {
+            'hopitalId': _i1.ParameterDescription(
+              name: 'hopitalId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .getHopitalById(
+                        session,
+                        params['hopitalId'],
+                      ),
+        ),
+        'getPharmacieById': _i1.MethodConnector(
+          name: 'getPharmacieById',
+          params: {
+            'pharmacieId': _i1.ParameterDescription(
+              name: 'pharmacieId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .getPharmacieById(
+                        session,
+                        params['pharmacieId'],
+                      ),
+        ),
+        'getHopitauxActifs': _i1.MethodConnector(
+          name: 'getHopitauxActifs',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .getHopitauxActifs(session),
+        ),
+        'getPharmaciesActives': _i1.MethodConnector(
+          name: 'getPharmaciesActives',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .getPharmaciesActives(session),
+        ),
+        'modifierHopital': _i1.MethodConnector(
+          name: 'modifierHopital',
+          params: {
+            'hopitalId': _i1.ParameterDescription(
+              name: 'hopitalId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'nomEtablissement': _i1.ParameterDescription(
+              name: 'nomEtablissement',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'adresse': _i1.ParameterDescription(
+              name: 'adresse',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'latitude': _i1.ParameterDescription(
+              name: 'latitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _i1.ParameterDescription(
+              name: 'longitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'telephone': _i1.ParameterDescription(
+              name: 'telephone',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'email': _i1.ParameterDescription(
+              name: 'email',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'urgences24h': _i1.ParameterDescription(
+              name: 'urgences24h',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+            'capaciteLits': _i1.ParameterDescription(
+              name: 'capaciteLits',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'specialites': _i1.ParameterDescription(
+              name: 'specialites',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'description': _i1.ParameterDescription(
+              name: 'description',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'typeHopital': _i1.ParameterDescription(
+              name: 'typeHopital',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .modifierHopital(
+                        session,
+                        hopitalId: params['hopitalId'],
+                        nomEtablissement: params['nomEtablissement'],
+                        adresse: params['adresse'],
+                        latitude: params['latitude'],
+                        longitude: params['longitude'],
+                        telephone: params['telephone'],
+                        email: params['email'],
+                        urgences24h: params['urgences24h'],
+                        capaciteLits: params['capaciteLits'],
+                        specialites: params['specialites'],
+                        description: params['description'],
+                        typeHopital: params['typeHopital'],
+                      ),
+        ),
+        'modifierPharmacie': _i1.MethodConnector(
+          name: 'modifierPharmacie',
+          params: {
+            'pharmacieId': _i1.ParameterDescription(
+              name: 'pharmacieId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'nomEtablissement': _i1.ParameterDescription(
+              name: 'nomEtablissement',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'adresse': _i1.ParameterDescription(
+              name: 'adresse',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'latitude': _i1.ParameterDescription(
+              name: 'latitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _i1.ParameterDescription(
+              name: 'longitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'telephone': _i1.ParameterDescription(
+              name: 'telephone',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'email': _i1.ParameterDescription(
+              name: 'email',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'pharmacieDeGarde': _i1.ParameterDescription(
+              name: 'pharmacieDeGarde',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+            'statutOuverture': _i1.ParameterDescription(
+              name: 'statutOuverture',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+            'numeroLicence': _i1.ParameterDescription(
+              name: 'numeroLicence',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .modifierPharmacie(
+                        session,
+                        pharmacieId: params['pharmacieId'],
+                        nomEtablissement: params['nomEtablissement'],
+                        adresse: params['adresse'],
+                        latitude: params['latitude'],
+                        longitude: params['longitude'],
+                        telephone: params['telephone'],
+                        email: params['email'],
+                        pharmacieDeGarde: params['pharmacieDeGarde'],
+                        statutOuverture: params['statutOuverture'],
+                        numeroLicence: params['numeroLicence'],
+                      ),
+        ),
+        'creerHopital': _i1.MethodConnector(
+          name: 'creerHopital',
+          params: {
+            'hopitalId': _i1.ParameterDescription(
+              name: 'hopitalId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'nomEtablissement': _i1.ParameterDescription(
+              name: 'nomEtablissement',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'adresse': _i1.ParameterDescription(
+              name: 'adresse',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'latitude': _i1.ParameterDescription(
+              name: 'latitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _i1.ParameterDescription(
+              name: 'longitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'telephone': _i1.ParameterDescription(
+              name: 'telephone',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'email': _i1.ParameterDescription(
+              name: 'email',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'urgences24h': _i1.ParameterDescription(
+              name: 'urgences24h',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+            'capaciteLits': _i1.ParameterDescription(
+              name: 'capaciteLits',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'specialites': _i1.ParameterDescription(
+              name: 'specialites',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'description': _i1.ParameterDescription(
+              name: 'description',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'typeHopital': _i1.ParameterDescription(
+              name: 'typeHopital',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .creerHopital(
+                        session,
+                        hopitalId: params['hopitalId'],
+                        nomEtablissement: params['nomEtablissement'],
+                        adresse: params['adresse'],
+                        latitude: params['latitude'],
+                        longitude: params['longitude'],
+                        telephone: params['telephone'],
+                        email: params['email'],
+                        urgences24h: params['urgences24h'],
+                        capaciteLits: params['capaciteLits'],
+                        specialites: params['specialites'],
+                        description: params['description'],
+                        typeHopital: params['typeHopital'],
+                      ),
+        ),
+      },
+    );
     connectors['user'] = _i1.EndpointConnector(
       name: 'user',
       endpoint: endpoints['user']!,
@@ -331,7 +659,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['user'] as _i5.UserEndpoint).createProfil(
+              ) async => (endpoints['user'] as _i6.UserEndpoint).createProfil(
                 session,
                 nomUtilisateur: params['nomUtilisateur'],
                 prenomUtilisateur: params['prenomUtilisateur'],
@@ -346,7 +674,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['user'] as _i5.UserEndpoint).getMyProfile(session),
+                  (endpoints['user'] as _i6.UserEndpoint).getMyProfile(session),
         ),
         'updateMyProfile': _i1.MethodConnector(
           name: 'updateMyProfile',
@@ -372,7 +700,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['user'] as _i5.UserEndpoint).updateMyProfile(
+                  (endpoints['user'] as _i6.UserEndpoint).updateMyProfile(
                     session,
                     nomUtilisateur: params['nomUtilisateur'],
                     prenomUtilisateur: params['prenomUtilisateur'],
@@ -398,16 +726,16 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i6.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i7.Endpoints()
+    modules['serverpod_auth_idp'] = _i8.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i8.Endpoints()
+    modules['serverpod_auth_core'] = _i9.Endpoints()
       ..initializeEndpoints(server);
   }
 }

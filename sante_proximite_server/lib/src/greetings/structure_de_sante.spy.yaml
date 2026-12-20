@@ -8,3 +8,4 @@ fields:
   telephone: String?
   email: String
   estActif: bool, default=true
+  statutValidation: String, default='EN_ATTENTE', column=statut_validation

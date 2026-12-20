@@ -11,6 +11,14 @@ jwtRefresh:
   - refreshAccessToken:
 rendezVous:
   - creerRendezVous:
+structureDeSante:
+  - getHopitalById:
+  - getPharmacieById:
+  - getHopitauxActifs:
+  - getPharmaciesActives:
+  - modifierHopital:
+  - modifierPharmacie:
+  - creerHopital:
 user:
   - createProfil:
   - getMyProfile:

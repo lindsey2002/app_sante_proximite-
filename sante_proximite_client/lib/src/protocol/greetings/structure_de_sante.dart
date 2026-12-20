@@ -22,7 +22,9 @@ class StructureDeSante implements _i1.SerializableModel {
     this.telephone,
     required this.email,
     bool? estActif,
-  }) : estActif = estActif ?? true;
+    String? statutValidation,
+  }) : estActif = estActif ?? true,
+       statutValidation = statutValidation ?? 'EN_ATTENTE';
 
   factory StructureDeSante.fromJson(Map<String, dynamic> jsonSerialization) {
     return StructureDeSante(
@@ -35,6 +37,7 @@ class StructureDeSante implements _i1.SerializableModel {
       estActif: jsonSerialization['estActif'] == null
           ? null
           : _i1.BoolJsonExtension.fromJson(jsonSerialization['estActif']),
+      statutValidation: jsonSerialization['statutValidation'] as String?,
     );
   }
 
@@ -52,6 +55,8 @@ class StructureDeSante implements _i1.SerializableModel {
 
   bool estActif;
 
+  String statutValidation;
+
   /// Returns a shallow copy of this [StructureDeSante]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
@@ -63,6 +68,7 @@ class StructureDeSante implements _i1.SerializableModel {
     Object? telephone = _Undefined,
     String? email,
     bool? estActif,
+    String? statutValidation,
   }) {
     return StructureDeSante(
       nomEtablissement: nomEtablissement ?? this.nomEtablissement,
@@ -72,6 +78,7 @@ class StructureDeSante implements _i1.SerializableModel {
       telephone: telephone is String? ? telephone : this.telephone,
       email: email ?? this.email,
       estActif: estActif ?? this.estActif,
+      statutValidation: statutValidation ?? this.statutValidation,
     );
   }
 
@@ -86,6 +93,7 @@ class StructureDeSante implements _i1.SerializableModel {
       if (telephone != null) 'telephone': telephone,
       'email': email,
       'estActif': estActif,
+      'statutValidation': statutValidation,
     };
   }
 

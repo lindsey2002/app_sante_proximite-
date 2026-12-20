@@ -18,10 +18,14 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
 import 'package:sante_proximite_server/src/generated/greetings/rendez_vous.dart'
     as _i5;
-import 'package:sante_proximite_server/src/generated/greetings/user.dart'
+import 'package:sante_proximite_server/src/generated/greetings/hopital.dart'
     as _i6;
-import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
+import 'package:sante_proximite_server/src/generated/greetings/pharmacie.dart'
     as _i7;
+import 'package:sante_proximite_server/src/generated/greetings/user.dart'
+    as _i8;
+import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
+    as _i9;
 import 'package:sante_proximite_server/src/generated/protocol.dart';
 import 'package:sante_proximite_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -142,6 +146,8 @@ class TestEndpoints {
 
   late final _RendezVousEndpoint rendezVous;
 
+  late final _StructureDeSanteEndpoint structureDeSante;
+
   late final _UserEndpoint user;
 
   late final _GreetingEndpoint greeting;
@@ -163,6 +169,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     rendezVous = _RendezVousEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    structureDeSante = _StructureDeSanteEndpoint(
       endpoints,
       serializationManager,
     );
@@ -545,6 +555,300 @@ class _RendezVousEndpoint {
   }
 }
 
+class _StructureDeSanteEndpoint {
+  _StructureDeSanteEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<_i6.Hopital> getHopitalById(
+    _i1.TestSessionBuilder sessionBuilder,
+    int hopitalId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'getHopitalById',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'getHopitalById',
+          parameters: _i1.testObjectToJson({'hopitalId': hopitalId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i6.Hopital>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i7.Pharmacie> getPharmacieById(
+    _i1.TestSessionBuilder sessionBuilder,
+    int pharmacieId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'getPharmacieById',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'getPharmacieById',
+          parameters: _i1.testObjectToJson({'pharmacieId': pharmacieId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i7.Pharmacie>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i6.Hopital>> getHopitauxActifs(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'getHopitauxActifs',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'getHopitauxActifs',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i6.Hopital>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i7.Pharmacie>> getPharmaciesActives(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'getPharmaciesActives',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'getPharmaciesActives',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i7.Pharmacie>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i6.Hopital> modifierHopital(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required int hopitalId,
+    required String nomEtablissement,
+    required String adresse,
+    required double latitude,
+    required double longitude,
+    String? telephone,
+    required String email,
+    required bool urgences24h,
+    required int capaciteLits,
+    required String specialites,
+    required String description,
+    required String typeHopital,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'modifierHopital',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'modifierHopital',
+          parameters: _i1.testObjectToJson({
+            'hopitalId': hopitalId,
+            'nomEtablissement': nomEtablissement,
+            'adresse': adresse,
+            'latitude': latitude,
+            'longitude': longitude,
+            'telephone': telephone,
+            'email': email,
+            'urgences24h': urgences24h,
+            'capaciteLits': capaciteLits,
+            'specialites': specialites,
+            'description': description,
+            'typeHopital': typeHopital,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i6.Hopital>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i7.Pharmacie> modifierPharmacie(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required int pharmacieId,
+    required String nomEtablissement,
+    required String adresse,
+    required double latitude,
+    required double longitude,
+    String? telephone,
+    required String email,
+    required bool pharmacieDeGarde,
+    required bool statutOuverture,
+    required String numeroLicence,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'modifierPharmacie',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'modifierPharmacie',
+          parameters: _i1.testObjectToJson({
+            'pharmacieId': pharmacieId,
+            'nomEtablissement': nomEtablissement,
+            'adresse': adresse,
+            'latitude': latitude,
+            'longitude': longitude,
+            'telephone': telephone,
+            'email': email,
+            'pharmacieDeGarde': pharmacieDeGarde,
+            'statutOuverture': statutOuverture,
+            'numeroLicence': numeroLicence,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i7.Pharmacie>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i6.Hopital> creerHopital(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required int hopitalId,
+    required String nomEtablissement,
+    required String adresse,
+    required double latitude,
+    required double longitude,
+    String? telephone,
+    required String email,
+    required bool urgences24h,
+    required int capaciteLits,
+    required String specialites,
+    required String description,
+    required String typeHopital,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'creerHopital',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'creerHopital',
+          parameters: _i1.testObjectToJson({
+            'hopitalId': hopitalId,
+            'nomEtablissement': nomEtablissement,
+            'adresse': adresse,
+            'latitude': latitude,
+            'longitude': longitude,
+            'telephone': telephone,
+            'email': email,
+            'urgences24h': urgences24h,
+            'capaciteLits': capaciteLits,
+            'specialites': specialites,
+            'description': description,
+            'typeHopital': typeHopital,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i6.Hopital>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _UserEndpoint {
   _UserEndpoint(
     this._endpointDispatch,
@@ -592,7 +896,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i6.User?> getMyProfile(
+  _i3.Future<_i8.User?> getMyProfile(
     _i1.TestSessionBuilder sessionBuilder,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -614,7 +918,7 @@ class _UserEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.User?>);
+                as _i3.Future<_i8.User?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -622,7 +926,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i6.User> updateMyProfile(
+  _i3.Future<_i8.User> updateMyProfile(
     _i1.TestSessionBuilder sessionBuilder, {
     required String nomUtilisateur,
     required String prenomUtilisateur,
@@ -651,7 +955,7 @@ class _UserEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.User>);
+                as _i3.Future<_i8.User>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -670,7 +974,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i7.Greeting> hello(
+  _i3.Future<_i9.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -693,7 +997,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i7.Greeting>);
+                as _i3.Future<_i9.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

@@ -25,6 +25,7 @@ abstract class Hopital extends _i1.StructureDeSante
     super.telephone,
     required super.email,
     super.estActif,
+    super.statutValidation,
     required this.urgences24h,
     required this.capaciteLits,
     required this.specialites,
@@ -41,6 +42,7 @@ abstract class Hopital extends _i1.StructureDeSante
     String? telephone,
     required String email,
     bool? estActif,
+    String? statutValidation,
     required bool urgences24h,
     required int capaciteLits,
     required String specialites,
@@ -60,6 +62,7 @@ abstract class Hopital extends _i1.StructureDeSante
       estActif: jsonSerialization['estActif'] == null
           ? null
           : _i2.BoolJsonExtension.fromJson(jsonSerialization['estActif']),
+      statutValidation: jsonSerialization['statutValidation'] as String?,
       urgences24h: _i2.BoolJsonExtension.fromJson(
         jsonSerialization['urgences24h'],
       ),
@@ -103,6 +106,7 @@ abstract class Hopital extends _i1.StructureDeSante
     Object? telephone,
     String? email,
     bool? estActif,
+    String? statutValidation,
     bool? urgences24h,
     int? capaciteLits,
     String? specialites,
@@ -121,6 +125,7 @@ abstract class Hopital extends _i1.StructureDeSante
       if (telephone != null) 'telephone': telephone,
       'email': email,
       'estActif': estActif,
+      'statutValidation': statutValidation,
       'urgences24h': urgences24h,
       'capaciteLits': capaciteLits,
       'specialites': specialites,
@@ -141,6 +146,7 @@ abstract class Hopital extends _i1.StructureDeSante
       if (telephone != null) 'telephone': telephone,
       'email': email,
       'estActif': estActif,
+      'statutValidation': statutValidation,
       'urgences24h': urgences24h,
       'capaciteLits': capaciteLits,
       'specialites': specialites,
@@ -191,6 +197,7 @@ class _HopitalImpl extends Hopital {
     String? telephone,
     required String email,
     bool? estActif,
+    String? statutValidation,
     required bool urgences24h,
     required int capaciteLits,
     required String specialites,
@@ -205,6 +212,7 @@ class _HopitalImpl extends Hopital {
          telephone: telephone,
          email: email,
          estActif: estActif,
+         statutValidation: statutValidation,
          urgences24h: urgences24h,
          capaciteLits: capaciteLits,
          specialites: specialites,
@@ -225,6 +233,7 @@ class _HopitalImpl extends Hopital {
     Object? telephone = _Undefined,
     String? email,
     bool? estActif,
+    String? statutValidation,
     bool? urgences24h,
     int? capaciteLits,
     String? specialites,
@@ -240,6 +249,7 @@ class _HopitalImpl extends Hopital {
       telephone: telephone is String? ? telephone : this.telephone,
       email: email ?? this.email,
       estActif: estActif ?? this.estActif,
+      statutValidation: statutValidation ?? this.statutValidation,
       urgences24h: urgences24h ?? this.urgences24h,
       capaciteLits: capaciteLits ?? this.capaciteLits,
       specialites: specialites ?? this.specialites,
@@ -287,6 +297,12 @@ class HopitalUpdateTable extends _i2.UpdateTable<HopitalTable> {
     table.estActif,
     value,
   );
+
+  _i2.ColumnValue<String, String> statutValidation(String value) =>
+      _i2.ColumnValue(
+        table.statutValidation,
+        value,
+      );
 
   _i2.ColumnValue<bool, bool> urgences24h(bool value) => _i2.ColumnValue(
     table.urgences24h,
@@ -346,6 +362,12 @@ class HopitalTable extends _i2.Table<int?> {
       this,
       hasDefault: true,
     );
+    statutValidation = _i2.ColumnString(
+      'statut_validation',
+      this,
+      hasDefault: true,
+      fieldName: 'statutValidation',
+    );
     urgences24h = _i2.ColumnBool(
       'urgences_24h',
       this,
@@ -387,6 +409,8 @@ class HopitalTable extends _i2.Table<int?> {
 
   late final _i2.ColumnBool estActif;
 
+  late final _i2.ColumnString statutValidation;
+
   late final _i2.ColumnBool urgences24h;
 
   late final _i2.ColumnInt capaciteLits;
@@ -407,6 +431,7 @@ class HopitalTable extends _i2.Table<int?> {
     telephone,
     email,
     estActif,
+    statutValidation,
     urgences24h,
     capaciteLits,
     specialites,

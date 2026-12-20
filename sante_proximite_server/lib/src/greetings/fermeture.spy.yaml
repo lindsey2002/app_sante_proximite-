@@ -1,6 +1,7 @@
 class: Fermeture
 extends: Evenement
-#table: fermeture
+table: fermeture
 fields:
   motif: String
-  
+  hopital: Hopital?, relation(optional)
+  pharmacie: Pharmacie?, relation(optional)

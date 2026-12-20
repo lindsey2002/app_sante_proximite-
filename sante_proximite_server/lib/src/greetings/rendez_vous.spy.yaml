@@ -9,5 +9,5 @@ fields:
   profilPatient: ProfilPatient?, relation
   hopital: Hopital?, relation(optional)
   
-  ## un rendez_vous rserve mais pas encore attribue doit exister
+  ## un rendez_vous reserve mais pas encore attribue doit exister
   personnelSoignant: PersonnelSoignant?, relation(optional) 

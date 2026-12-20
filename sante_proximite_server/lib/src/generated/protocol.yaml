@@ -9,6 +9,12 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+fermeture:
+  - creerFermeture:
+  - getFermetureById:
+  - getFermeturesByStructure:
+  - modifierFermeture:
+  - supprimerFermeture:
 rendezVous:
   - creerRendezVous:
 structureDeSante:

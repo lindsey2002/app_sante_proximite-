@@ -16,16 +16,18 @@ import 'package:serverpod/serverpod.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
-import 'package:sante_proximite_server/src/generated/greetings/rendez_vous.dart'
+import 'package:sante_proximite_server/src/generated/greetings/fermeture.dart'
     as _i5;
-import 'package:sante_proximite_server/src/generated/greetings/hopital.dart'
+import 'package:sante_proximite_server/src/generated/greetings/rendez_vous.dart'
     as _i6;
-import 'package:sante_proximite_server/src/generated/greetings/pharmacie.dart'
+import 'package:sante_proximite_server/src/generated/greetings/hopital.dart'
     as _i7;
-import 'package:sante_proximite_server/src/generated/greetings/user.dart'
+import 'package:sante_proximite_server/src/generated/greetings/pharmacie.dart'
     as _i8;
-import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
+import 'package:sante_proximite_server/src/generated/greetings/user.dart'
     as _i9;
+import 'package:sante_proximite_server/src/generated/greetings/greeting.dart'
+    as _i10;
 import 'package:sante_proximite_server/src/generated/protocol.dart';
 import 'package:sante_proximite_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -144,6 +146,8 @@ class TestEndpoints {
 
   late final _JwtRefreshEndpoint jwtRefresh;
 
+  late final _FermetureEndpoint fermeture;
+
   late final _RendezVousEndpoint rendezVous;
 
   late final _StructureDeSanteEndpoint structureDeSante;
@@ -165,6 +169,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     jwtRefresh = _JwtRefreshEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    fermeture = _FermetureEndpoint(
       endpoints,
       serializationManager,
     );
@@ -505,6 +513,202 @@ class _JwtRefreshEndpoint {
   }
 }
 
+class _FermetureEndpoint {
+  _FermetureEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<_i5.Fermeture> creerFermeture(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String motif,
+    int? hopitalId,
+    int? pharmacieId,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'fermeture',
+            method: 'creerFermeture',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'fermeture',
+          methodName: 'creerFermeture',
+          parameters: _i1.testObjectToJson({
+            'titre': titre,
+            'description': description,
+            'dateDebut': dateDebut,
+            'dateFin': dateFin,
+            'motif': motif,
+            'hopitalId': hopitalId,
+            'pharmacieId': pharmacieId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i5.Fermeture>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i5.Fermeture> getFermetureById(
+    _i1.TestSessionBuilder sessionBuilder,
+    int fermetureId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'fermeture',
+            method: 'getFermetureById',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'fermeture',
+          methodName: 'getFermetureById',
+          parameters: _i1.testObjectToJson({'fermetureId': fermetureId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i5.Fermeture>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i5.Fermeture>> getFermeturesByStructure(
+    _i1.TestSessionBuilder sessionBuilder, {
+    int? hopitalId,
+    int? pharmacieId,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'fermeture',
+            method: 'getFermeturesByStructure',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'fermeture',
+          methodName: 'getFermeturesByStructure',
+          parameters: _i1.testObjectToJson({
+            'hopitalId': hopitalId,
+            'pharmacieId': pharmacieId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i5.Fermeture>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i5.Fermeture> modifierFermeture(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required int fermetureId,
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String motif,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'fermeture',
+            method: 'modifierFermeture',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'fermeture',
+          methodName: 'modifierFermeture',
+          parameters: _i1.testObjectToJson({
+            'fermetureId': fermetureId,
+            'titre': titre,
+            'description': description,
+            'dateDebut': dateDebut,
+            'dateFin': dateFin,
+            'motif': motif,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i5.Fermeture>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<void> supprimerFermeture(
+    _i1.TestSessionBuilder sessionBuilder,
+    int fermetureId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'fermeture',
+            method: 'supprimerFermeture',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'fermeture',
+          methodName: 'supprimerFermeture',
+          parameters: _i1.testObjectToJson({'fermetureId': fermetureId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _RendezVousEndpoint {
   _RendezVousEndpoint(
     this._endpointDispatch,
@@ -515,7 +719,7 @@ class _RendezVousEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i5.RendezVous> creerRendezVous(
+  _i3.Future<_i6.RendezVous> creerRendezVous(
     _i1.TestSessionBuilder sessionBuilder, {
     required DateTime dateHeure,
     int? profilPatientId,
@@ -546,7 +750,7 @@ class _RendezVousEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i5.RendezVous>);
+                as _i3.Future<_i6.RendezVous>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -565,7 +769,7 @@ class _StructureDeSanteEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i6.Hopital> getHopitalById(
+  _i3.Future<_i7.Hopital> getHopitalById(
     _i1.TestSessionBuilder sessionBuilder,
     int hopitalId,
   ) async {
@@ -588,7 +792,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.Hopital>);
+                as _i3.Future<_i7.Hopital>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -596,7 +800,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i7.Pharmacie> getPharmacieById(
+  _i3.Future<_i8.Pharmacie> getPharmacieById(
     _i1.TestSessionBuilder sessionBuilder,
     int pharmacieId,
   ) async {
@@ -619,7 +823,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i7.Pharmacie>);
+                as _i3.Future<_i8.Pharmacie>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -627,7 +831,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<List<_i6.Hopital>> getHopitauxActifs(
+  _i3.Future<List<_i7.Hopital>> getHopitauxActifs(
     _i1.TestSessionBuilder sessionBuilder,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -649,7 +853,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i6.Hopital>>);
+                as _i3.Future<List<_i7.Hopital>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -657,7 +861,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<List<_i7.Pharmacie>> getPharmaciesActives(
+  _i3.Future<List<_i8.Pharmacie>> getPharmaciesActives(
     _i1.TestSessionBuilder sessionBuilder,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -679,7 +883,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i7.Pharmacie>>);
+                as _i3.Future<List<_i8.Pharmacie>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -687,7 +891,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i6.Hopital> modifierHopital(
+  _i3.Future<_i7.Hopital> modifierHopital(
     _i1.TestSessionBuilder sessionBuilder, {
     required int hopitalId,
     required String nomEtablissement,
@@ -734,7 +938,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.Hopital>);
+                as _i3.Future<_i7.Hopital>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -742,7 +946,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i7.Pharmacie> modifierPharmacie(
+  _i3.Future<_i8.Pharmacie> modifierPharmacie(
     _i1.TestSessionBuilder sessionBuilder, {
     required int pharmacieId,
     required String nomEtablissement,
@@ -785,7 +989,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i7.Pharmacie>);
+                as _i3.Future<_i8.Pharmacie>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -793,7 +997,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i6.Hopital> creerHopital(
+  _i3.Future<_i7.Hopital> creerHopital(
     _i1.TestSessionBuilder sessionBuilder, {
     required int hopitalId,
     required String nomEtablissement,
@@ -840,7 +1044,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.Hopital>);
+                as _i3.Future<_i7.Hopital>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -848,7 +1052,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i7.Pharmacie> creerPharmacie(
+  _i3.Future<_i8.Pharmacie> creerPharmacie(
     _i1.TestSessionBuilder sessionBuilder, {
     required String nomEtablissement,
     required String adresse,
@@ -889,7 +1093,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i7.Pharmacie>);
+                as _i3.Future<_i8.Pharmacie>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -897,7 +1101,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i6.Hopital> desactiverHopital(
+  _i3.Future<_i7.Hopital> desactiverHopital(
     _i1.TestSessionBuilder sessionBuilder,
     int hopitalId,
   ) async {
@@ -920,7 +1124,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.Hopital>);
+                as _i3.Future<_i7.Hopital>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -928,7 +1132,7 @@ class _StructureDeSanteEndpoint {
     });
   }
 
-  _i3.Future<_i6.Hopital> desactiverPharmacie(
+  _i3.Future<_i7.Hopital> desactiverPharmacie(
     _i1.TestSessionBuilder sessionBuilder,
     int pharmacieId,
   ) async {
@@ -951,7 +1155,7 @@ class _StructureDeSanteEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i6.Hopital>);
+                as _i3.Future<_i7.Hopital>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1007,7 +1211,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i8.User?> getMyProfile(
+  _i3.Future<_i9.User?> getMyProfile(
     _i1.TestSessionBuilder sessionBuilder,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -1029,7 +1233,7 @@ class _UserEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i8.User?>);
+                as _i3.Future<_i9.User?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1037,7 +1241,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i8.User> updateMyProfile(
+  _i3.Future<_i9.User> updateMyProfile(
     _i1.TestSessionBuilder sessionBuilder, {
     required String nomUtilisateur,
     required String prenomUtilisateur,
@@ -1066,7 +1270,7 @@ class _UserEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i8.User>);
+                as _i3.Future<_i9.User>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1085,7 +1289,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i9.Greeting> hello(
+  _i3.Future<_i10.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -1108,7 +1312,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i9.Greeting>);
+                as _i3.Future<_i10.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

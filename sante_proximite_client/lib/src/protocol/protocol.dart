@@ -26,14 +26,16 @@ import 'greetings/rechercher_produit.dart' as _i12;
 import 'greetings/stock.dart' as _i13;
 import 'greetings/structure_de_sante.dart' as _i14;
 import 'greetings/user.dart' as _i15;
-import 'package:sante_proximite_client/src/protocol/greetings/hopital.dart'
+import 'package:sante_proximite_client/src/protocol/greetings/fermeture.dart'
     as _i16;
-import 'package:sante_proximite_client/src/protocol/greetings/pharmacie.dart'
+import 'package:sante_proximite_client/src/protocol/greetings/hopital.dart'
     as _i17;
-import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+import 'package:sante_proximite_client/src/protocol/greetings/pharmacie.dart'
     as _i18;
-import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _i19;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _i20;
 export 'greetings/fermeture.dart';
 export 'greetings/rendez_vous.dart';
 export 'greetings/evenement.dart';
@@ -171,19 +173,23 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i1.getType<_i15.User?>()) {
       return (data != null ? _i15.User.fromJson(data) : null) as T;
     }
-    if (t == List<_i16.Hopital>) {
-      return (data as List).map((e) => deserialize<_i16.Hopital>(e)).toList()
+    if (t == List<_i16.Fermeture>) {
+      return (data as List).map((e) => deserialize<_i16.Fermeture>(e)).toList()
           as T;
     }
-    if (t == List<_i17.Pharmacie>) {
-      return (data as List).map((e) => deserialize<_i17.Pharmacie>(e)).toList()
+    if (t == List<_i17.Hopital>) {
+      return (data as List).map((e) => deserialize<_i17.Hopital>(e)).toList()
           as T;
     }
-    try {
-      return _i18.Protocol().deserialize<T>(data, t);
-    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    if (t == List<_i18.Pharmacie>) {
+      return (data as List).map((e) => deserialize<_i18.Pharmacie>(e)).toList()
+          as T;
+    }
     try {
       return _i19.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _i20.Protocol().deserialize<T>(data, t);
     } on _i1.DeserializationTypeNotFoundException catch (_) {}
     return super.deserialize<T>(data, t);
   }
@@ -250,11 +256,11 @@ class Protocol extends _i1.SerializationManager {
       case _i15.User():
         return 'User';
     }
-    className = _i18.Protocol().getClassNameForObject(data);
+    className = _i19.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth_idp.$className';
     }
-    className = _i19.Protocol().getClassNameForObject(data);
+    className = _i20.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth_core.$className';
     }
@@ -311,11 +317,11 @@ class Protocol extends _i1.SerializationManager {
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       data['className'] = dataClassName.substring(19);
-      return _i18.Protocol().deserializeByClassName(data);
+      return _i19.Protocol().deserializeByClassName(data);
     }
     if (dataClassName.startsWith('serverpod_auth_core.')) {
       data['className'] = dataClassName.substring(20);
-      return _i19.Protocol().deserializeByClassName(data);
+      return _i20.Protocol().deserializeByClassName(data);
     }
     return super.deserializeByClassName(data);
   }
@@ -330,10 +336,10 @@ class Protocol extends _i1.SerializationManager {
       return null;
     }
     try {
-      return _i18.Protocol().mapRecordToJson(record);
+      return _i19.Protocol().mapRecordToJson(record);
     } catch (_) {}
     try {
-      return _i19.Protocol().mapRecordToJson(record);
+      return _i20.Protocol().mapRecordToJson(record);
     } catch (_) {}
     throw Exception('Unsupported record type ${record.runtimeType}');
   }

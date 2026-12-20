@@ -17,16 +17,18 @@ import 'package:serverpod_client/serverpod_client.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _i4;
-import 'package:sante_proximite_client/src/protocol/greetings/rendez_vous.dart'
+import 'package:sante_proximite_client/src/protocol/greetings/fermeture.dart'
     as _i5;
-import 'package:sante_proximite_client/src/protocol/greetings/hopital.dart'
+import 'package:sante_proximite_client/src/protocol/greetings/rendez_vous.dart'
     as _i6;
-import 'package:sante_proximite_client/src/protocol/greetings/pharmacie.dart'
+import 'package:sante_proximite_client/src/protocol/greetings/hopital.dart'
     as _i7;
-import 'package:sante_proximite_client/src/protocol/greetings/user.dart' as _i8;
+import 'package:sante_proximite_client/src/protocol/greetings/pharmacie.dart'
+    as _i8;
+import 'package:sante_proximite_client/src/protocol/greetings/user.dart' as _i9;
 import 'package:sante_proximite_client/src/protocol/greetings/greeting.dart'
-    as _i9;
-import 'protocol.dart' as _i10;
+    as _i10;
+import 'protocol.dart' as _i11;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -250,18 +252,94 @@ class EndpointJwtRefresh extends _i4.EndpointRefreshJwtTokens {
 }
 
 /// {@category Endpoint}
+class EndpointFermeture extends _i2.EndpointRef {
+  EndpointFermeture(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'fermeture';
+
+  _i3.Future<_i5.Fermeture> creerFermeture({
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String motif,
+    int? hopitalId,
+    int? pharmacieId,
+  }) => caller.callServerEndpoint<_i5.Fermeture>(
+    'fermeture',
+    'creerFermeture',
+    {
+      'titre': titre,
+      'description': description,
+      'dateDebut': dateDebut,
+      'dateFin': dateFin,
+      'motif': motif,
+      'hopitalId': hopitalId,
+      'pharmacieId': pharmacieId,
+    },
+  );
+
+  _i3.Future<_i5.Fermeture> getFermetureById(int fermetureId) =>
+      caller.callServerEndpoint<_i5.Fermeture>(
+        'fermeture',
+        'getFermetureById',
+        {'fermetureId': fermetureId},
+      );
+
+  _i3.Future<List<_i5.Fermeture>> getFermeturesByStructure({
+    int? hopitalId,
+    int? pharmacieId,
+  }) => caller.callServerEndpoint<List<_i5.Fermeture>>(
+    'fermeture',
+    'getFermeturesByStructure',
+    {
+      'hopitalId': hopitalId,
+      'pharmacieId': pharmacieId,
+    },
+  );
+
+  _i3.Future<_i5.Fermeture> modifierFermeture({
+    required int fermetureId,
+    required String titre,
+    required String description,
+    required DateTime dateDebut,
+    required DateTime dateFin,
+    required String motif,
+  }) => caller.callServerEndpoint<_i5.Fermeture>(
+    'fermeture',
+    'modifierFermeture',
+    {
+      'fermetureId': fermetureId,
+      'titre': titre,
+      'description': description,
+      'dateDebut': dateDebut,
+      'dateFin': dateFin,
+      'motif': motif,
+    },
+  );
+
+  _i3.Future<void> supprimerFermeture(int fermetureId) =>
+      caller.callServerEndpoint<void>(
+        'fermeture',
+        'supprimerFermeture',
+        {'fermetureId': fermetureId},
+      );
+}
+
+/// {@category Endpoint}
 class EndpointRendezVous extends _i2.EndpointRef {
   EndpointRendezVous(_i2.EndpointCaller caller) : super(caller);
 
   @override
   String get name => 'rendezVous';
 
-  _i3.Future<_i5.RendezVous> creerRendezVous({
+  _i3.Future<_i6.RendezVous> creerRendezVous({
     required DateTime dateHeure,
     int? profilPatientId,
     int? hopitalId,
     String? motif,
-  }) => caller.callServerEndpoint<_i5.RendezVous>(
+  }) => caller.callServerEndpoint<_i6.RendezVous>(
     'rendezVous',
     'creerRendezVous',
     {
@@ -280,35 +358,35 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
   @override
   String get name => 'structureDeSante';
 
-  _i3.Future<_i6.Hopital> getHopitalById(int hopitalId) =>
-      caller.callServerEndpoint<_i6.Hopital>(
+  _i3.Future<_i7.Hopital> getHopitalById(int hopitalId) =>
+      caller.callServerEndpoint<_i7.Hopital>(
         'structureDeSante',
         'getHopitalById',
         {'hopitalId': hopitalId},
       );
 
-  _i3.Future<_i7.Pharmacie> getPharmacieById(int pharmacieId) =>
-      caller.callServerEndpoint<_i7.Pharmacie>(
+  _i3.Future<_i8.Pharmacie> getPharmacieById(int pharmacieId) =>
+      caller.callServerEndpoint<_i8.Pharmacie>(
         'structureDeSante',
         'getPharmacieById',
         {'pharmacieId': pharmacieId},
       );
 
-  _i3.Future<List<_i6.Hopital>> getHopitauxActifs() =>
-      caller.callServerEndpoint<List<_i6.Hopital>>(
+  _i3.Future<List<_i7.Hopital>> getHopitauxActifs() =>
+      caller.callServerEndpoint<List<_i7.Hopital>>(
         'structureDeSante',
         'getHopitauxActifs',
         {},
       );
 
-  _i3.Future<List<_i7.Pharmacie>> getPharmaciesActives() =>
-      caller.callServerEndpoint<List<_i7.Pharmacie>>(
+  _i3.Future<List<_i8.Pharmacie>> getPharmaciesActives() =>
+      caller.callServerEndpoint<List<_i8.Pharmacie>>(
         'structureDeSante',
         'getPharmaciesActives',
         {},
       );
 
-  _i3.Future<_i6.Hopital> modifierHopital({
+  _i3.Future<_i7.Hopital> modifierHopital({
     required int hopitalId,
     required String nomEtablissement,
     required String adresse,
@@ -321,7 +399,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     required String specialites,
     required String description,
     required String typeHopital,
-  }) => caller.callServerEndpoint<_i6.Hopital>(
+  }) => caller.callServerEndpoint<_i7.Hopital>(
     'structureDeSante',
     'modifierHopital',
     {
@@ -340,7 +418,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i7.Pharmacie> modifierPharmacie({
+  _i3.Future<_i8.Pharmacie> modifierPharmacie({
     required int pharmacieId,
     required String nomEtablissement,
     required String adresse,
@@ -351,7 +429,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     required bool pharmacieDeGarde,
     required bool statutOuverture,
     required String numeroLicence,
-  }) => caller.callServerEndpoint<_i7.Pharmacie>(
+  }) => caller.callServerEndpoint<_i8.Pharmacie>(
     'structureDeSante',
     'modifierPharmacie',
     {
@@ -368,7 +446,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i6.Hopital> creerHopital({
+  _i3.Future<_i7.Hopital> creerHopital({
     required int hopitalId,
     required String nomEtablissement,
     required String adresse,
@@ -381,7 +459,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     required String specialites,
     required String description,
     required String typeHopital,
-  }) => caller.callServerEndpoint<_i6.Hopital>(
+  }) => caller.callServerEndpoint<_i7.Hopital>(
     'structureDeSante',
     'creerHopital',
     {
@@ -400,7 +478,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i7.Pharmacie> creerPharmacie({
+  _i3.Future<_i8.Pharmacie> creerPharmacie({
     required String nomEtablissement,
     required String adresse,
     required double latitude,
@@ -410,7 +488,7 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     required bool pharmacieDeGarde,
     required bool statutOuverture,
     required String numeroLicence,
-  }) => caller.callServerEndpoint<_i7.Pharmacie>(
+  }) => caller.callServerEndpoint<_i8.Pharmacie>(
     'structureDeSante',
     'creerPharmacie',
     {
@@ -426,15 +504,15 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i6.Hopital> desactiverHopital(int hopitalId) =>
-      caller.callServerEndpoint<_i6.Hopital>(
+  _i3.Future<_i7.Hopital> desactiverHopital(int hopitalId) =>
+      caller.callServerEndpoint<_i7.Hopital>(
         'structureDeSante',
         'desactiverHopital',
         {'hopitalId': hopitalId},
       );
 
-  _i3.Future<_i6.Hopital> desactiverPharmacie(int pharmacieId) =>
-      caller.callServerEndpoint<_i6.Hopital>(
+  _i3.Future<_i7.Hopital> desactiverPharmacie(int pharmacieId) =>
+      caller.callServerEndpoint<_i7.Hopital>(
         'structureDeSante',
         'desactiverPharmacie',
         {'pharmacieId': pharmacieId},
@@ -462,17 +540,17 @@ class EndpointUser extends _i2.EndpointRef {
     },
   );
 
-  _i3.Future<_i8.User?> getMyProfile() => caller.callServerEndpoint<_i8.User?>(
+  _i3.Future<_i9.User?> getMyProfile() => caller.callServerEndpoint<_i9.User?>(
     'user',
     'getMyProfile',
     {},
   );
 
-  _i3.Future<_i8.User> updateMyProfile({
+  _i3.Future<_i9.User> updateMyProfile({
     required String nomUtilisateur,
     required String prenomUtilisateur,
     String? telephone,
-  }) => caller.callServerEndpoint<_i8.User>(
+  }) => caller.callServerEndpoint<_i9.User>(
     'user',
     'updateMyProfile',
     {
@@ -493,8 +571,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i9.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i9.Greeting>(
+  _i3.Future<_i10.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i10.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -532,7 +610,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i10.Protocol(),
+         _i11.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -543,6 +621,7 @@ class Client extends _i2.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    fermeture = EndpointFermeture(this);
     rendezVous = EndpointRendezVous(this);
     structureDeSante = EndpointStructureDeSante(this);
     user = EndpointUser(this);
@@ -553,6 +632,8 @@ class Client extends _i2.ServerpodClientShared {
   late final EndpointEmailIdp emailIdp;
 
   late final EndpointJwtRefresh jwtRefresh;
+
+  late final EndpointFermeture fermeture;
 
   late final EndpointRendezVous rendezVous;
 
@@ -568,6 +649,7 @@ class Client extends _i2.ServerpodClientShared {
   Map<String, _i2.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'fermeture': fermeture,
     'rendezVous': rendezVous,
     'structureDeSante': structureDeSante,
     'user': user,

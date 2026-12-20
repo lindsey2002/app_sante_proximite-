@@ -19,6 +19,9 @@ structureDeSante:
   - modifierHopital:
   - modifierPharmacie:
   - creerHopital:
+  - creerPharmacie:
+  - desactiverHopital:
+  - desactiverPharmacie:
 user:
   - createProfil:
   - getMyProfile:

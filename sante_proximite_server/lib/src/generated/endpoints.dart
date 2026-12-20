@@ -630,6 +630,117 @@ class Endpoints extends _i1.EndpointDispatch {
                         typeHopital: params['typeHopital'],
                       ),
         ),
+        'creerPharmacie': _i1.MethodConnector(
+          name: 'creerPharmacie',
+          params: {
+            'nomEtablissement': _i1.ParameterDescription(
+              name: 'nomEtablissement',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'adresse': _i1.ParameterDescription(
+              name: 'adresse',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'latitude': _i1.ParameterDescription(
+              name: 'latitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _i1.ParameterDescription(
+              name: 'longitude',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'telephone': _i1.ParameterDescription(
+              name: 'telephone',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'email': _i1.ParameterDescription(
+              name: 'email',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'pharmacieDeGarde': _i1.ParameterDescription(
+              name: 'pharmacieDeGarde',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+            'statutOuverture': _i1.ParameterDescription(
+              name: 'statutOuverture',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+            'numeroLicence': _i1.ParameterDescription(
+              name: 'numeroLicence',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .creerPharmacie(
+                        session,
+                        nomEtablissement: params['nomEtablissement'],
+                        adresse: params['adresse'],
+                        latitude: params['latitude'],
+                        longitude: params['longitude'],
+                        telephone: params['telephone'],
+                        email: params['email'],
+                        pharmacieDeGarde: params['pharmacieDeGarde'],
+                        statutOuverture: params['statutOuverture'],
+                        numeroLicence: params['numeroLicence'],
+                      ),
+        ),
+        'desactiverHopital': _i1.MethodConnector(
+          name: 'desactiverHopital',
+          params: {
+            'hopitalId': _i1.ParameterDescription(
+              name: 'hopitalId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .desactiverHopital(
+                        session,
+                        params['hopitalId'],
+                      ),
+        ),
+        'desactiverPharmacie': _i1.MethodConnector(
+          name: 'desactiverPharmacie',
+          params: {
+            'pharmacieId': _i1.ParameterDescription(
+              name: 'pharmacieId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['structureDeSante']
+                          as _i5.StructureDeSanteEndpoint)
+                      .desactiverPharmacie(
+                        session,
+                        params['pharmacieId'],
+                      ),
+        ),
       },
     );
     connectors['user'] = _i1.EndpointConnector(

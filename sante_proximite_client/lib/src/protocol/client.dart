@@ -399,6 +399,46 @@ class EndpointStructureDeSante extends _i2.EndpointRef {
       'typeHopital': typeHopital,
     },
   );
+
+  _i3.Future<_i7.Pharmacie> creerPharmacie({
+    required String nomEtablissement,
+    required String adresse,
+    required double latitude,
+    required double longitude,
+    String? telephone,
+    required String email,
+    required bool pharmacieDeGarde,
+    required bool statutOuverture,
+    required String numeroLicence,
+  }) => caller.callServerEndpoint<_i7.Pharmacie>(
+    'structureDeSante',
+    'creerPharmacie',
+    {
+      'nomEtablissement': nomEtablissement,
+      'adresse': adresse,
+      'latitude': latitude,
+      'longitude': longitude,
+      'telephone': telephone,
+      'email': email,
+      'pharmacieDeGarde': pharmacieDeGarde,
+      'statutOuverture': statutOuverture,
+      'numeroLicence': numeroLicence,
+    },
+  );
+
+  _i3.Future<_i6.Hopital> desactiverHopital(int hopitalId) =>
+      caller.callServerEndpoint<_i6.Hopital>(
+        'structureDeSante',
+        'desactiverHopital',
+        {'hopitalId': hopitalId},
+      );
+
+  _i3.Future<_i6.Hopital> desactiverPharmacie(int pharmacieId) =>
+      caller.callServerEndpoint<_i6.Hopital>(
+        'structureDeSante',
+        'desactiverPharmacie',
+        {'pharmacieId': pharmacieId},
+      );
 }
 
 /// {@category Endpoint}

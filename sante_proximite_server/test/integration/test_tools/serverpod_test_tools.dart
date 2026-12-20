@@ -847,6 +847,117 @@ class _StructureDeSanteEndpoint {
       }
     });
   }
+
+  _i3.Future<_i7.Pharmacie> creerPharmacie(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required String nomEtablissement,
+    required String adresse,
+    required double latitude,
+    required double longitude,
+    String? telephone,
+    required String email,
+    required bool pharmacieDeGarde,
+    required bool statutOuverture,
+    required String numeroLicence,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'creerPharmacie',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'creerPharmacie',
+          parameters: _i1.testObjectToJson({
+            'nomEtablissement': nomEtablissement,
+            'adresse': adresse,
+            'latitude': latitude,
+            'longitude': longitude,
+            'telephone': telephone,
+            'email': email,
+            'pharmacieDeGarde': pharmacieDeGarde,
+            'statutOuverture': statutOuverture,
+            'numeroLicence': numeroLicence,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i7.Pharmacie>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i6.Hopital> desactiverHopital(
+    _i1.TestSessionBuilder sessionBuilder,
+    int hopitalId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'desactiverHopital',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'desactiverHopital',
+          parameters: _i1.testObjectToJson({'hopitalId': hopitalId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i6.Hopital>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i6.Hopital> desactiverPharmacie(
+    _i1.TestSessionBuilder sessionBuilder,
+    int pharmacieId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'structureDeSante',
+            method: 'desactiverPharmacie',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'structureDeSante',
+          methodName: 'desactiverPharmacie',
+          parameters: _i1.testObjectToJson({'pharmacieId': pharmacieId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i6.Hopital>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 }
 
 class _UserEndpoint {

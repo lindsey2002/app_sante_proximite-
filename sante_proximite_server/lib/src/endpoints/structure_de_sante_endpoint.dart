@@ -18,6 +18,8 @@ class StructureDeSanteEndpoint extends Endpoint {
       AppScopes.structureRead,
     );
 
+    await _verifierAccesHopital(session, hopitalId);
+
     final hopital = await Hopital.db.findById(session, hopitalId);
     if (hopital == null) {
       throw NotFoundException("Hopital introuvable");
@@ -31,6 +33,8 @@ class StructureDeSanteEndpoint extends Endpoint {
     int pharmacieId,
   ) async {
     PermissionGuard.requireScope(session, AppScopes.structureRead);
+
+    await _verifierAccesPharmacie(session, pharmacieId);
 
     final pharmacie = await Pharmacie.db.findById(session, pharmacieId);
     if (pharmacie == null) {
@@ -78,6 +82,9 @@ class StructureDeSanteEndpoint extends Endpoint {
     required String typeHopital,
   }) async {
     PermissionGuard.requireScope(session, AppScopes.structureManage);
+
+    await _verifierAccesHopital(session, hopitalId);
+
     final hopital = await Hopital.db.findById(session, hopitalId);
     if (hopital == null) {
       throw NotFoundException("Hôpital introuvable.");
@@ -137,6 +144,8 @@ class StructureDeSanteEndpoint extends Endpoint {
     required String numeroLicence,
   }) async {
     PermissionGuard.requireScope(session, AppScopes.structureManage);
+
+    await _verifierAccesPharmacie(session, pharmacieId);
     final pharmacie = await Pharmacie.db.findById(session, pharmacieId);
 
     if (pharmacie == null) {
@@ -191,6 +200,10 @@ class StructureDeSanteEndpoint extends Endpoint {
     required String typeHopital,
   }) async {
     PermissionGuard.requireScope(session, AppScopes.structureManage);
+
+    if (!_estAdminGlobal(session)) {
+      throw AuthorizationException("Seul un administrateur global peut créer une structure.");
+    }
 
     if (nomEtablissement.trim().isEmpty ||
         adresse.trim().isEmpty ||
@@ -248,6 +261,10 @@ class StructureDeSanteEndpoint extends Endpoint {
   }) async {
     PermissionGuard.requireScope(session, AppScopes.structureManage);
 
+    if (!_estAdminGlobal(session)) {
+      throw AuthorizationException("Seul un administrateur global peut créer une structure.");
+    }
+    
     if (nomEtablissement.trim().isEmpty ||
         adresse.trim().isEmpty ||
         email.trim().isEmpty ||
@@ -284,6 +301,7 @@ class StructureDeSanteEndpoint extends Endpoint {
   // desactivation d'une structure hopital et ou pharmacie
   Future<Hopital> desactiverHopital(Session session, int hopitalId) async {
     PermissionGuard.requireScope(session, AppScopes.structureManage);
+    await _verifierAccesHopital(session, hopitalId);
 
     final hopital = await Hopital.db.findById(session, hopitalId);
 
@@ -302,6 +320,7 @@ class StructureDeSanteEndpoint extends Endpoint {
 
   Future<Hopital> desactiverPharmacie(Session session, int pharmacieId) async {
     PermissionGuard.requireScope(session, AppScopes.structureManage);
+    await _verifierAccesPharmacie(session, pharmacieId);
 
     final pharmacie = await Hopital.db.findById(session, pharmacieId);
 
@@ -316,5 +335,65 @@ class StructureDeSanteEndpoint extends Endpoint {
     final pharmacieDesactive = pharmacie.copyWith(estActif: false);
 
     return await Hopital.db.updateRow(session, pharmacieDesactive);
+  }
+
+  // verifier si l'utilisateur connecte est l'administrateur
+  bool _estAdminGlobal(Session session) {
+    return session.authenticated!.scopes.contains(AppScopes.accountManage);
+  }
+
+  // recuperer le personnel soignant associe au compte connecte
+  Future<PersonnelSoignant> _getPersonnelConnecte(Session session) async {
+    final authUserId = session.authenticated!.userIdentifier;
+
+    final user = await User.db.findFirstRow(
+      session,
+      where: (t) => t.authUserId.equals(UuidValue.fromString(authUserId)),
+    );
+
+    if (user == null) {
+      throw NotFoundException("Utilisateur introuvable.");
+    }
+
+    final personnel = await PersonnelSoignant.db.findFirstRow(
+      session,
+      where: (t) => t.userId.equals(user.id!),
+    );
+
+    if (personnel == null) {
+      throw NotFoundException("Aucun personnel associe a ce compte.");
+    }
+
+    if (personnel.role != 'RESPONSABLE') {
+      throw NotFoundException(
+        "Seul un responsable peut effectuer cette operation.",
+      );
+    }
+
+    return personnel;
+  }
+
+  // verifier l'acces du responsable a un hopital
+  Future<void> _verifierAccesHopital(Session session, int hopitalId) async {
+    if (_estAdminGlobal(session)) return;
+
+    final personnel = await _getPersonnelConnecte(session);
+
+    if (personnel.hopitalId != hopitalId) {
+      throw AuthorizationException("Vous ne pouvez pas acceder a cet hopital");
+    }
+  }
+
+  // verifier l'acces du responsable a une pharmacie
+  Future<void> _verifierAccesPharmacie(Session session, int pharmacieId) async {
+    if (_estAdminGlobal(session)) return;
+
+    final personnel = await _getPersonnelConnecte(session);
+
+    if (personnel.pharmacieId != pharmacieId) {
+      throw AuthorizationException(
+        "Vous ne pouvez pas acceder a cette pharmacie",
+      );
+    }
   }
 }

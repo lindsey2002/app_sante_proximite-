@@ -50,5 +50,7 @@ class RoleScopes {
     AppScopes.profileRead,
     AppScopes.profileUpdate,
     AppScopes.accountManage,
+    AppScopes.structureRead,
+    AppScopes.structureManage,
   };
 }
